@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Caderno</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#ffc9b5" media="(prefers-color-scheme: light)">
@@ -201,7 +201,7 @@ body{grid-template-columns:108px minmax(0,1fr)}.divisorias{display:flex}#lateral
 @media(max-width:359px){#abas a{font-size:11px!important}.linha-data{gap:4px}.acesso .so{width:40px;min-width:40px}}
 /* Sem internet: some o que depende do Claude ou do Google */
 .local :is(a[href="#aula"],a[href="#agenda"],a[href^="#conhecimento"],[data-a=aula-nova]),.local .bloco:has(>header a[href^="#conhecimento"]){display:none!important}
-.arq.indo{opacity:.5;pointer-events:none}.uso .colunas h2+.regras{margin-top:12px}.sem-guarda{grid-template-rows:auto minmax(0,1fr)}.faixa-l p{margin:0}.faixa-l.instale{background:var(--campo2);font-weight:500}.faixa-l span{display:flex;gap:10px}.faixa-l{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;background:var(--marca);color:var(--ink);padding:10px 16px;font-weight:600}
+.arq.indo{opacity:.5;pointer-events:none}.uso .colunas h2+.regras{margin-top:12px}.sem-guarda{grid-template-rows:auto minmax(0,1fr)}.faixa-l p{margin:0}.faixa-l.instale{background:var(--campo2);font-weight:500}.faixa-l span{display:flex;gap:10px}.passo{margin:0;padding:0 0 0 1.4em;display:grid;gap:8px;list-style:decimal}.passo a{color:var(--tinta)}#pt-meu,#pt-cod{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere;word-break:break-all;width:100%}#aj-net>[data-ponte]{margin:0;font-weight:600}.faixa-l{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;background:var(--marca);color:var(--ink);padding:10px 16px;font-weight:600}
 @media(max-width:640px){.local #abas{grid-template-columns:repeat(5,minmax(0,1fr))}.local #abas a[href="#mapa"]{display:flex}.local .so-cel[href="#mapa"]{display:none}}
 </style>
 </head>
@@ -732,7 +732,7 @@ const Loja = (() => {
     // A conexão voltou: tenta de novo só o que parou por falta dela
     retomar() { let q = 0; for (const f of fila.values()) if (f.falhou === 'unavailable') { f.falhou = null; f.tent = 0; q++; } if (q) { falhas = Math.max(0, falhas - q); bombear(); } },
     tentarDeNovo() { falhas = 0; for (const f of fila.values()) { f.falhou = null; f.tent = 0; } bombear(); },
-    aoFalhar: null,
+    aoFalhar: null, aoMexer: null,
 
     async abrir({ mudou, status, demorou }) {
       avisa = mudou; estado = status;
@@ -755,8 +755,8 @@ const Loja = (() => {
           let mexeu = false;
           for (const c of s.docChanges()) {
             const id = c.doc.id; if (fila.has(t + '/' + id) || maco.has(t + '/' + id)) continue;
-            if (c.type === 'removed') mexeu = D[t].delete(id) || mexeu;
-            else { D[t].set(id, { ...structuredClone(c.doc.data()), id }); mexeu = true; }
+            if (c.type === 'removed') { if (D[t].delete(id)) { mexeu = true; if (modo === 'nuvem') api.aoMexer?.(t, id); } }
+            else { const n = { ...structuredClone(c.doc.data()), id }; if (modo === 'nuvem' && api.aoMexer && !igual(D[t].get(id), n)) api.aoMexer(t, id); D[t].set(id, n); mexeu = true; }
           }
           if (!s.metadata.fromCache && falta.delete(col) && !falta.size) ok();
           else if (mexeu && !falta.size) avisa(t, true);
@@ -766,6 +766,7 @@ const Loja = (() => {
     }
   };
   function marcar(tipo, id, valor, antes) {
+    api.aoMexer?.(tipo, id);
     // Item de um período encerrado: regrava o maço dele. Se o maço ficaria grande demais, o item volta a ser solto
     const m = maco.get(tipo + '/' + id);
     if (m) {
@@ -2270,9 +2271,9 @@ document.addEventListener('submit', e => {
 function comeco() {
   $('#main').innerHTML = `<section class="campo hoje comeco"><div class="dentro"><div class="fala"><h1>Quais matérias você tem neste semestre?</h1><p>Cada uma vira uma divisória do caderno, com notas, cartões e provas juntos.</p>
     <form id="f-comeco"><input id="mat-nome" maxlength="80" aria-label="Nome da matéria" placeholder="Nome da matéria" autocomplete="off"><button class="bt grande ${chips.length ? 'claro' : ''}">Adicionar</button></form>
-    ${chips.length ? `<p class="acoes"><button class="bt grande" data-a="montar">Montar caderno com ${plural(chips.length, 'matéria', 'matérias')}</button></p>` : `<p class="acoes">${window.Local ? Local.trazer('bt grande claro') : ''}<button class="elo" data-a="exemplo">Ver com um exemplo de Biologia</button><a class="elo" href="#como-usar">${window.Local ? 'Como funciona sem internet' : 'Como usar no dia a dia'}</a></p>`}</div>
+    ${chips.length ? `<p class="acoes"><button class="bt grande" data-a="montar">Montar caderno com ${plural(chips.length, 'matéria', 'matérias')}</button></p>` : `<p class="acoes">${window.Local ? Local.entrada() : ''}<button class="elo" data-a="exemplo">Ver com um exemplo de Biologia</button><a class="elo" href="#como-usar">${window.Local ? 'Como funciona sem internet' : 'Como usar no dia a dia'}</a></p>`}</div>
     <div class="pilha">${(chips.length ? chips.slice(-4) : ['', '', '']).map((n, i, a) => { const j = a.length - 1 - i; return `<span class="ficha ${j ? 'tras t' + j : 'frente'}" style="--c:var(--m${(chips.length ? chips.indexOf(n) : [4, 2, 0][i]) % 8})"><span class="aba">${esc(n) || '&nbsp;'}</span>${j ? '' : `<span class="linhas">${chips.length ? 'Suas notas e cartões de ' + esc(n) + ' ficam aqui.' : 'Escreva a primeira matéria e aperte Enter.'}</span>`}</span>`; }).join('')}</div></div></section>
-    ${chips.length ? `<div class="pag"><ul class="chips">${chips.map((c, i) => `<li><i class="ponto" style="background:var(--m${i % 8})"></i>${esc(c)}<button class="so" data-a="tira-chip" data-i="${i}" aria-label="Tirar ${esc(c)}">${ico('fecha')}</button></li>`).join('')}</ul></div>` : `<div class="pag passos"><div>${window.Local ? '<h2>Traga</h2><p>No caderno online, abra Ajustes e use “Baixar para usar sem internet”. Escolha o arquivo aqui, e suas notas e cartões vêm junto.</p>' : '<h2>Anexe</h2><p>Junte a transcrição, suas anotações à mão e os slides. O Claude escreve a nota e cria os cartões.</p>'}</div><div><h2>Escreva</h2><p>Corrija e complete com suas palavras. Ligue uma nota à outra com colchetes duplos.</p></div><div><h2>Revise</h2><p>Todo dia o caderno separa os cartões que você está perto de esquecer.</p></div></div>`}`;
+    ${chips.length ? `<div class="pag"><ul class="chips">${chips.map((c, i) => `<li><i class="ponto" style="background:var(--m${i % 8})"></i>${esc(c)}<button class="so" data-a="tira-chip" data-i="${i}" aria-label="Tirar ${esc(c)}">${ico('fecha')}</button></li>`).join('')}</ul></div>` : `<div class="pag passos"><div>${window.Local ? (Ponte.cabe ? '<h2>Ligue</h2><p>Com o código do caderno online, suas notas e cartões vêm para cá e passam a se atualizar sozinhos.</p>' : '<h2>Traga</h2><p>No caderno online, abra Ajustes e use “Baixar para usar sem internet”. Escolha o arquivo aqui, e suas notas e cartões vêm junto.</p>') : '<h2>Anexe</h2><p>Junte a transcrição, suas anotações à mão e os slides. O Claude escreve a nota e cria os cartões.</p>'}</div><div><h2>Escreva</h2><p>Corrija e complete com suas palavras. Ligue uma nota à outra com colchetes duplos.</p></div><div><h2>Revise</h2><p>Todo dia o caderno separa os cartões que você está perto de esquecer.</p></div></div>`}`;
 }
 A['tira-chip'] = el => { chips.splice(+el.dataset.i, 1); comeco(); };
 A['montar'] = () => { const c = chips; chips = []; c.forEach((nome, i) => Loja.por('materias', { id: Loja.novoId(), nome, cor: i % 8, detalhe: '', criado: Date.now() + i }, true)); redesenhar(); };
@@ -2352,10 +2353,10 @@ A['ajustes'] = async () => {
   const c = cfg(), arq = materias(true).filter(m => m.arq && !m.per), ex = Loja.lista('materias').some(m => m.ex);
   Dlg.abrir(`${topoDlg('Ajustes')}<div class="aj"><p class="acoes"><button class="bt leve" data-a="guia">${ico('ajuda')}Como usar o caderno</button></p><label for="aj-meta">Quanto você quer lembrar <output id="aj-o">${Math.round(c.meta * 100)}%</output></label><input type="range" id="aj-meta" min="80" max="96" value="${Math.round(c.meta * 100)}"><p class="ajuda" id="aj-t"></p>
     <label class="lado-a">Cartões novos por dia<input type="number" id="aj-novos" min="0" max="200" value="${c.novos}"></label><p class="ajuda">Cada novo de hoje volta várias vezes nas próximas semanas. Entre 10 e 20 costuma ser sustentável.</p>
-    <h3>Seus dados</h3><p class="ajuda">${Loja.modo === 'nuvem' ? 'Ficam salvos na sua conta e aparecem em qualquer aparelho onde você abrir esta página. Quem receber o link tem o próprio caderno, separado do seu.' : window.Local ? 'Ficam guardados neste aparelho e não saem dele. Limpar os dados do navegador apaga tudo daqui.' : 'Estão só neste navegador. Exporte uma cópia de vez em quando.'}</p>
+    <h3>Seus dados</h3><p class="ajuda">${Loja.modo === 'nuvem' ? 'Ficam salvos na sua conta e aparecem em qualquer aparelho onde você abrir esta página. Quem receber o link tem o próprio caderno, separado do seu.' : window.Local ? Ponte.ligada ? 'Ficam guardados neste aparelho e, cifrados, no seu Supabase, por onde chegam ao caderno online.' : 'Ficam guardados neste aparelho e não saem dele. Limpar os dados do navegador apaga tudo daqui.' : 'Estão só neste navegador. Exporte uma cópia de vez em quando.'}</p>
     <div id="aj-espaco"></div>
     <p class="acoes">${Arquivo.d ? `<button class="bt leve" data-a="exportar">Exportar tudo (.zip)</button>` : ''}<label class="bt leve arq">Importar .md ou backup<input type="file" id="aj-imp" multiple accept=".md,.markdown,.txt,.json,text/markdown,application/json"></label>${ex ? '<button class="bt leve" data-a="tira-exemplo">Remover exemplo</button>' : ''}</p>
-    <h3>${window.Local ? 'Caderno online' : 'Sem internet'}</h3><div id="aj-net">${Sinc.painel()}</div>
+    <h3>${window.Local ? 'Caderno online' : Ponte.cabe ? 'Tablet e celular' : 'Sem internet'}</h3><div id="aj-net">${Sinc.painel()}</div>
     ${window.Local ? '' : `<h3>Aulas no Google Drive</h3><div id="aj-drive">${Copia.painel()}</div>
     <h3>Períodos</h3><div id="aj-per">${Periodos.painel()}</div>
     <h3>Aplicativo no computador</h3><div id="aj-app">${Aparelho.painel()}</div>`}
@@ -2364,7 +2365,7 @@ A['ajustes'] = async () => {
   const r = $('#aj-meta'), txt = () => { $('#aj-o').textContent = r.value + '%'; const x = SRS.intervalo(10, r.value / 100), b = SRS.intervalo(10, .9); $('#aj-t').textContent = r.value == 90 ? 'Equilíbrio recomendado entre memória e tempo de estudo.' : `Um cartão que voltaria em ${b} dias passa a voltar em ${x}. ${x < b ? 'Você revisa mais.' : 'Você revisa menos e esquece um pouco mais.'}`; };
   txt(); r.oninput = txt; r.onchange = () => Loja.por('conf', { ...cfg(), id: 'geral', meta: r.value / 100 });
   $('#aj-novos').onchange = e => Loja.por('conf', { ...cfg(), id: 'geral', novos: Math.max(0, Math.min(200, Math.round(+e.target.value || 0))) });
-  Aparelho.pinta(); Aparelho.espaco();
+  Aparelho.pinta(); Aparelho.espaco(); Ponte.aparelhos();
   $('#aj-imp').onchange = e => { const f = [...e.target.files]; Dlg.fechar(); Arquivo.importar(f); };
 };
 A['reabrir'] = el => { const m = materia(el.dataset.id); Dlg.fechar(); Loja.por('materias', { ...m, arq: false }); aviso(`${m.nome} voltou para o caderno.`); };
@@ -2885,7 +2886,7 @@ const Arquivo = {
     for (const f of files) {
       const s = await f.text();
       if (/\.json$/i.test(f.name)) {
-        try { const j = JSON.parse(s); if (j.app !== 'caderno') throw 0; if (j.tipo) { const m = await Sinc.abrirArquivo(f); if (files.length === 1) { achaNota.limpar(); redesenhar(); return aviso(m); } continue; } for (const t of Object.keys(Loja.D)) for (const o of j.dados[t] || []) if (/^[\w.-]{1,60}$/.test(o?.id || '') && t !== 'copias' && !(t === 'conf' && (o.id === 'drive' || o.id === 'sem-net' || o.per))) { Loja.por(t, t === 'materias' && o.per && !Periodos.get(o.per) ? { ...o, per: '', fim: false, arq: true } : o, true); bk++; } for (const o of j.dados.fontes || []) if (/^[\w.-]{1,60}$/.test(o?.id || '')) await Loja.guardarFonte(o).catch(() => {}); } catch (e) { if (e?.nosso && files.length === 1) return aviso(e.message); ruim++; }
+        try { const j = JSON.parse(s); if (j.app !== 'caderno') throw 0; if (j.tipo) { const m = await Sinc.abrirArquivo(f); if (files.length === 1) { achaNota.limpar(); redesenhar(); return aviso(m); } continue; } for (const t of Object.keys(Loja.D)) for (const o of j.dados[t] || []) if (/^[\w.-]{1,60}$/.test(o?.id || '') && t !== 'copias' && !(t === 'conf' && (['drive', 'sem-net', 'ponte'].includes(o.id) || o.per))) { Loja.por(t, t === 'materias' && o.per && !Periodos.get(o.per) ? { ...o, per: '', fim: false, arq: true } : o, true); bk++; } for (const o of j.dados.fontes || []) if (/^[\w.-]{1,60}$/.test(o?.id || '')) await Loja.guardarFonte(o).catch(() => {}); } catch (e) { if (e?.nosso && files.length === 1) return aviso(e.message); ruim++; }
         continue;
       }
       let corpo = s.replace(/\r\n?/g, '\n').normalize('NFC'), m = '', tg = [];
@@ -2913,7 +2914,7 @@ const Arquivo = {
     const cab = '#separator:tab\n#html:false\n#deck column:3\n', cs = Loja.lista('cartoes');
     const qa = cs.filter(c => c.tipo === 'qa').flatMap(c => [[c.q, c.a], ...(c.inv ? [[c.a, c.q]] : [])].map(([q, a]) => [cel(q), cel(a + (c.extra ? '\n\n' + c.extra : '')), bar(c)].join('\t'))), lac = cs.filter(c => c.tipo === 'lac').map(c => [cel(c.txt), cel(c.extra), bar(c)].join('\t'));
     if (qa.length) F.push(['anki/perguntas.txt', enc.encode(cab + qa.join('\n') + '\n')]); if (lac.length) F.push(['anki/lacunas.txt', enc.encode(cab + lac.join('\n') + '\n')]);
-    F.push(['backup.json', enc.encode(JSON.stringify({ app: 'caderno', versao: 1, feito: new Date().toISOString(), dados: { ...Object.fromEntries(Object.keys(Loja.D).map(t => [t, Loja.lista(t)])), fontes } }))]);
+    F.push(['backup.json', enc.encode(JSON.stringify({ app: 'caderno', versao: 1, feito: new Date().toISOString(), dados: { ...Object.fromEntries(Object.keys(Loja.D).map(t => [t, Loja.lista(t).filter(o => t !== 'conf' || o.id !== 'ponte')])), fontes } }))]);
     return { zip: zipar(F), faltou };
   }
 };
@@ -3232,7 +3233,7 @@ const Copia = {
   },
 
   // ---- backup do dia ----
-  dados() { return Object.keys(Loja.D).filter(t => t !== 'copias').flatMap(t => Loja.lista(t).filter(o => !o.ex && !Loja.noMaco(t, o.id) && !(t === 'conf' && o.id === 'drive')).map(o => [t, JSON.stringify(o)])); },
+  dados() { return Object.keys(Loja.D).filter(t => t !== 'copias').flatMap(t => Loja.lista(t).filter(o => !o.ex && !Loja.noMaco(t, o.id) && !(t === 'conf' && ['drive', 'ponte'].includes(o.id))).map(o => [t, JSON.stringify(o)])); },
   backupVencido() {
     const hoje = hojeISO(), u = this.cf.backups?.at(-1); if (this.diaVisto === hoje || u?.dia === hoje) return null; const L = this.dados(); if (!L.some(x => x[0] === 'notas' || x[0] === 'cartoes')) return null;
     const h = Docs.resumo(L.map(x => x[1]).join('\n')); if (u?.h === h) { this.diaVisto = hoje; return null; } return { L, h, dia: hoje };
@@ -3500,7 +3501,8 @@ const Guia = {
       { ok: !!Aulas.cf, t: 'Ligar o Google Agenda', d: Aulas.cf ? 'Ligado. As aulas que já aconteceram aparecem em “A fazer”.' : 'O caderno mostra quais aulas já aconteceram e ainda não viraram nota.', b: nuvem && !Aulas.cf && '<button class="bt leve" data-a="agenda-ligar">Ligar</button>' },
       { ok: !!M.length, t: 'Criar as matérias', d: M.length ? `Você tem ${esc(M.slice(0, 4).map(m => m.nome).join(', '))}${M.length > 4 ? ` e mais ${M.length - 4}` : ''}. Confira se falta alguma.` : 'Uma para cada disciplina. Com a agenda ligada, o caderno sugere as que se repetem toda semana.', b: '<button class="bt leve" data-a="materia-nova">Adicionar</button>' },
       { ok: !!Saber.modelos().length, t: 'Anexar seu modelo de nota', d: 'Vale para todas as matérias. Pode ser uma nota sua que ficou boa ou as instruções que você já usa.', b: '<a class="bt leve" href="#conhecimento">Abrir</a>' },
-      { ok: M.length > 0 && !sem.length, t: 'Juntar as referências de cada matéria', d: sem.length ? `Livros, questões de provas e resumos de veteranos. Falta em ${esc(sem.slice(0, 3).map(m => m.nome).join(', '))}${sem.length > 3 ? ` e mais ${sem.length - 3}` : ''}.` : 'Livros, questões de provas e resumos de veteranos, cada um na sua matéria.', b: `<a class="bt leve" href="#conhecimento${sem[0] ? '-' + esc(sem[0].id) : ''}">Abrir</a>` }
+      { ok: M.length > 0 && !sem.length, t: 'Juntar as referências de cada matéria', d: sem.length ? `Livros, questões de provas e resumos de veteranos. Falta em ${esc(sem.slice(0, 3).map(m => m.nome).join(', '))}${sem.length > 3 ? ` e mais ${sem.length - 3}` : ''}.` : 'Livros, questões de provas e resumos de veteranos, cada um na sua matéria.', b: `<a class="bt leve" href="#conhecimento${sem[0] ? '-' + esc(sem[0].id) : ''}">Abrir</a>` },
+      ...(Ponte.cabe ? [{ ok: Ponte.ligada, t: 'Ligar o tablet e o celular', d: Ponte.ligada ? 'Ligado. Eles e este caderno se atualizam sozinhos.' : 'O Caderno instalado abre sem internet e se atualiza sozinho com este quando ela volta.', b: '<button class="bt leve" data-a="ponte-la">Abrir</button>' }] : [])
     ];
   },
   ROTINA: [
@@ -3510,7 +3512,7 @@ const Guia = {
     ['Todo dia', 'Abra Hoje e toque em “Começar revisão” antes de estudar coisa nova. Seja sincero ao responder: se errou, marque Errei, e o cartão volta logo. Pular um dia não estraga nada, só junta mais para o seguinte.', '<a class="bt leve" href="#hoje">Abrir Hoje</a>'],
     ['Uma vez por semana', 'Em Agenda, veja o que sobrou em “A fazer” e monte as notas que faltam. Aproveite para ligar assuntos parecidos: dentro de uma nota, digite [[ e escolha a outra.', '<a class="bt leve" href="#agenda">Abrir Agenda</a>'],
     ['Quando marcarem uma prova', 'Ponha a data em “Provas e entregas”, na página da matéria. Na última semana, use “Treinar tudo” para passar por todos os cartões dela. O treino não atrapalha a revisão de cada dia.', ''],
-    ['Quando for ficar sem internet', '<ol><li>Antes, em Ajustes, use “Baixar para usar sem internet” e abra o arquivo no Chrome ou no Edge do computador.</li><li>Leia, escreva e revise nele. Cada mudança fica guardada no computador.</li><li>Na volta, toque em “Salvar mudanças” lá e em “Trazer mudanças” aqui, em Ajustes.</li></ol>', '<button class="bt leve" data-a="ajustes">Abrir Ajustes</button>'],
+    ['Quando for ficar sem internet', () => Ponte.cabe ? 'Use o Caderno instalado no tablet ou no celular. Ele abre pelo ícone, com ou sem internet, com todas as notas e cartões. O que você fizer lá aparece aqui sozinho quando a internet voltar.' : '<ol><li>Antes, em Ajustes, use “Baixar para usar sem internet” e abra o arquivo no Chrome ou no Edge do computador.</li><li>Leia, escreva e revise nele. Cada mudança fica guardada no computador.</li><li>Na volta, toque em “Salvar mudanças” lá e em “Trazer mudanças” aqui, em Ajustes.</li></ol>', '<button class="bt leve" data-a="ajustes">Abrir Ajustes</button>'],
     ['No fim do período', 'Em cada matéria, “Montar apostila” junta todas as notas em um Google Docs. Depois, em Ajustes, use “Encerrar este período”: as notas ficam guardadas, e o caderno recomeça leve na pasta seguinte.', '<button class="bt leve" data-a="ajustes">Abrir Ajustes</button>']
   ]
 };
@@ -3519,12 +3521,13 @@ Telas['como-usar'] = () => {
   $('#main').innerHTML = `<section class="campo"><div class="dentro"><div class="fala"><h1>Como usar o caderno</h1><p>Prepare uma vez e depois siga a mesma ordem em toda aula. A ideia é o seu trabalho ser anexar, conferir e revisar.</p></div></div></section>
   <div class="pag uso"><section class="bloco"><header><h2>Antes de começar</h2><span>${f === P.length ? 'Tudo pronto' : `${f} de ${P.length} prontos`}</span></header>
     <ul class="preparo">${P.map(p => `<li${p.ok ? ' class="ok"' : ''}><i role="img" aria-label="${p.ok ? 'Feito' : 'Falta fazer'}">${p.ok ? '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>' : ''}</i><div><b>${p.t}</b><p>${p.d}</p></div>${p.b || ''}</li>`).join('')}</ul></section>
-  <section class="bloco"><header><h2>A rotina, na ordem</h2></header><ol class="rotina">${Guia.ROTINA.map(([t, d, b]) => `<li><h3>${t}</h3><div>${d.startsWith('<') ? d : `<p>${d}</p>`}${b ? `<p class="acoes">${b}</p>` : ''}</div></li>`).join('')}</ol></section>
+  <section class="bloco"><header><h2>A rotina, na ordem</h2></header><ol class="rotina">${Guia.ROTINA.map(([t, d, b]) => [t, typeof d === 'function' ? d() : d, b]).map(([t, d, b]) => `<li><h3>${t}</h3><div>${d.startsWith('<') ? d : `<p>${d}</p>`}${b ? `<p class="acoes">${b}</p>` : ''}</div></li>`).join('')}</ol></section>
   <section class="bloco"><header><h2>Onde fica cada coisa</h2></header><div class="colunas iguais"><div><h3>No Google Drive</h3><p>Os arquivos. O caderno cria as pastas e põe tudo no lugar.</p>
       <ul class="arv"><li>${ico('pasta')}<span>${per}</span><ul><li>${ico('pasta')}<span>${mat}</span><ul><li>${ico('pasta')}<span>Aula 01 - Título da nota</span><ul><li>${ico('notas')}<span>Nota</span></li><li>${ico('notas')}<span>Transcrição, slides e anotações</span></li><li>${ico('notas')}<span>Gravação${Copia.cf?.som === -1 ? '' : ', apagada uns dias depois da nota'}</span></li></ul></li><li>${ico('pasta')}<span>Aula 02 - Título da nota</span></li></ul></li></ul></li></ul></div>
     <div><h3>No caderno</h3><p>O que você usa para estudar.</p><dl class="onde"><dt>Matéria</dt><dd>As notas, os cartões e as provas de uma disciplina.</dd><dt>Conhecimento</dt><dd>Livros, questões e resumos que o Claude consulta ao escrever.</dd><dt>Agenda</dt><dd>As aulas da semana e as que ainda não viraram nota.</dd><dt>Mapa</dt><dd>As notas ligadas umas às outras.</dd><dt>Progresso</dt><dd>Quanto você lembra e quanto vem por aí.</dd></dl></div></div></section>
   <section class="bloco"><header><h2>Para não virar bagunça</h2></header><ul class="regras"><li><b>Uma aula, uma nota.</b> Se o assunto continuar na outra semana, faça outra nota e ligue as duas.</li><li><b>Edite sempre aqui.</b> O que você muda na cópia do Drive não volta para o caderno.</li><li><b>Ponha o número no título</b>, como “Aula 3: Sinapses”. A pasta no Drive usa o mesmo número.</li><li><b>Espere “Tudo em…” aparecer</b> antes de fechar a página. É o sinal de que os arquivos chegaram ao Drive.</li></ul></section></div>`;
 };
+A['ponte-la'] = () => { A.ajustes(); $('#aj-net')?.scrollIntoView({ block: 'center' }); };
 A['guia'] = () => { Dlg.fechar(); ir('como-usar'); };
 
 </script>
@@ -3566,7 +3569,7 @@ A['app-icone'] = async () => { try { await Arquivo.d.save({ filename: 'icone-cad
    O que é só da versão sem internet (guardar no aparelho, telas, instalar) está em local/local.js. */
 const Sinc = {
   TIPOS: ['materias', 'notas', 'cartoes', 'agenda', 'dias', 'conf'],
-  SCRIPTS: ['srs', 'md', 'loja', 'base', 'cartoes', 'notas', 'leitura', 'som', 'aula', 'docs', 'telas', 'conhecimento', 'agenda', 'mapa', 'arquivo', 'copia', 'pastas', 'periodos', 'guia', 'aparelho', 'sinc'],
+  SCRIPTS: ['srs', 'md', 'loja', 'base', 'cartoes', 'notas', 'leitura', 'som', 'aula', 'docs', 'telas', 'conhecimento', 'agenda', 'mapa', 'arquivo', 'copia', 'pastas', 'periodos', 'guia', 'aparelho', 'sinc', 'ponte'],
   viaja: (t, id) => Sinc.TIPOS.includes(t) && (t !== 'conf' || id === 'geral'),
   bom: (t, o) => o && typeof o === 'object' && /^[\w.-]{1,60}$/.test(o.id || '') && Sinc.viaja(t, o.id),
   sinal: o => o ? Docs.resumo(Loja.canon(o)) : '',
@@ -3670,7 +3673,7 @@ ${S.map(s => `<script>\n${js(s)}\n\x3C/script>`).join('\n')}
   // ---- telas ----
   painel() {
     if (window.Local) return Local.painel(); if (Loja.modo !== 'nuvem') return '<p class="ajuda">Abra o caderno no claude.ai com a sua conta para levar uma cópia.</p>';
-    return `<p class="ajuda">Baixe o caderno em um arquivo que abre no navegador do computador sem internet, já com suas notas e seus cartões. Dá para ler, escrever e revisar nele. Depois, traga de volta o que mudou.</p><p class="acoes">${Arquivo.d ? '<button class="bt leve" data-a="sem-net">Baixar para usar sem internet</button>' : ''}<label class="bt leve arq">Trazer mudanças<input type="file" id="sn-arq" accept=".json,application/json"></label></p>`;
+    const arq = `<p class="ajuda">Baixe o caderno em um arquivo que abre no navegador do computador sem internet, já com suas notas e seus cartões. Dá para ler, escrever e revisar nele. Depois, traga de volta o que mudou.</p><p class="acoes">${Arquivo.d ? '<button class="bt leve" data-a="sem-net">Baixar para usar sem internet</button>' : ''}<label class="bt leve arq">Trazer mudanças<input type="file" id="sn-arq" accept=".json,application/json"></label></p>`; return Ponte.cabe ? `${Ponte.painel()}<details><summary>Levar em um arquivo</summary>${arq}</details>` : arq;
   },
   resumo(R) {
     const L = [R.notas && plural(R.notas, 'nota', 'notas'), R.cartoes && plural(R.cartoes, 'cartão', 'cartões'), R.dias && plural(R.dias, 'dia de estudo', 'dias de estudo'), R.outros && plural(R.outros, 'outro item', 'outros itens')].filter(Boolean), t = L.length > 1 ? L.slice(0, -1).join(', ') + ' e ' + L.at(-1) : L[0];
@@ -3680,7 +3683,7 @@ ${S.map(s => `<script>\n${js(s)}\n\x3C/script>`).join('\n')}
   async abrirArquivo(f) {
     let p; try { const s = await f.text(); p = JSON.parse(/^\s*</.test(s) ? new DOMParser().parseFromString(s, 'text/html').getElementById('levar').textContent : s); if (p.app !== 'caderno') throw 0; } catch (e) { throw this.erro(`Não reconheci “${f.name}”. ${window.Local ? 'Escolha o arquivo que você baixou do caderno online.' : 'Escolha o arquivo que o caderno sem internet salvou, com nome “caderno-mudancas”.'}`); }
     if (p.tipo === 'mudancas') { if (window.Local) throw this.erro('Este arquivo é para o caderno online: abra Ajustes lá e use “Trazer mudanças”.'); return this.resumo(await this.trazer(p)); }
-    if (p.tipo === 'levar') { if (!window.Local) throw this.erro('Este é o arquivo que saiu daqui. Escolha o que o caderno sem internet salvou, com nome “caderno-mudancas”.'); return Local.receber(p); }
+    if (p.tipo === 'levar') { if (!window.Local) throw this.erro('Este é o arquivo que saiu daqui. Escolha o que o caderno sem internet salvou, com nome “caderno-mudancas”.'); if (Ponte.ligada) throw this.erro('Este caderno já se atualiza sozinho com o online, então não precisa do arquivo.'); return Local.receber(p); }
     return null;
   }
 };
@@ -3699,12 +3702,258 @@ document.addEventListener('change', async e => {
 
 </script>
 <script>
+/* Sincronização entre o caderno online e os aparelhos, por um projeto do Supabase que é da própria pessoa. Os dois lados rodam este mesmo código.
+   Lá ficam só textos cifrados: k = "tipo/id", h = resumo, v = o objeto fechado com a chave "seg", que existe apenas no caderno online e nos aparelhos ligados. O servidor guarda uma sequência de versões (rev); as funções dele estão no esquema "caderno".
+   Cada volta: lê o que mudou desde a última versão que este caderno conhece, junta com o que mudou aqui (Sinc.unir, com o texto de antes no meio) e manda o resultado. Se alguém mandou algo nesse meio-tempo, o servidor recusa e a volta recomeça.
+   Online: conf/ponte = {ref, chave, casa, seg, rev, fora}; o texto de antes vem do servidor. Aparelho: meta.ponte = {ref, chave, seg, rev, fora}; o texto de antes é a loja "base" (local/local.js).
+   fora = {k: h}: o que chegou e este lado não conseguiu guardar. Fica no servidor como está, em vez de parecer apagado aqui. */
+const Ponte = {
+  fase: '', erro: '', cod: '', ult: 0, falhas: 0, roda: null, travada: false, mexido: true, aplicando: false, calma: false, gravou: null, fora: null, c: {}, tecla: 0, desde: 0, t: null, K: null, B: new Map(), bRev: -1, H: new WeakMap(), I: null, lim: 2e5, quem: Loja.novoId(), semImg: new Set(), religou: 0,
+  get cf() { return (window.Local ? Local.meta.ponte : Loja.modo === 'nuvem' && Loja.get('conf', 'ponte')) || null; },
+  get ligada() { return !!(this.cf?.seg && this.cf.ref && (window.Local ? Local.ok : Drive.m)); },
+  // Só faz sentido onde há como falar com o servidor: no caderno online configurado e no aplicativo aberto por https
+  get cabe() { return window.Local ? Local.ok && location.protocol !== 'file:' : !!this.cf?.ref; },
+  tipo: /Android/.test(navigator.userAgent) ? 'android' : /iPhone|iPad/.test(navigator.userAgent) ? 'ios' : /Windows/.test(navigator.userAgent) ? 'windows' : /Mac/.test(navigator.userAgent) ? 'mac' : 'outro',
+  espera: ms => new Promise(r => setTimeout(r, ms)),
+  parte: k => { const i = k.indexOf('/'); return [k.slice(0, i), k.slice(i + 1)]; },
+
+  // ---- chave e cifra ----
+  hex: b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join(''), resumo: s => crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)),
+  b64(u) { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); }, bin: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)),
+  async chaves(s = this.cf.seg) {
+    if (this.K?.s === s) return this.K; this.H = new WeakMap(); this.bRev = -1;
+    return this.K = { s, entra: this.hex(await this.resumo('entrar:' + s)), sal: this.hex(await this.resumo('sal:' + s)).slice(0, 16), aes: await crypto.subtle.importKey('raw', await this.resumo('cifra:' + s), 'AES-GCM', false, ['encrypt', 'decrypt']) };
+  },
+  fluxo: async (u, S) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer()),
+  // O nome do item entra na conta da cifra: um texto não pode ser trocado por outro no servidor
+  async fecha(k, u, aperta) { const z = aperta && u.length > 300 && 'CompressionStream' in window, iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(k) }, this.K.aes, z ? await this.fluxo(u, new CompressionStream('gzip')) : u)), r = new Uint8Array(13 + c.length); r[0] = z ? 1 : 0; r.set(iv, 1); r.set(c, 13); return this.b64(r); },
+  async abre(k, t) { const u = this.bin(t), p = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(1, 13), additionalData: new TextEncoder().encode(k) }, this.K.aes, u.subarray(13))); return u[0] ? this.fluxo(p, new DecompressionStream('gzip')) : p; },
+  async fechaObj(k, o) { return this.fecha(k, new TextEncoder().encode(JSON.stringify(o)), true); }, async abreObj(k, t) { return JSON.parse(new TextDecoder().decode(await this.abre(k, t))); },
+  async aosPoucos(L, f, n = 32) { const R = []; for (let i = 0; i < L.length; i += n) R.push(...await Promise.all(L.slice(i, i + n).map(f))); return R; },
+
+  // ---- conversa com o servidor ----
+  async sql(q) { const r = await Drive.m.callTool('Supabase', 'execute_sql', { project_id: this.cf.ref, query: q }, { cache: false }); return [r?.payload, ...(r?.content || []).map(b => b?.text)].filter(Boolean).map(x => typeof x === 'string' ? x : JSON.stringify(x)).find(x => x.includes('CAD1|')) || ''; },
+  async pede(f, ...a) {
+    const K = await this.chaves(), c = this.cf, q = a.join('|'); if (!/^[\w+\/=.:,;|@-]*$/.test(q) || !/^[a-z0-9]{20}$/.test(c.ref)) throw { code: 'pedido' }; let t;
+    if (window.Local) {
+      let r; try { r = await fetch(`https://${c.ref}.supabase.co/rest/v1/rpc/caderno`, { method: 'POST', headers: { apikey: c.chave, 'content-type': 'application/json' }, body: JSON.stringify({ s: K.entra, f, a: q }), signal: AbortSignal.timeout(9e4), cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }); t = await r.text(); } catch (e) { throw { code: navigator.onLine ? 'mudo' : 'semrede' }; }
+      if (!r.ok) throw { code: r.status === 540 ? 'pausado' : 'mudo', status: r.status };
+    } else t = await this.sql(`select public.caderno('${K.entra}', '${f}', '${q}') as r`);
+    const m = /CAD1\|([\w+\/=.:,;|@-]*)\|FIM/.exec(t); if (!m) throw { code: 'mudo' }; if (m[1].startsWith('erro|')) throw { code: m[1].slice(5) }; return m[1];
+  },
+  corta: (r, n) => { const P = []; let i = 0; while (P.length < n) { const j = r.indexOf('|', i); P.push(r.slice(i, j)); i = j + 1; } return [...P, r.slice(i)]; }, itens: s => s ? s.split(';').map(x => x.split(',')) : [],
+  // O que mudou no servidor depois da versão "rev": até qual versão, e um mapa k → {h, o}
+  async novidades(rev) {
+    const D = new Map(); let ate = 0, cur = '', mais = true;
+    while (mais) {
+      let r; try { r = await this.pede('le', window.Local ? Local.meta.ap : 'online', this.tipo, rev, ate, cur, window.Local ? 15e5 : this.lim); } catch (e) { if (e?.code === 'response_too_large' && this.lim > 1e4) { this.lim = Math.round(this.lim / 3); continue; } throw e; }
+      const [a, m, I] = this.corta(r, 2), L = this.itens(I); ate = +a; mais = m === '1' && L.length > 0; for (const [k, h, v] of L) D.set(k, { h, v }); if (L.length) cur = L.at(-1)[0];
+    }
+    await this.aosPoucos([...D], async ([k, x]) => { try { x.o = x.v === '-' ? null : await this.abreObj(k, x.v); } catch (e) { x.ruim = true; } x.v = null; }); return { ate, D };
+  },
+
+  // ---- os dois lados na mesma língua ----
+  // Uma imagem criada em um aparelho tem outro nome no caderno online; no servidor vale sempre o primeiro nome
+  get trocas() { return window.Local ? {} : Loja.get('conf', 'sem-net')?.trocas || {}; },
+  hr(o) { let h = this.H.get(o); if (!h) this.H.set(o, h = Docs.resumo(this.K.sal + Loja.canon(o))); return h; },
+  hl(o, V) { if (!o) return ''; let h = this.H.get(o); if (!h) this.H.set(o, h = Docs.resumo(this.K.sal + Loja.canon(Sinc.trocar(o, V)))); return h; },
+  locais() { const M = new Map(); for (const t of Sinc.TIPOS) for (const o of Loja.lista(t)) if (Sinc.viaja(t, o.id)) M.set(t + '/' + o.id, o); if (!window.Local) for (const p of Periodos.L) M.set('per/' + p.id, { ...p, id: 'per-' + p.id, macos: [] }); return M; },
+  // Resumos do que este caderno e o servidor tinham em comum na versão "rev"
+  async comum(rev) {
+    if (window.Local) { this.B = new Map([...Local.base].map(([k, o]) => [k, this.hr(o)])); return; } if (this.bRev === rev) return;
+    const B = new Map(); let mais = rev > 0, cur = ''; while (mais) { const [m, I] = this.corta(await this.pede('mapa', rev, cur), 1), L = this.itens(I); for (const [k, h] of L) B.set(k, h); mais = m === '1' && L.length > 0; if (mais) cur = L.at(-1)[0]; } this.B = B; this.bRev = rev;
+  },
+  // Como cada item estava no servidor em uma versão. o = undefined: ele já não sabe
+  async em(rev, K) {
+    const R = new Map(); let F = [...K];
+    while (F.length) {
+      let L; try { L = this.itens(await this.pede('versao', rev, this.lim, F.slice(0, 40).join(','))); } catch (e) { if (e?.code === 'response_too_large' && this.lim > 1e4) { this.lim = Math.round(this.lim / 3); continue; } throw e; }
+      if (!L.length) throw { code: 'mudo' }; for (const [k, h, v] of L) R.set(k, { h, o: v === '?' ? undefined : v === '-' ? null : await this.abreObj(k, v).catch(() => undefined) }); F = F.filter(k => !R.has(k));
+    } return R;
+  },
+  // Os textos de antes, só do que mudou dos dois lados
+  async deAntes(K, rev) {
+    const R = new Map(); if (window.Local) { for (const k of K) R.set(k, Local.base.get(k) || null); return R; } for (const k of K) if (!this.B.has(k)) R.set(k, null); for (const [k, x] of await this.em(rev, K.filter(k => !R.has(k)))) R.set(k, x.o); return R;
+  },
+  // O que está sendo enviado, anotado antes de enviar: {s, rev, K: {k: h}}
+  indo(I) { try { I ? localStorage.setItem('caderno-indo', JSON.stringify(I)) : localStorage.removeItem('caderno-indo'); } catch (e) {} }, foi() { try { return JSON.parse(localStorage.getItem('caderno-indo')) || {}; } catch (e) { return {}; } },
+  // A resposta do último envio se perdeu? Pergunta ao servidor se ele chegou, e só então segue. Sem isso, o que já foi contaria duas vezes
+  async confere(rev) {
+    const I = this.foi(); if (!I.K) return rev; const K = Object.keys(I.K), foi = async k => [...(await this.em(rev + 1, k))].every(([k, x]) => x.o !== undefined && x.h === I.K[k]);
+    if (I.s !== this.K.sal || I.rev !== rev || !await foi(K.slice(0, 1))) { this.indo(null); return rev; }
+    if (window.Local) { const M = await this.em(rev + 1, K); if ([...M].every(([k, x]) => x.o !== undefined && x.h === I.K[k])) await Local.aplicar(new Map(), new Map([...M].map(([k, x]) => [k, x.o])), { rev: rev + 1 }); }
+    else { await this.comum(rev); for (const k of K) I.K[k] ? this.B.set(k, I.K[k]) : this.B.delete(k); this.bRev = rev + 1; await this.anota(rev + 1); }
+    this.indo(null); return this.cf.rev;
+  },
+  async quieto() { for (let i = 0; ; i++) { if (Nota.sujo) Nota.salvar(); if (!Loja.pendente) return; if (i > 300) throw { code: 'gravando' }; await this.espera(100); } },
+
+  // Itens que mudaram aqui e lá, de jeitos diferentes
+  disputas(D) { const V = Sinc.avesso(this.trocas); return [...D].filter(([k, x]) => { const [t, id] = this.parte(k); if (!Sinc.viaja(t, id)) return false; const l = this.hl(Loja.get(t, id), V), b = this.B.get(k) || ''; return l !== x.h && l !== b && x.h !== b; }).map(x => x[0]); },
+
+  // ---- uma volta ----
+  // Devolve falso quando precisa recomeçar
+  async volta() {
+    const L = window.Local; if (L) await Local.reler(); if (!this.cf?.seg) return true; await this.chaves(); const atras0 = this.bRev >= 0 && this.bRev !== (this.cf.rev || 0) ? this.B : null, rev = await this.confere(this.cf.rev || 0); if (!L) await Periodos.todos(); const { ate, D } = await this.novidades(rev), atras = L ? null : atras0;
+    if (ate < rev) { await this.anota(0); return false; }
+    // Começando do zero, o que não está no servidor conta como novo daqui, nunca como apagado de lá
+    if (L && !rev) await Local.soBase(D); await this.comum(rev);
+    // Outra janela sincronizou: as mudanças dela podem estar chegando ainda
+    if (atras) await this.espera(2500);
+    if (D.size) {
+      const antes = new Map(); for (;;) { await this.quieto(); const falta = this.disputas(D).filter(k => !antes.has(k)); if (!falta.length) break; for (const [k, b] of await this.deAntes(falta, rev)) antes.set(k, b); }
+      // A nota aberta com alguém digitando não muda de repente: tenta de novo quando a pessoa parar
+      if (rota.nome === 'nota' && D.has('notas/' + Nota.id) && ['nc', 'nt'].includes(document.activeElement?.id) && Date.now() - this.tecla < 12000) throw { code: 'depois' };
+      const c = this.junta(D, antes, ate); for (const t in c) this.c[t] = (this.c[t] || 0) + c[t]; achaNota.limpar(); redesenhar(); await this.gravou; if (!L) { await this.quieto(); await this.anota(ate); }
+    }
+    // Só depois de tudo estar guardado aqui é que o servidor fica sabendo
+    await this.quieto(); return this.manda(ate, atras);
+  },
+  // Daqui até gravar, nada espera: ninguém digita no meio
+  junta(D, antes, ate) {
+    this.gravou = null; const fora = Object.fromEntries(Object.entries(this.cf.fora || {}).filter(([k]) => !D.has(k))), L = window.Local, T = this.trocas, V = Sinc.avesso(T), loc = this.locais(), G = new Map(), c = { notas: 0, cartoes: 0, dias: 0, outros: 0, copias: 0 }, mats = [...loc].filter(([k]) => k.startsWith('materias/')), delas = [...D].filter(([k, x]) => k.startsWith('materias/') && x.o);
+    // A mesma matéria criada nos dois lados vira uma só: no aparelho sai a daqui; no online, a que veio
+    const iguais = L ? Sinc.mesmas(mats.filter(([k]) => D.has(k) ? !D.get(k).o : !this.B.has(k)).map(x => x[1]), [...delas.map(([, x]) => x.o), ...mats.filter(([k]) => this.B.has(k) && !D.has(k)).map(x => x[1])]) : Sinc.mesmas(delas.filter(([k]) => !this.B.has(k) && !loc.has(k)).map(([, x]) => x.o), mats.filter(([k]) => !D.has(k)).map(x => x[1]));
+    for (const [k, x] of D) {
+      const [t, id] = this.parte(k); if (t === 'per') { if (L && /^[\w-]{1,50}$/.test(id) && (!x.o || (Array.isArray(x.o.mats) && Array.isArray(x.o.ts)))) G.set('conf/per-' + id, x.o && { ...x.o, id: 'per-' + id, macos: [], limpo: true }); continue; }
+      if (!Sinc.viaja(t, id)) continue; if (x.ruim || (x.o && (x.o.id !== id || !Sinc.bom(t, x.o)))) { fora[k] = x.h; continue; }
+      const l = loc.get(k) || null, lh = this.hl(l, V), bh = this.B.get(k) || '', r = Sinc.trocar(x.o, T); let v = l;
+      if (lh === x.h || x.h === bh) continue; if (lh === bh || !l) v = r;
+      else { const b0 = antes.get(k), b = b0 && Sinc.trocar(b0, T); if (!r) v = t === 'notas' && b?.corpo !== l.corpo ? l : null; else if (t === 'dias' && !b && bh) v = Object.fromEntries([...new Set([...Object.keys(r), ...Object.keys(l)])].map(q => [q, typeof (r[q] ?? l[q]) === 'number' ? Math.max(r[q] || 0, l[q] || 0) : r[q] ?? l[q]])); else { const u = Sinc.unir(t, b || null, l, r); v = u.o; if (u.copia && !loc.has('notas/' + u.copia.id) && !D.has('notas/' + u.copia.id)) { G.set('notas/' + u.copia.id, u.copia); c.copias++; } } }
+      if (v !== l) { G.set(k, v); c[t in c ? t : 'outros']++; }
+    }
+    if (Object.keys(iguais).length) { for (const [k, o] of new Map([...loc, ...G])) if (o?.mat && iguais[o.mat]) G.set(k, { ...o, mat: iguais[o.mat] }); for (const m of Object.keys(iguais)) G.set('materias/' + m, null); }
+    for (const [k, x] of D) x.o ? this.B.set(k, x.h) : this.B.delete(k); this.bRev = ate;
+    this.aplicando = true; try { if (L) this.gravou = Local.aplicar(G, new Map([...D].filter(([, x]) => !x.ruim).map(([k, x]) => [k, x.o])), { rev: ate, fora }); else for (const [k, v] of G) { const [t, id] = this.parte(k); if (!v) Loja.tirar(t, id); else if (Loja.por(t, v, true) === false && D.has(k)) fora[k] = D.get(k).h; } } finally { this.aplicando = false; } this.fora = fora; return c;
+  },
+  async manda(rev, atras) {
+    const L = window.Local, V = Sinc.avesso(this.trocas), M = this.locais(), S = [], fora = this.fora || this.cf.fora || {}, pula = (k, h) => { if (fora[k]) return true; const b = this.B.get(k); if (atras && h !== b && h === (atras.get(k) || '')) return this.mexido = true; return false; };
+    for (const [k, o] of M) if ((!o.ex || this.B.has(k)) && this.hl(o, V) !== this.B.get(k) && !pula(k, this.hl(o, V))) S.push([k, this.hl(o, V), Sinc.trocar(o, V)]);
+    // Um tipo que esta versão do app não conhece não foi apagado: só não aparece aqui
+    for (const k of this.B.keys()) if (!M.has(k) && (k.startsWith('per/') ? !L : Sinc.viaja(...this.parte(k))) && !pula(k, '')) S.push([k, '', null]); if (!S.length) return true;
+    await this.mandaImagens(S.map(x => x[2])); const teto = L ? 12e5 : 5e5; let i = 0;
+    while (i < S.length) {
+      const lote = [], txt = []; let tam = 0; while (i < S.length && lote.length < 1500) { const [k, h, o] = S[i], v = o ? await this.fechaObj(k, o) : '-'; if (txt.length && tam + v.length + 80 > teto) break; tam += v.length + 80; txt.push(`${k},${h},${v}`); lote.push([k, o, h]); i++; }
+      this.indo({ s: this.K.sal, rev, K: Object.fromEntries(lote.map(([k, , h]) => [k, h])) }); const [r, n] = (await this.pede('poe', rev, '', 0, txt.join(';'))).split('|'); if (r === 'mudou') { this.indo(null); return false; } if (r !== 'ok') throw { code: 'mudo' };
+      rev = +n; for (const [k, o, h] of lote) o ? this.B.set(k, h) : this.B.delete(k); this.bRev = rev; if (L) await Local.aplicar(new Map(), new Map(lote.map(([k, o]) => [k, o])), { rev }); else await this.anota(rev); this.indo(null);
+    }
+    return true;
+  },
+  async anota(rev) { if (window.Local) return Local.aplicar(new Map(), new Map(), { rev }); Loja.por('conf', { ...this.cf, rev, fora: this.fora || this.cf.fora || {} }, true); await Loja.salvo('conf/ponte', 2e4); },
+
+  // ---- imagens ----
+  async la(novo) { if (!this.I || novo) this.I = new Set(this.corta(await this.pede('imgs'), 1)[1].split(';').filter(Boolean)); return this.I; },
+  async mandaImagens(O) {
+    const Q = [...Sinc.imagens(O)].filter(id => /^[\w-]{1,80}$/.test(id) && !this.semImg.has(id)); if (!Q.length) return; const I = await this.la(), T = this.trocas, teto = window.Local ? 12e5 : 5e5;
+    for (const id of Q) {
+      if (I.has(id)) continue; let t; try { const r = await arqDe(T[id] || id); if (!r.ok) throw 0; const b = await r.blob(); if (!/^image\/(png|jpeg|webp|gif)$/.test(b.type)) throw 0; const u = new Uint8Array(await b.arrayBuffer()), c = new TextEncoder().encode(b.type + '\n'), j = new Uint8Array(c.length + u.length); j.set(c); j.set(u, c.length); t = await this.fecha('img/' + id, j); } catch (e) { this.semImg.add(id); continue; }
+      const n = Math.ceil(t.length / teto); try { for (let i = 0; i < n; i++) await this.pede('img_poe', id, i, n, t.slice(i * teto, (i + 1) * teto)); I.add(id); } catch (e) { if (e?.code !== 'cheio') throw e; this.semImg.add(id); }
+    }
+  },
+  async pegaImagem(id) { let t = '', n = 1; for (let i = 0; i < n; i++) { const [q, x] = this.corta(await this.pede('img_le', id, i), 1); n = +q; t += x; } if (!t) return null; const u = await this.abre('img/' + id, t), f = u.indexOf(10), m = new TextDecoder().decode(u.subarray(0, f)); return /^image\/(png|jpeg|webp|gif)$/.test(m) ? new Blob([u.subarray(f + 1)], { type: m }) : null; },
+  // As que faltam aqui. No online, uma imagem de aparelho vira arquivo do caderno e ganha o nome de lá
+  async trazImagens() {
+    const Q = [...Sinc.imagens([...Loja.lista('notas'), ...Loja.lista('cartoes')])].filter(id => /^[\w-]{1,80}$/.test(id) && (window.Local ? !Local.temImg(id) : /^loc-/.test(id)) && !this.semImg.has(id)); if (!Q.length || (!window.Local && !Img.a)) return; const I = await this.la(true); let n = 0;
+    for (const id of Q) {
+      if (!I.has(id)) continue; let b; try { b = await this.pegaImagem(id); } catch (e) { if (e?.code) throw e; } if (!b) { I.delete(id); continue; } n++; if (window.Local) { await Local.poeImg(id, b); continue; }
+      const cf = () => ({ ap: {}, trocas: {}, ...Loja.get('conf', 'sem-net'), id: 'sem-net' }); let a = cf().trocas[id]; if (!a) { try { a = (await Img.a.upload(b)).id; } catch (e) { this.semImg.add(id); continue; } Loja.por('conf', { ...cf(), trocas: { ...cf().trocas, [id]: a } }, true); }
+      this.aplicando = true; try { for (const t of ['notas', 'cartoes']) for (const o of Loja.lista(t)) { const v = Sinc.trocar(o, { [id]: a }); if (v !== o) Loja.por(t, v, true); } } finally { this.aplicando = false; }
+    }
+    if (n) { if (rota.nome === 'nota' && Nota.modo === 'ler' && $('#lido')) Nota.lido(); else redesenhar(); }
+  },
+
+  // ---- quando ----
+  sinc(pediu) {
+    if (!this.ligada) return Promise.resolve(); if (pediu) this.travada = false; if (this.travada) return Promise.resolve(); if (this.roda) return this.roda; clearTimeout(this.t); this.fase = 'indo'; this.c = {}; this.pinta();
+    return this.roda = (async () => {
+      let feito = true;
+      try {
+        const voltas = async () => { for (let i = 0; i < 8; i++) { this.mexido = false; this.desde = 0; if (await this.volta()) { await this.trazImagens(); return; } await this.espera(150 + Math.random() * 500); } throw { code: 'mudo' }; };
+        if (window.Local) { if (navigator.locks) await navigator.locks.request('caderno-ponte', { ifAvailable: true }, async l => { if (l) await voltas(); else feito = false; }); else await voltas(); }
+        else if (await Loja.vez('ponte', this.quem, 9e4)) try { await voltas(); } finally { Loja.vez('ponte', this.quem, 1000); } else feito = false;
+        if (feito) { this.ult = Date.now(); this.erro = this.cod = ''; this.falhas = 0; if (this.c.copias) aviso(this.c.copias === 1 ? 'Uma nota tinha mudado em dois lugares. Guardei as duas versões.' : `${this.c.copias} notas tinham mudado em dois lugares. Guardei as duas versões de cada uma.`); }
+      } catch (e) {
+        if (e?.code === 'depois') this.calma = this.mexido = true; else { this.mexido = true; this.falhas++; this.cod = e?.code || 'mudo'; if (!window.Local && ['tool_error', 'mudo', 'upstream_error', 'server_unavailable'].includes(this.cod)) await this.religar().catch(() => {}); this.erro = this.msg(this.cod); if (['chave', 'cheio', 'pedido', 'grande', 'server_not_connected', 'needs_reauth', 'not_in_manifest', 'approval_required', 'consent_required', 'selection_required', 'blocked_by_policy'].includes(this.cod)) this.travada = true; if (!e?.code) console.warn('sincronização', e); }
+      } finally { this.roda = null; this.fase = ''; this.pinta(); this.marca(this.calma ? 15000 : undefined); this.calma = false; }
+    })();
+  },
+  // O plano gratuito adormece depois de uns dias sem uso. O caderno online acorda o projeto sozinho
+  async religar() {
+    const r = await Drive.m.callTool('Supabase', 'get_project', { id: this.cf.ref }, { cache: false }), s = /"status\\*"\s*:\s*\\*"([A-Z_]+)/.exec(JSON.stringify([r?.payload, r?.content]))?.[1] || ''; if (!s || s === 'ACTIVE_HEALTHY') return; this.cod = 'religando';
+    if (/INACTIVE|PAUSED/.test(s) && Date.now() - this.religou > 6e5) { this.religou = Date.now(); await Drive.m.callTool('Supabase', 'restore_project', { project_id: this.cf.ref }, { cache: false }); }
+  },
+  msg: c => ({
+    semrede: 'Sem internet agora. O que você fizer fica guardado e vai sozinho depois.', mudo: window.Local ? 'O servidor não respondeu. Vou tentar de novo sozinho. Se continuar, abra o caderno online: ele religa a sincronização.' : 'O Supabase não respondeu. Vou tentar de novo sozinho.', pausado: 'A sincronização adormeceu por falta de uso. Abra o caderno online, que ele religa sozinho.', religando: 'A sincronização tinha adormecido por falta de uso. Já pedi para religar, e isso leva alguns minutos.',
+    chave: window.Local ? 'Este aparelho foi desligado da sincronização. O que está aqui continua guardado. Para voltar, ligue de novo com um código do caderno online.' : 'A sincronização foi reiniciada em outro lugar. Desligue e ligue de novo.', cheio: 'O espaço gratuito do Supabase acabou. Nada se perdeu, mas as mudanças novas não estão indo.', gravando: 'Ainda estou salvando suas últimas mudanças. Vou tentar de novo sozinho.',
+    server_not_connected: 'O Supabase não está ligado na sua conta do Claude. Abra Configurações, Conectores, ligue o Supabase e tente de novo.', needs_reauth: 'O acesso ao Supabase venceu. Ligue de novo em Configurações, Conectores, e tente outra vez.', blocked_by_policy: 'O uso do Supabase está bloqueado aqui. Em Configurações, Conectores, Supabase, permita “execute_sql”.', selection_required: 'Há mais de um Supabase na sua conta. Tente de novo e escolha qual usar.',
+    ...Object.fromEntries(['not_in_manifest', 'approval_required', 'consent_required'].map(k => [k, 'Falta a sua permissão para usar o Supabase. Tente de novo e escolha permitir sempre. Se o pedido não aparecer, abra Configurações, Conectores, Supabase, e permita “execute_sql”.']))
+  })[c] || 'Não consegui sincronizar agora. Vou tentar de novo sozinho.',
+  marca(ms) { clearTimeout(this.t); if (!this.ligada || this.travada) return; const m = window.Local ? 6000 : 12000; this.t = setTimeout(() => { if (document.hidden && !this.mexido) return this.marca(); this.sinc(); }, ms ?? (this.falhas ? Math.min(3e5, 15e3 * 2 ** this.falhas) : this.mexido ? m : window.Local ? 3e4 : 6e4)); },
+  mexeu(t, id) { if (this.aplicando || !this.ligada || !(Sinc.viaja(t, id) || (t === 'conf' && id.startsWith('per-') && !window.Local))) return; this.mexido = true; this.desde ||= Date.now(); if (!this.roda && !this.falhas) this.marca(Math.max(500, Math.min(window.Local ? 6000 : 12000, this.desde + 45000 - Date.now()))); },
+  comecar() {
+    Loja.aoMexer = (t, id) => this.mexeu(t, id); const ja = () => { if (this.ligada && !document.hidden) { this.falhas = 0; this.marca(1200); } };
+    addEventListener('online', ja); document.addEventListener('visibilitychange', () => { if (!document.hidden) ja(); else if (this.mexido && this.ligada && !this.roda && !this.falhas) this.sinc(); }); addEventListener('offline', () => { if (this.ligada) { this.cod = 'semrede'; this.erro = this.msg('semrede'); this.pinta(); } });
+    document.addEventListener('input', e => { if (['nc', 'nt'].includes(e.target.id)) this.tecla = Date.now(); }, true); if (this.ligada) this.marca(800); this.pinta();
+  },
+
+  // ---- telas ----
+  hora() { const d = new Date(this.ult), h = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? `às ${h}` : `${curta(+d)}, às ${h}`; },
+  rotulo() { if (!this.ligada) return ''; if (this.cod === 'semrede') return 'Sem internet, guardado aqui'; if (this.erro) return 'Sincronização parada'; return this.ult ? `Sincronizado ${this.hora()}` : this.fase ? 'Sincronizando…' : ''; },
+  linha() { return this.fase && !this.ult ? 'Sincronizando pela primeira vez…' : this.erro || (this.ult ? `Tudo sincronizado ${this.hora()}.` : 'Vai sincronizar assim que houver internet.'); },
+  pinta() { const e = $('#estado'), r = this.rotulo(); if (e && e.className === 'salvo' && r) e.textContent = r; $$('[data-ponte]').forEach(x => { x.textContent = this.linha(); }); const b = $('[data-a=ponte-agora]'); if (b) b.disabled = !!this.roda; },
+  painel() {
+    if (window.Local) return this.ligada ? `<p data-ponte role="status">${esc(this.linha())}</p><p class="ajuda">O que você faz aqui aparece no caderno online e nos outros aparelhos, e o contrário também.</p><p class="acoes"><button class="bt leve" data-a="ponte-agora">Sincronizar agora</button><button class="bt leve" data-a="ponte-sair">${this.cod === 'chave' ? 'Ligar de novo' : 'Desligar deste aparelho'}</button></p>` : '<p class="ajuda">Ligue uma vez, e este aparelho e o caderno online passam a se atualizar sozinhos sempre que houver internet.</p><p class="acoes"><button class="bt" data-a="ponte-codigo">Ligar ao caderno online</button></p>';
+    if (!this.cf.seg) return `<p class="ajuda">Ligue uma vez, e o caderno do tablet, do celular e este aqui passam a se atualizar sozinhos sempre que houver internet. As notas passam pelo seu Supabase cifradas: só os seus aparelhos têm a chave.</p><p class="acoes"><button class="bt" data-a="ponte-ligar"${Drive.m ? '' : ' disabled'}>Ligar sincronização</button></p>`;
+    return `<p data-ponte role="status">${esc(this.linha())}</p><div id="pt-ap"></div><p class="acoes"><button class="bt" data-a="ponte-aparelho">Ligar um aparelho</button><button class="bt leve" data-a="ponte-agora">Sincronizar agora</button><button class="bt leve" data-a="ponte-fim">Desligar</button></p>`;
+  },
+  redesenha() { const e = $('#aj-net'); if (e) { e.innerHTML = Sinc.painel(); this.aparelhos(); } },
+  async aparelhos() {
+    if (window.Local || !this.ligada || !$('#pt-ap')) return; const L = this.itens(await this.pede('quem').catch(() => '')), e = $('#pt-ap'); if (!e) return; const N = { android: 'Tablet ou celular', ios: 'iPhone ou iPad', windows: 'Computador', mac: 'Mac' };
+    e.innerHTML = L.length ? `<ul class="mini">${L.map(([, t, v]) => { const d = v * 1000, m = Math.round((Date.now() - d) / 6e4); return `<li><b>${N[t] || 'Aparelho'}</b><small>${m < 2 ? 'sincronizou agora' : m < 60 ? `sincronizou há ${m} min` : `sincronizou ${curta(d)}, às ${new Date(d).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`}</small></li>`; }).join('')}</ul>` : '<p class="ajuda">Nenhum aparelho ligado ainda.</p>';
+  },
+  RE: /([a-z0-9]{20})\.([\w-]{20,90})\.([\w-]{43})(?![\w-])/,
+  codigo() { const c = this.cf; return `${c.ref}.${c.chave}.${c.seg}`; },
+  // Um código manda as notas deste aparelho para o projeto de quem o criou, então a pessoa sempre confirma antes
+  perguntar(cod) {
+    const m = this.RE.exec(cod || ''), troca = this.ligada && m && this.cf.ref !== m[1];
+    const d = Dlg.abrir(`${topoDlg('Ligar ao caderno online')}<form class="drv" id="f-ponte">${m ? `<p>Este aparelho vai receber as notas do seu caderno online e enviar as que estão aqui.</p><p class="ajuda">Só continue se foi você que acabou de criar este código, em “Ligar um aparelho”.${troca ? ' Este aparelho já está ligado a outro caderno e vai trocar.' : ''}</p>` : `<ol class="passo"><li>Abra o caderno online, no claude.ai, e entre em Ajustes.</li><li>Em “Tablet e celular”, toque em “Ligar um aparelho” e copie o código.</li><li>Cole o código aqui.</li></ol><label>Código<textarea id="pt-cod" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" required></textarea></label>`}<p class="erro" id="pt-erro" role="alert"></p><footer><button type="button" class="bt leve" data-a="fechar">Agora não</button><button class="bt">Ligar</button></footer></form>`);
+    $('#f-ponte', d).onsubmit = async e => {
+      e.preventDefault(); const x = m || this.RE.exec($('#pt-cod').value.replace(/\s+/g, '')); if (!x) { $('#pt-erro').textContent = 'Este código não está completo. Copie de novo no caderno online e cole inteiro.'; return; }
+      const b = $('.bt:not(.leve)', e.target); b.disabled = true; b.textContent = 'Ligando…'; while (this.roda) await this.roda; const velho = Local.meta.ponte || null; await Local.ligar({ ref: x[1], chave: x[2], seg: x[3], rev: velho?.seg === x[3] ? velho.rev : 0 }); Object.assign(this, { K: null, I: null, fora: null, ult: 0, semImg: new Set() }); await this.sinc(true);
+      if (this.cod === 'chave') { await Local.ligar(velho); this.erro = this.cod = ''; this.travada = false; const p = $('#pt-erro'); if (p) p.textContent = 'O caderno online não reconheceu este código. Crie outro em “Ligar um aparelho”.'; b.disabled = false; b.textContent = 'Ligar'; return; }
+      if ($('#f-ponte')) Dlg.fechar(); redesenhar(); const n = Loja.D.notas.size; aviso(this.erro ? `Ligado. ${this.erro}` : `Pronto. Este aparelho está ligado${n ? ` e tem ${plural(n, 'nota', 'notas')}` : ''}.`); Local.convite();
+    };
+  }
+};
+A['ponte-agora'] = async () => { if (!Ponte.ligada) return aviso(Ponte.msg('server_not_connected')); const antes = Ponte.ult; await Ponte.sinc(true); Ponte.aparelhos(); aviso(Ponte.erro || (Ponte.ult > antes ? 'Tudo sincronizado.' : 'Outra janela do Caderno está sincronizando agora.')); };
+A['ponte-codigo'] = () => Ponte.perguntar();
+A['ponte-sair'] = async () => { const chave = Ponte.cod === 'chave'; while (Ponte.roda) await Ponte.roda; await Local.ligar(null); Ponte.erro = Ponte.cod = ''; Ponte.ult = 0; Ponte.travada = false; if (chave) return Ponte.perguntar(); Ponte.redesenha(); redesenhar(); aviso('Desligado. As notas continuam guardadas neste aparelho.'); };
+A['ponte-ligar'] = async el => {
+  el.disabled = true; el.textContent = 'Ligando…'; const c = Ponte.cf, s = Ponte.b64(crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  try {
+    const K = await Ponte.chaves(s), t = await Ponte.sql(`select caderno.liga('${Ponte.hex(await Ponte.resumo(K.entra))}') as r`); if (!t.includes('CAD1|ok|FIM')) throw { code: 'mudo' };
+    Loja.por('conf', { ...c, seg: s, rev: 0, fora: {} }, true); Object.assign(Ponte, { I: null, fora: null, bRev: -1, semImg: new Set(), ult: 0, erro: '', cod: '' }); await Ponte.sinc(true); Ponte.redesenha(); if (Ponte.erro) return aviso(Ponte.erro); A['ponte-aparelho']();
+  } catch (e) { Ponte.K = null; aviso(Ponte.msg(e?.code)); Ponte.redesenha(); }
+};
+A['ponte-fim'] = () => { Dlg.abrir(`${topoDlg('Desligar a sincronização')}<div class="drv"><p>A cópia que está no Supabase é apagada, e os aparelhos param de receber mudanças. As notas continuam aqui e em cada aparelho.</p><footer class="acoes"><button class="bt leve" data-a="fechar">Agora não</button><button class="bt" data-a="ponte-fim-ja">Desligar</button></footer></div>`); };
+A['ponte-fim-ja'] = async el => {
+  el.disabled = true; try { while (Ponte.roda) await Ponte.roda; if (!(await Ponte.sql('select caderno.desliga() as r')).includes('CAD1|ok|FIM')) throw { code: 'mudo' }; const { seg, rev, fora, ...c } = Ponte.cf; clearTimeout(Ponte.t); Loja.por('conf', c, true); Object.assign(Ponte, { K: null, ult: 0, erro: '', cod: '', bRev: -1, fora: null }); Dlg.fechar(); $('#estado').textContent = ''; aviso('Sincronização desligada.'); } catch (e) { el.disabled = false; aviso(Ponte.msg(e?.code)); }
+};
+A['ponte-aparelho'] = () => {
+  const c = Ponte.cf, k = Ponte.codigo(), casa = linkSeguro(c.casa || '');
+  const d = Dlg.abrir(`${topoDlg('Ligar um aparelho')}<div class="drv"><ol class="passo"><li>No tablet ou no celular, abra o Caderno pelo ícone dele${casa ? ` (ou <a href="${esc(casa)}" target="_blank" rel="noopener noreferrer">por este endereço</a>)` : ''} e entre em Ajustes.</li><li>Toque em “Ligar ao caderno online”. Se esse botão não aparecer, feche o Caderno e abra de novo.</li><li>Cole este código:</li></ol><label class="so-ler">Código<textarea id="pt-meu" rows="4" readonly>${esc(k)}</textarea></label><p class="acoes"><button class="bt" data-a="ponte-copiar">Copiar código</button>${casa ? `<a class="bt leve" href="${esc(casa)}#ligar=${esc(k)}" target="_blank" rel="noopener noreferrer">Ligar este mesmo aparelho</a>` : ''}</p><p class="ajuda">Quem tiver este código lê as suas notas. Não mande para ninguém.</p></div>`, { classe: 'largo' }); $('#pt-meu', d).onfocus = e => e.target.select();
+};
+A['ponte-copiar'] = async el => { const t = $('#pt-meu'); let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (x) {} } if (ok) { el.textContent = 'Copiado'; setTimeout(() => { if (el.isConnected) el.textContent = 'Copiar código'; }, 2500); } else aviso('Segure o dedo sobre o código e escolha Copiar.'); };
+
+</script>
+<script>
 /* Só na versão sem internet: entra no lugar do claude.ai e guarda tudo neste aparelho, no IndexedDB "caderno-local".
    itens = o caderno como está agora; base = como ele saiu do online; env = o que já foi salvo para levar de volta; img = imagens; meta = {ap, n, feito, ida, salvou}.
    Quem monta a página é Sinc.pagina (js/sinc.js), que explica também os dois arquivos de ida e volta. */
 window.Local = (() => {
-  const NOME = 'caderno-local', LOJAS = ['itens', 'base', 'env', 'img', 'meta'], DIARIO = 'caderno-diario-', aba = DIARIO + Math.random().toString(36).slice(2), base = new Map(), env = new Map(), urls = new Map(), imgs = new Map(), meta = { ap: '', n: 0, feito: '', ida: '', salvou: 0 };
-  let bd = null, canal = null, instala = null, novidade = '';
+  const NOME = 'caderno-local', LOJAS = ['itens', 'base', 'env', 'img', 'meta'], DIARIO = 'caderno-diario-', aba = DIARIO + Math.random().toString(36).slice(2), base = new Map(), env = new Map(), urls = new Map(), imgs = new Map(), meta = { ap: '', n: 0, feito: '', ida: '', salvou: 0, ponte: null };
+  let bd = null, canal = null, instala = null, novidade = '', codigo = '';
+  // O link “Ligar este mesmo aparelho” traz o código depois do #. Ele sai do endereço na hora e só vale depois que a pessoa confirma
+  const pegaCodigo = () => { const m = /^#ligar=([\w.-]+)$/.exec(location.hash); if (!m) return; codigo = m[1]; history.replaceState(null, '', '#hoje'); if (!document.body.classList.contains('abrindo')) { const c = codigo; codigo = ''; Ponte.perguntar(c); } };
   const pede = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), fim = t => new Promise((ok, no) => { t.oncomplete = () => ok(); t.onerror = t.onabort = () => no(t.error); });
   const abreBd = () => { const r = indexedDB.open(NOME, 1); r.onupgradeneeded = () => LOJAS.forEach(s => r.result.createObjectStore(s)); return pede(r); };
   const tudo = async s => { const o = bd.transaction(s).objectStore(s), [K, V] = await Promise.all([pede(o.getAllKeys()), pede(o.getAll())]); return K.map((k, i) => [k, V[i]]); };
@@ -3741,6 +3990,19 @@ window.Local = (() => {
     diario(I) { if (bd) try { I.length ? localStorage.setItem(aba, JSON.stringify(I)) : localStorage.removeItem(aba); } catch (e) {} },
     url: id => urls.get(id) || VAZIA, resposta: async id => imgs.has(id) ? new Response(imgs.get(id)) : { ok: false, status: 404 },
     vestir: h => h.replace(/src="\/_blob\/([\w-]+)"/g, (m, id) => `src="${L.url(id)}"`),
+
+    // ---- sincronização (js/ponte.js) ----
+    async ligar(p) { meta.ponte = p; const X = []; if (!p) for (const k of [...base.keys()]) if (k.startsWith('per/')) { base.delete(k); X.push(['base', k, null]); } await poe([...X, ...metas()]); },
+    async soBase(D) { const X = [...base.keys()].filter(k => !D.has(k)); X.forEach(k => base.delete(k)); await poe(X.map(k => ['base', k, null])); },
+    // O que veio, o que passa a ser o texto de antes e a versão entram juntos: ou tudo, ou nada
+    aplicar(G, nb, { rev, fora = meta.ponte?.fora || {} }) {
+      const X = []; for (const [k, v] of G) { const [t, id] = parte(k); v ? Loja.D[t].set(id, v) : Loja.D[t].delete(id); X.push(['itens', k, limpo(v)]); } for (const [k, o] of nb) { o ? base.set(k, o) : base.delete(k); X.push(['base', k, limpo(o)]); const [t, id] = parte(k); if (!G.has(k) && Loja.D[t]) X.push(['itens', k, limpo(Loja.D[t].get(id) || null)]); if (env.has(k)) { env.delete(k); X.push(['env', k, null]); } }
+      meta.ponte = { ...meta.ponte, rev, fora }; return poe([...X, ...metas()]).then(() => { if (G.size) try { canal?.postMessage([...G.keys()]); } catch (e) {} });
+    },
+    // Outra aba deste aparelho pode ter sincronizado: começa do ponto em que ela parou
+    async reler() { const p = await pede(bd.transaction('meta').objectStore('meta').get('ponte')) || null; if (JSON.stringify(p) === JSON.stringify(meta.ponte)) return; meta.ponte = p; const T = await tudo('base'); base.clear(); for (const [k, v] of T) base.set(k, v);
+      const I = new Map(await tudo('itens')); for (const t of Sinc.TIPOS) for (const id of [...Loja.D[t].keys()]) if (!I.has(t + '/' + id)) Loja.receber(t, id, null); for (const [k, v] of I) { const [t, id] = parte(k); if (Loja.D[t] && !Loja.igual(Loja.D[t].get(id), v)) Loja.receber(t, id, v); } },
+    temImg: id => imgs.has(id), async poeImg(id, b) { poeImg(id, b); await poe([['img', id, { t: b.type, b: await b.arrayBuffer() }]]); },
 
     // ---- ida e volta ----
     // Chega uma cópia do caderno online. O que mudou só lá entra, o que mudou só aqui fica, e o que mudou nos dois se junta
@@ -3783,11 +4045,12 @@ window.Local = (() => {
     // ---- telas ----
     trazer: (c = 'bt leve') => `<label class="${c} arq">Trazer do caderno online<input type="file" data-trazer accept=".html,.json,text/html,application/json"></label>`,
     conta: n => n === 1 ? '1 mudança ainda está só aqui.' : `${n.toLocaleString('pt-BR')} mudanças ainda estão só aqui.`,
+    entrada: () => Ponte.cabe ? '<button class="bt grande" data-a="ponte-codigo">Ligar ao caderno online</button>' : L.trazer('bt grande claro'),
     painel() {
-      const M = L.mudancas(), N = L.novas(M).length;
-      return `<p class="ajuda">${M.length ? (N ? L.conta(N) : 'O arquivo com as suas mudanças já foi salvo. Se ainda não levou, está na pasta Downloads.') : 'Este caderno está igual à cópia que veio do online.'} Para levar, salve as mudanças e, no caderno online, abra Ajustes e use “Trazer mudanças”.</p><p class="acoes">${M.length ? `<button class="bt${N ? '' : ' leve'}" data-a="mud-salvar">Salvar mudanças${N ? '' : ' de novo'}</button>` : ''}${L.trazer()}</p>${instala ? '<p class="acoes"><button class="bt leve" data-a="local-instalar">Instalar neste aparelho</button></p>' : ''}`;
+      const inst = instala ? '<p class="acoes"><button class="bt leve" data-a="local-instalar">Instalar neste aparelho</button></p>' : ''; if (Ponte.ligada) return Ponte.painel() + inst; const M = L.mudancas(), N = L.novas(M).length;
+      const arq = `<p class="ajuda">${M.length ? (N ? L.conta(N) : 'O arquivo com as suas mudanças já foi salvo. Se ainda não levou, está na pasta Downloads.') : 'Este caderno está igual à cópia que veio do online.'} Para levar, salve as mudanças e, no caderno online, abra Ajustes e use “Trazer mudanças”.</p><p class="acoes">${M.length ? `<button class="bt${N ? '' : ' leve'}" data-a="mud-salvar">Salvar mudanças${N ? '' : ' de novo'}</button>` : ''}${L.trazer()}</p>`; return (Ponte.cabe ? `${Ponte.painel()}<details><summary>Levar em um arquivo</summary>${arq}</details>` : arq) + inst;
     },
-    bloco() { const N = L.novas().length; return N && base.size ? `<section class="bloco"><header><h2>Caderno online</h2><button class="bt leve" data-a="mud-salvar">Salvar mudanças</button></header><p class="ajuda">${L.conta(N)} Quando tiver internet, leve o arquivo para o caderno online.</p></section>` : ''; },
+    bloco() { if (Ponte.ligada) return Ponte.travada ? `<section class="bloco"><header><h2>Caderno online</h2><button class="bt leve" data-a="ajustes">Ver</button></header><p class="ajuda">${esc(Ponte.erro)}</p></section>` : ''; const N = L.novas().length; return N && base.size ? `<section class="bloco"><header><h2>Caderno online</h2><button class="bt leve" data-a="mud-salvar">Salvar mudanças</button></header><p class="ajuda">${L.conta(N)} Quando tiver internet, leve o arquivo para o caderno online.</p></section>` : ''; },
     // Aberto numa aba do navegador, oferece virar aplicativo: ícone próprio, tela inteira, sem barra de endereço
     convite(feito) {
       const v = document.querySelector('.instale'), tira = () => { v?.remove(); document.body.classList.remove('sem-guarda'); }; let nao = 0; try { nao = +localStorage.getItem('caderno-convite') || 0; } catch (e) {}
@@ -3796,11 +4059,28 @@ window.Local = (() => {
       f.innerHTML = feito ? '<p>Instalado. Feche esta página e abra o Caderno pelo ícone dele.</p>' : `<p>${instala ? 'Instale o Caderno: ele abre pelo próprio ícone, em tela inteira, sem o navegador.' : 'Já instalou? Abra pelo ícone do Caderno. Se não, abra o menu do navegador, toque em “Adicionar à tela inicial” e depois em “Instalar”.'}</p><span>${instala ? '<button class="bt" data-a="local-instalar">Instalar</button>' : ''}<button class="bt claro" data-a="convite-nao">Agora não</button></span>`;
       if (!v) { document.body.prepend(f); document.body.classList.add('sem-guarda'); }
     },
+    guia() {
+      const on = Ponte.ligada; $('#main').innerHTML = `<section class="campo"><div class="dentro"><div class="fala"><h1>O caderno neste aparelho</h1><p>${on ? 'Abre com ou sem internet e se atualiza sozinho com o caderno online.' : 'Abre com ou sem internet. Ligue ao caderno online para as notas virem para cá.'}</p>${on ? '' : '<p class="acoes"><button class="bt grande" data-a="ponte-codigo">Ligar ao caderno online</button></p>'}</div></div></section>
+  <div class="pag uso"><section class="bloco"><header><h2>Como funciona</h2></header><ol class="rotina">
+    <li><h3>Ligar uma vez</h3><div><p>${on ? 'Este aparelho já está ligado.' : 'No caderno online, em Ajustes, toque em “Ligar um aparelho” e copie o código. Aqui, toque em “Ligar ao caderno online” e cole.'}</p></div></li>
+    <li><h3>Estudar</h3><div><p>Leia, escreva e revise como sempre. Cada mudança é guardada na hora neste aparelho, mesmo sem internet.</p></div></li>
+    <li><h3>O resto é sozinho</h3><div><p>Com internet, o que você muda aqui vai em alguns segundos, e o que mudou nos outros chega quando você abre o Caderno ou em até um minuto com ele aberto. Se a mesma nota mudou em dois lugares, ficam as duas versões.</p></div></li></ol></section>
+  <section class="bloco"><div class="colunas iguais"><div><h2>Funciona aqui</h2><ul class="regras"><li>Escrever, ler e ligar notas, com fórmulas e imagens</li><li>Criar e revisar cartões, nas mesmas datas</li><li>Provas e entregas, mapa, progresso e busca</li><li>Exportar tudo</li></ul></div>
+    <div><h2>Só no caderno online</h2><ul class="regras"><li>Anexar uma aula e o Claude escrever a nota</li><li>Aulas do Google Agenda</li><li>Pastas e textos do Google Drive</li><li>Livros e questões do Conhecimento</li></ul></div></div></section></div>`;
+    },
     depois() {
       if (!bd) { const f = document.createElement('div'); f.className = 'faixa-l'; f.setAttribute('role', 'status'); f.innerHTML = '<p>Aberto deste jeito, este aparelho não guarda nada do caderno. Antes de fechar, salve suas mudanças.</p><button class="bt" data-a="mud-salvar">Salvar mudanças</button>'; document.body.prepend(f); document.body.classList.add('sem-guarda'); addEventListener('beforeunload', e => { if (L.novas().length) e.preventDefault(); }); }
-      if (bd) L.convite(); if (novidade) aviso(novidade); if (/^https?:$/.test(location.protocol)) try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+      if (bd) L.convite(); if (novidade) aviso(novidade); if (/^https?:$/.test(location.protocol)) try { L.versao(); } catch (e) {} if (codigo) { const c = codigo; codigo = ''; Ponte.perguntar(c); }
+    },
+    // Uma versão nova do aplicativo é baixada por trás e entra assim que não atrapalhar
+    versao() {
+      const w = navigator.serviceWorker; let tinha = !!w.controller, nova = false, reg = null, vista = Date.now();
+      const troca = () => { if (!nova || Loja.pendente || Nota.sujo || Ponte.roda || (!document.hidden && ($('#dlg').open || ocupado() || rascunhoRapido || ['estudo', 'treino'].includes(rota.nome) || (rota.nome === 'nota' && Nota.modo === 'escrever')))) return; nova = false; location.reload(); };
+      const ve = () => { if (reg && navigator.onLine && Date.now() - vista > 3e5) { vista = Date.now(); reg.update().catch(() => {}); } };
+      w.register('sw.js').then(r => { reg = r; }).catch(() => {}); w.addEventListener('controllerchange', () => { if (!tinha) { tinha = true; return; } nova = true; troca(); }); addEventListener('online', () => { vista = 0; ve(); }); document.addEventListener('visibilitychange', () => { troca(); if (!document.hidden) ve(); }); setInterval(() => { troca(); if (!document.hidden) ve(); }, 30000);
     }
   };
+  pegaCodigo(); addEventListener('hashchange', pegaCodigo);
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); instala = e; if (!document.body.classList.contains('abrindo')) L.convite(); }); addEventListener('appinstalled', () => { instala = null; L.convite(true); });
   return L;
 })();
@@ -3814,6 +4094,7 @@ for (const t of ['aula', 'agenda', 'conhecimento']) Telas[t] = () => { history.r
 // Atalho do ícone: já abre escrevendo
 Telas['nova-nota'] = () => { history.replaceState(null, '', '#hoje'); rota = { nome: 'hoje', arg: '' }; A['nota-nova'](); };
 Telas['como-usar'] = () => {
+  if (Ponte.cabe) return Local.guia();
   $('#main').innerHTML = `<section class="campo"><div class="dentro"><div class="fala"><h1>Caderno sem internet</h1><p>É o mesmo caderno, guardado neste aparelho. Leia, escreva e revise aqui e depois leve o que mudou para o caderno online.</p></div></div></section>
   <div class="pag uso"><section class="bloco"><header><h2>Ir e voltar</h2></header><ol class="rotina">
     <li><h3>Trazer para cá</h3><div><p>No caderno online, abra Ajustes e use “Baixar para usar sem internet”. Abra o arquivo novo, ou escolha o arquivo aqui. O que você já fez neste aparelho continua.</p><p class="acoes">${Local.trazer()}</p></div></li>
@@ -3835,7 +4116,7 @@ Telas['como-usar'] = () => {
   };
   const ROT = { salvando: 'Salvando…', salvo: '', erro: 'Não salvou' };
   let semRede = false;
-  const status = s => { const e = $('#estado'); e.className = s; if (s === 'erro') { e.innerHTML = `<button data-a="de-novo">${semRede ? 'Sem conexão. Enviar agora' : 'Não salvou. Tentar de novo'}</button>`; return; } if (s === 'salvo') semRede = false; clearTimeout(status.t); if (s === 'salvando') status.t = setTimeout(() => e.textContent = ROT[s], 600); else e.textContent = Loja.modo === 'local' ? (window.Local ? (Local.ok ? 'Guardado neste aparelho' : 'Nada é guardado aqui') : 'Só neste navegador') : ROT[s]; };
+  const status = s => { const e = $('#estado'); e.className = s; if (s === 'erro') { e.innerHTML = `<button data-a="de-novo">${semRede ? 'Sem conexão. Enviar agora' : 'Não salvou. Tentar de novo'}</button>`; return; } if (s === 'salvo') semRede = false; clearTimeout(status.t); if (s === 'salvando') status.t = setTimeout(() => e.textContent = ROT[s], 600); else e.textContent = s === 'salvo' && Ponte.rotulo() || (Loja.modo === 'local' ? (window.Local ? (Local.ok ? 'Guardado neste aparelho' : 'Nada é guardado aqui') : 'Só neste navegador') : ROT[s]); };
   A['de-novo'] = () => Loja.tentarDeNovo();
   Loja.aoFalhar = c => { if (c === 'unavailable') { if (semRede) return; semRede = true; } aviso({ unavailable: 'Sem conexão. O que você fez está guardado neste navegador e vai para a sua conta quando ela voltar.', aparelho: 'Este aparelho não conseguiu guardar a última mudança. Exporte uma cópia em Ajustes.', quota_exceeded: 'O espaço do caderno acabou. Apague itens ou exporte uma cópia.', grande: 'Esta nota ficou grande demais para salvar. Divida em duas.', invalid_argument: 'Você só pode ver este caderno, não salvar nele.', revoked: 'A conexão com seus dados caiu. Recarregue a página.' }[c] || 'Uma alteração não foi salva. Verifique a conexão.'); };
   addEventListener('online', () => Loja.retomar());
@@ -3852,10 +4133,10 @@ Telas['como-usar'] = () => {
     if (volta?.aula) Object.assign(Aula, volta.aula);
     navegar();
     const d = volta?.dlg; if (d?.cartao) abrirCartao(d.cartao); else if (d?.agenda) abrirAgenda(d.agenda); else if (d?.materia) abrirMateria(d.materia);
-    if (window.Local) return Local.depois(); if (!window.claude?.use) return;
+    if (window.Local) { Local.depois(); return Ponte.comecar(); } if (!window.claude?.use) return;
     claude.use('assets').then(a => { Img.a = a; if (a && rota.nome === 'nota' && !$('.ferr [data-k=imagem]') && !Nota.sujo) { const id = Nota.id; Nota.id = null; Telas.nota(id); } else if (a && rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); }).catch(() => {});
     IA.pronta = claude.use('sample').then(async f => { IA.f = f; if (f) IA.lim = await f.limits().catch(() => null); if (f && rota.nome === 'nota') Nota.lado(); return f; }).catch(() => null);
-    claude.use('mcp').then(m => { Drive.m = m; if (m) { Aulas.carregar(); setTimeout(() => Copia.anda(), 6000); } if (!m || ocupado()) return; if (['hoje', 'agenda'].includes(rota.nome)) Telas[rota.nome](); else if (rota.nome === 'notas') Telas.notas(); else if (rota.nome === 'aula' && Aula.fase === 'form') Telas.aula(); else if (rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); else if (rota.nome === 'nota') Nota.lado(); else if (rota.nome === 'materia') Telas.materia(rota.arg); }).catch(() => {});
+    claude.use('mcp').then(m => { Drive.m = m; if (m) { Aulas.carregar(); setTimeout(() => Copia.anda(), 6000); if (Loja.modo === 'nuvem') Ponte.comecar(); } if (!m || ocupado()) return; if (['hoje', 'agenda'].includes(rota.nome)) Telas[rota.nome](); else if (rota.nome === 'notas') Telas.notas(); else if (rota.nome === 'aula' && Aula.fase === 'form') Telas.aula(); else if (rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); else if (rota.nome === 'nota') Nota.lado(); else if (rota.nome === 'materia') Telas.materia(rota.arg); }).catch(() => {});
     Aparelho.vestir(); if (Loja.modo === 'nuvem') setTimeout(() => Periodos.retomar(), 3000);
     claude.use('downloads').then(x => Arquivo.d = x).catch(() => {});
   };
