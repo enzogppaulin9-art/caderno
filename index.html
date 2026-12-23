@@ -201,7 +201,7 @@ body{grid-template-columns:108px minmax(0,1fr)}.divisorias{display:flex}#lateral
 @media(max-width:359px){#abas a{font-size:11px!important}.linha-data{gap:4px}.acesso .so{width:40px;min-width:40px}}
 /* Sem internet: some o que depende do Claude ou do Google */
 .local :is(a[href="#aula"],a[href="#agenda"],a[href^="#conhecimento"],[data-a=aula-nova]),.local .bloco:has(>header a[href^="#conhecimento"]){display:none!important}
-.arq.indo{opacity:.5;pointer-events:none}.uso .colunas h2+.regras{margin-top:12px}.sem-guarda{grid-template-rows:auto minmax(0,1fr)}.faixa-l{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;background:var(--marca);color:var(--ink);padding:10px 16px;font-weight:600}
+.arq.indo{opacity:.5;pointer-events:none}.uso .colunas h2+.regras{margin-top:12px}.sem-guarda{grid-template-rows:auto minmax(0,1fr)}.faixa-l p{margin:0}.faixa-l.instale{background:var(--campo2);font-weight:500}.faixa-l span{display:flex;gap:10px}.faixa-l{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;background:var(--marca);color:var(--ink);padding:10px 16px;font-weight:600}
 @media(max-width:640px){.local #abas{grid-template-columns:repeat(5,minmax(0,1fr))}.local #abas a[href="#mapa"]{display:flex}.local .so-cel[href="#mapa"]{display:none}}
 </style>
 </head>
@@ -3788,20 +3788,31 @@ window.Local = (() => {
       return `<p class="ajuda">${M.length ? (N ? L.conta(N) : 'O arquivo com as suas mudanças já foi salvo. Se ainda não levou, está na pasta Downloads.') : 'Este caderno está igual à cópia que veio do online.'} Para levar, salve as mudanças e, no caderno online, abra Ajustes e use “Trazer mudanças”.</p><p class="acoes">${M.length ? `<button class="bt${N ? '' : ' leve'}" data-a="mud-salvar">Salvar mudanças${N ? '' : ' de novo'}</button>` : ''}${L.trazer()}</p>${instala ? '<p class="acoes"><button class="bt leve" data-a="local-instalar">Instalar neste aparelho</button></p>' : ''}`;
     },
     bloco() { const N = L.novas().length; return N && base.size ? `<section class="bloco"><header><h2>Caderno online</h2><button class="bt leve" data-a="mud-salvar">Salvar mudanças</button></header><p class="ajuda">${L.conta(N)} Quando tiver internet, leve o arquivo para o caderno online.</p></section>` : ''; },
+    // Aberto numa aba do navegador, oferece virar aplicativo: ícone próprio, tela inteira, sem barra de endereço
+    convite(feito) {
+      const v = document.querySelector('.instale'), tira = () => { v?.remove(); document.body.classList.remove('sem-guarda'); }; let nao = 0; try { nao = +localStorage.getItem('caderno-convite') || 0; } catch (e) {}
+      if (!/^https?:$/.test(location.protocol) || !bd || matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches || (!feito && Date.now() - nao < 7 * 864e5)) return tira();
+      const f = v || document.createElement('div'); f.className = 'faixa-l instale'; f.setAttribute('role', 'status');
+      f.innerHTML = feito ? '<p>Instalado. Feche esta página e abra o Caderno pelo ícone dele.</p>' : `<p>${instala ? 'Instale o Caderno: ele abre pelo próprio ícone, em tela inteira, sem o navegador.' : 'Já instalou? Abra pelo ícone do Caderno. Se não, abra o menu do navegador, toque em “Adicionar à tela inicial” e depois em “Instalar”.'}</p><span>${instala ? '<button class="bt" data-a="local-instalar">Instalar</button>' : ''}<button class="bt claro" data-a="convite-nao">Agora não</button></span>`;
+      if (!v) { document.body.prepend(f); document.body.classList.add('sem-guarda'); }
+    },
     depois() {
       if (!bd) { const f = document.createElement('div'); f.className = 'faixa-l'; f.setAttribute('role', 'status'); f.innerHTML = '<p>Aberto deste jeito, este aparelho não guarda nada do caderno. Antes de fechar, salve suas mudanças.</p><button class="bt" data-a="mud-salvar">Salvar mudanças</button>'; document.body.prepend(f); document.body.classList.add('sem-guarda'); addEventListener('beforeunload', e => { if (L.novas().length) e.preventDefault(); }); }
-      if (novidade) aviso(novidade); if (/^https?:$/.test(location.protocol)) try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+      if (bd) L.convite(); if (novidade) aviso(novidade); if (/^https?:$/.test(location.protocol)) try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
     }
   };
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); instala = e; }); addEventListener('appinstalled', () => { instala = null; });
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); instala = e; if (!document.body.classList.contains('abrindo')) L.convite(); }); addEventListener('appinstalled', () => { instala = null; L.convite(true); });
   return L;
 })();
 A['mud-salvar'] = async el => {
   el.disabled = true; try { const n = await Local.salvar(); Dlg.fechar(); redesenhar(); aviso(n ? 'Salvo na pasta Downloads. No caderno online, abra Ajustes e use “Trazer mudanças”.' : 'Não há nada novo para levar.'); } catch (e) { aviso('Não consegui salvar o arquivo. Tente de novo.'); } if (el.isConnected) el.disabled = false;
 };
+A['convite-nao'] = () => { try { localStorage.setItem('caderno-convite', Date.now()); } catch (e) {} Local.convite(); };
 A['local-instalar'] = async () => { const i = Local.instala; Dlg.fechar(); try { await i.prompt(); } catch (e) { aviso('Use “Adicionar à tela inicial”, no menu do navegador.'); } };
 // O que depende do Claude ou do Google não existe aqui
 for (const t of ['aula', 'agenda', 'conhecimento']) Telas[t] = () => { history.replaceState(null, '', '#hoje'); navegar(); };
+// Atalho do ícone: já abre escrevendo
+Telas['nova-nota'] = () => { history.replaceState(null, '', '#hoje'); rota = { nome: 'hoje', arg: '' }; A['nota-nova'](); };
 Telas['como-usar'] = () => {
   $('#main').innerHTML = `<section class="campo"><div class="dentro"><div class="fala"><h1>Caderno sem internet</h1><p>É o mesmo caderno, guardado neste aparelho. Leia, escreva e revise aqui e depois leve o que mudou para o caderno online.</p></div></div></section>
   <div class="pag uso"><section class="bloco"><header><h2>Ir e voltar</h2></header><ol class="rotina">

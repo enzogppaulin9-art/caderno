@@ -26,5 +26,70 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "shortcuts": [
+    {
+      "name": "Revisar",
+      "url": "./#estudo-tudo",
+      "icons": [
+        {
+          "src": "icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Nova nota",
+      "url": "./#nova-nota",
+      "icons": [
+        {
+          "src": "icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Notas",
+      "url": "./#notas",
+      "icons": [
+        {
+          "src": "icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "tela-hoje.png",
+      "sizes": "1080x1728",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "O que revisar hoje"
+    },
+    {
+      "src": "tela-nota.png",
+      "sizes": "1080x1728",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Notas com fórmulas"
+    },
+    {
+      "src": "tela-larga.png",
+      "sizes": "1920x1200",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "O caderno na tela grande"
+    }
   ]
 }

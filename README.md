@@ -7,7 +7,7 @@ As notas e os cartões ficam guardados só no aparelho de quem usa. Nada é envi
 ## Instalar no tablet
 
 1. Abra o endereço do caderno no Chrome, com internet.
-2. No menu do Chrome, toque em "Adicionar à tela inicial" e depois em "Instalar".
+2. Toque em "Instalar", no alto da página. Se o botão não aparecer, abra o menu do Chrome, toque em "Adicionar à tela inicial" e depois em "Instalar".
 3. Pronto: ele abre pelo ícone, com ou sem internet.
 
 Os arquivos daqui são gerados automaticamente. O `index.html` traz o aplicativo inteiro.
