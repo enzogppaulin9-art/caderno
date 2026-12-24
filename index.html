@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="versao" content="23/12/2026 às 21:19">
+<meta name="versao" content="23/12/2026 às 21:52">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#ffc9b5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2730" media="(prefers-color-scheme: dark)">
@@ -50,7 +50,7 @@ textarea{resize:vertical;line-height:1.5}select{cursor:pointer}input[type=checkb
 
 #lateral{position:sticky;top:0;height:100vh;height:100dvh;background:var(--campo);padding:18px 12px 12px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
 .marca{display:flex;align-items:center;gap:9px;font:700 23px var(--tit);color:var(--ink);text-decoration:none;padding:0 8px}.marca svg{width:30px;height:30px;fill:none}
-#lateral a:not(.marca),.busca,#b-ajustes{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 11px;border-radius:11px;color:var(--ink);text-decoration:none;width:100%}
+#lateral a:not(.marca),.busca,#b-ajustes{display:flex;align-items:center;gap:11px;min-height:44px;padding:0 11px;border-radius:11px;color:var(--ink);text-decoration:none;width:100%}
 #lateral a:not(.marca):hover,#b-ajustes:hover{background:var(--campo2)}#lateral a[aria-current]{background:var(--bg)!important;font-weight:700}
 #lateral a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}#lateral em{font-style:normal;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}#abas em{background:var(--tinta);color:var(--no-tinta);border-radius:9px;padding:1px 8px}
 .busca{background:color-mix(in srgb,var(--bg) 55%,transparent)}.busca span{flex:1;text-align:start}.busca kbd{background:none;color:var(--ink);font-family:inherit;opacity:.75}
@@ -108,7 +108,7 @@ textarea{resize:vertical;line-height:1.5}select{cursor:pointer}input[type=checkb
 #eco s{text-decoration:none}#eco .h,#eco .l{color:var(--tinta)}#eco .l{text-decoration:underline;text-decoration-color:var(--linha2);text-underline-offset:4px}#eco .p{color:var(--margem)}#eco .m{background:var(--marca);border-radius:3px}#eco .q{background:color-mix(in srgb,var(--campo) 60%,transparent);border-radius:3px}#eco .k{color:var(--ink2)}#eco .f{color:var(--tinta)}
 .folha[data-modo=ler] :is(.ferr,.papel,#modelos),.folha[data-modo=escrever] #lido{display:none}.folha[data-modo=ler] #lido{border-top:2px solid var(--margem);margin-top:14px;padding-top:18px}
 #modelos span{color:var(--ink2)}
-#lado{border-inline-start:1px solid var(--linha);padding:26px 22px 60px;display:grid;gap:30px;align-content:start}#lado h2{font-size:17px;margin-bottom:10px}#lado h2 em{font-style:normal;color:var(--ink2);font-weight:500}#lado h3{font-size:15px;margin:16px 0 6px}
+#lado{border-inline-start:1px solid var(--linha);padding:26px 22px 60px;display:grid;gap:30px;align-content:start}#lado h2{font-size:17px;margin-bottom:10px}#lado h2 em{font-style:normal;color:var(--ink2);font-weight:500}#lado h3{font-size:15px;margin:16px 0 6px}#lado .par+.ajuda{margin:14px 0 8px}
 .par{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mini li{padding:7px 0;border-bottom:1px solid var(--linha);line-height:1.35}.mini li>button:first-child,.mini a{text-align:start;color:var(--ink);text-decoration:none;font-weight:600;min-height:28px;overflow-wrap:anywhere}.mini li>button:first-child:hover,.mini a:hover{color:var(--tinta)}.mini small{display:block}.mini .ln{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mm{width:100%;overflow:visible}.mm path{stroke:var(--linha2);stroke-width:1.6}.mm text{font-size:13px;fill:var(--ink);text-anchor:middle}.mm circle{stroke:var(--bg);stroke-width:2}.mm a:hover text{fill:var(--tinta);font-weight:700}
 #auto{position:fixed;z-index:20;background:var(--ficha);border:1.5px solid var(--linha2);border-radius:12px;padding:5px;width:min(300px,calc(100vw - 16px));box-shadow:0 14px 30px -12px #0005}#auto button{display:block;width:100%;text-align:start;min-height:42px;padding:6px 11px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#auto [aria-selected=true]{background:var(--marca)}
@@ -179,7 +179,7 @@ dialog.busca-d{margin-top:9vh;width:min(600px,calc(100vw - 24px))}.busca-topo{di
 #aviso{position:fixed;z-index:30;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:7px 10px 7px 20px;display:flex;align-items:center;gap:12px;min-height:50px;width:max-content;max-width:calc(100vw - 24px);line-height:1.35}#aviso span{padding:4px 10px 4px 0}#aviso button{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0 10px;white-space:nowrap}
 #dica{position:fixed;z-index:25;background:var(--ink);color:var(--bg);font-size:13.5px;padding:5px 11px;border-radius:8px;pointer-events:none;white-space:nowrap}
 
-.agd .dentro{display:grid;gap:20px;padding-block:clamp(28px,3.6vw,46px) clamp(22px,2.6vw,32px)}.agd header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}.agd header p{font-size:17px;margin-top:8px;max-width:56ch;overflow-wrap:anywhere}.sem-topo{display:flex;align-items:center;justify-content:space-between;min-height:44px}.sem-topo .so{color:var(--ink)}.sem-topo .so:hover:not(:disabled){background:var(--campo2)}.vira .i{transform:scaleX(-1)}
+.agd .dentro{display:grid;gap:20px;padding-block:clamp(28px,3.6vw,46px) clamp(22px,2.6vw,32px)}.agd header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}.agd header .lida{font-size:15px;color:var(--ink2)}.agd header p{font-size:17px;margin-top:8px;max-width:56ch;overflow-wrap:anywhere}.sem-topo{display:flex;align-items:center;justify-content:space-between;min-height:44px}.sem-topo .so{color:var(--ink)}.sem-topo .so:hover:not(:disabled){background:var(--campo2)}.vira .i{transform:scaleX(-1)}
 .semana{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.semana li{display:grid;align-content:start;gap:8px;min-height:158px;padding:10px 8px 8px;background:var(--bg);border-radius:4px 14px 14px 14px}.dia{display:flex;align-items:center;gap:7px;padding-inline:4px;min-height:32px}.dia b{font:700 20px/1 var(--tit)}.hj .dia b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tinta);color:var(--no-tinta);font-size:17px}.pts{display:none}.chs{display:grid;gap:5px}.chs button{display:grid;gap:1px;width:100%;min-height:44px;padding:6px 8px;text-align:start;border-radius:3px 9px 9px 9px;background:color-mix(in srgb,var(--c) 15%,var(--bg));font-weight:600;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}.chs button:hover{background:color-mix(in srgb,var(--c) 26%,var(--bg))}.chs small{color:inherit;font-weight:500}.chs .falta{background:var(--bg);box-shadow:inset 0 0 0 2px var(--c)}.chs .feita{background:none;color:var(--ink2)}.chs .prova{background:var(--marca)}.chs .ponto{width:9px;height:9px;border-radius:3px;margin-inline-end:5px;vertical-align:0}
 .pag>div>details{margin-bottom:26px}summary>span{color:var(--ink2);margin-inline-start:8px;font-variant-numeric:tabular-nums}.ops{border:0;margin:0;padding:0;display:grid;gap:2px}.ops legend{font-weight:600;padding:0;margin-bottom:4px}.ops .ck{min-height:44px}.umaula{gap:14px}.so-cel,.abre-dia{display:none}
 .convite{display:grid;gap:12px;padding:16px 18px;margin-bottom:14px;background:var(--marca);border-radius:4px 14px 14px 14px}.convite .leve{background:none;color:var(--ink)}.ops .ck small{display:block}.duas{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:18px;max-height:52vh;overflow-y:auto}.duas .ck{align-items:start;padding:8px 0}.duas .ck input{margin-top:3px}
@@ -203,9 +203,9 @@ body{display:block;padding-bottom:66px}#lateral{position:fixed;inset:auto 0 0;he
 @media(max-width:359px){#abas a{font-size:11px!important}#topo .marca span{display:none}}
 @media(max-height:640px) and (min-width:641px){#b-guia{display:none!important}#lateral{gap:8px}}
 /* Sem internet: some o que depende do Claude ou do Google */
-.local :is(a[href="#aula"],a[href="#agenda"],a[href^="#conhecimento"],[data-a=aula-nova]),.local .bloco:has(>header a[href^="#conhecimento"]){display:none!important}
+.local:not(.ponte) :is(a[href="#aula"],a[href="#agenda"],a[href^="#conhecimento"],[data-a=aula-nova]),.local:not(.ponte) .bloco:has(>header a[href^="#conhecimento"]){display:none!important}
 .arq.indo{opacity:.5;pointer-events:none}.uso .colunas h2+.regras{margin-top:12px}.sem-guarda{grid-template-rows:auto minmax(0,1fr)}.sem-guarda #lateral{grid-row:1/span 2}.sem-guarda #main{grid-row:2}.sem-guarda:not([data-tela=estudo]):not([data-tela=treino]) :is(.faixa-l,#main){grid-column:2}.faixa-l p{margin:0}.faixa-l.instale{background:var(--campo2);font-weight:500}.faixa-l span{display:flex;gap:10px}.passo{margin:0;padding:0 0 0 1.4em;display:grid;gap:8px;list-style:decimal}.passo a{color:var(--tinta)}#pt-meu,#pt-cod{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere;word-break:break-all;width:100%}#aj-net>[data-ponte]{margin:0;font-weight:600}.faixa-l{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;background:var(--marca);color:var(--ink);padding:10px 16px;font-weight:600}
-@media(max-width:640px){.local #abas{grid-template-columns:repeat(5,minmax(0,1fr))}.local #abas a[href="#mapa"]{display:flex}.local .so-cel[href="#mapa"]{display:none}}
+@media(max-width:640px){.local:not(.ponte) #abas{grid-template-columns:repeat(5,minmax(0,1fr))}.local:not(.ponte) #abas a[href="#mapa"]{display:flex}.local:not(.ponte) .so-cel[href="#mapa"]{display:none}}
 </style>
 </head>
 <body class="abrindo local">
@@ -878,7 +878,7 @@ function mostraDica(el) {
 // ---- rotas ----
 const Telas = {}; let rota = { nome: '', arg: '' }, aoSair = null;
 function lerRota() {
-  const h = decodeURIComponent(location.hash.slice(1)) || 'hoje', m = /^(nota|materia|estudo|treino|conhecimento|periodo)-(.+)$/.exec(h);
+  const h = decodeURIComponent(location.hash.slice(1)) || 'hoje', m = /^(nota|materia|estudo|treino|conhecimento|periodo|anexar)-(.+)$/.exec(h);
   return m ? { nome: m[1], arg: m[2] } : { nome: Telas[h] ? h : 'hoje', arg: '' };
 }
 function ir(h) { if (location.hash === '#' + h) navegar(); else location.hash = h; }
@@ -905,7 +905,7 @@ document.addEventListener('click', e => {
 $('#main').addEventListener('focusout', () => setTimeout(() => { if (adiado && !ocupado()) redesenhar(); }, 120));
 
 function lateral() {
-  const f = Fila.contar(), pd = Drive.m && Aulas.cf ? Aulas.pend().length : 0, abas = [['hoje', 'Hoje'], ['agenda', 'Agenda'], ['aula', 'Aula'], ['conhecimento', 'Conhecimento'], ['notas', 'Notas'], ['cartoes', 'Cartões'], ['mapa', 'Mapa'], ['progresso', 'Progresso']];
+  const f = Fila.contar(), pd = Aulas.viva && Aulas.cf ? Aulas.pend().length : 0, abas = [['hoje', 'Hoje'], ['agenda', 'Agenda'], ['aula', 'Aula'], ['conhecimento', 'Conhecimento'], ['notas', 'Notas'], ['cartoes', 'Cartões'], ['mapa', 'Mapa'], ['progresso', 'Progresso']];
   const aqui = { nota: 'notas', materia: '', periodo: '', estudo: 'cartoes', treino: 'cartoes' }[rota.nome] ?? rota.nome;
   $('#abas').innerHTML = abas.map(([k, n]) => `<a href="#${k}"${aqui === k ? ' aria-current="page"' : ''}>${ico(k === 'conhecimento' ? 'livro' : k)}<span>${n}</span>${k === 'aula' && Aula.fase === 'rodando' ? '<em class="gira" role="img" aria-label="Montando a nota"></em>' : ''}${k === 'agenda' && pd ? `<em aria-label="${pd} a fazer">${pd}</em>` : ''}${k === 'cartoes' && f.total ? `<em aria-label="${f.total} para revisar">${f.total}</em>` : ''}</a>`).join('');
   $('#lista-materias').innerHTML = `<h2>Matérias<button data-a="materia-nova" aria-label="Nova matéria">${ico('mais')}</button></h2>` + (materias().map(m =>
@@ -1263,7 +1263,7 @@ const Nota = {
     L.innerHTML = `<section><h2>Cartões desta nota${cs.length ? ` <em>${cs.length}</em>` : ''}</h2>
       ${pend ? `<button class="bt cheia" data-a="cartoes-do-texto">${pend} do texto</button>` : ''}
       ${cs.length ? `<ul class="mini">${cs.sort((a, b) => a.criado - b.criado || (a.ord || 0) - (b.ord || 0)).slice(0, 12).map(c => `<li><button data-a="cartao-editar" data-id="${esc(c.id)}">${esc(rosto(c).slice(0, 90))}</button><small>${quando(c)}</small></li>`).join('')}</ul>${cs.length > 12 ? `<p class="ajuda">e mais ${cs.length - 12} em Cartões</p>` : ''}` : pend ? '' : '<p class="ajuda">Uma linha com <code>pergunta :: resposta</code> ou um trecho entre <code>{{chaves}}</code> vira cartão.</p>'}
-      <div class="par"><button class="bt leve" data-a="cartao-novo" data-nota="${esc(n.id)}">${ico('mais')}Cartão</button>${IA.f ? `<button class="bt leve" data-a="sugerir">${ico('claude')}Sugerir com Claude</button>` : ''}</div></section>
+      <div class="par"><button class="bt leve" data-a="cartao-novo" data-nota="${esc(n.id)}">${ico('mais')}Cartão</button>${IA.f ? `<button class="bt leve" data-a="sugerir">${ico('claude')}Sugerir com Claude</button>` : Pedidos.botao(n)}</div>${Pedidos.espera(n)}</section>
       <section><h2>Citada em</h2>${citam.length ? `<ul class="mini">${citam.map(o => `<li><a href="#nota-${esc(o.id)}">${esc(o.titulo || 'Sem título')}</a><small>${esc(trecho(o.corpo, tit))}</small></li>`).join('')}</ul>` : '<p class="ajuda">Nenhuma outra nota aponta para esta.</p>'}
       ${soltas.length ? `<h3>Mencionada sem link</h3><ul class="mini">${soltas.map(({ o }) => `<li class="ln"><a href="#nota-${esc(o.id)}">${esc(o.titulo || 'Sem título')}</a><button class="bt leve" data-a="vincular" data-id="${esc(o.id)}">Ligar</button></li>`).join('')}</ul>` : ''}</section>
       ${n.fontes?.length ? `<section><h2>Fontes</h2><ul class="mini">${n.fontes.map(fonteDe).join('')}</ul></section>` : ''}
@@ -1464,6 +1464,37 @@ ${corpo.slice(0, 60000)}${questoes.length ? `\n\nQuestões de provas anteriores 
     return (Array.isArray(r) ? r : []).map(x => x?.tipo === 'lac' && /\{\{[^}]+\}\}/.test(x.txt) ? { tipo: 'lac', txt: MD.numerar(String(x.txt)) } : x?.q && x?.a ? { tipo: 'qa', q: String(x.q), a: String(x.a) } : null).filter(x => x && !vistos.has(semAcento(rosto(x))) && vistos.add(semAcento(rosto(x)))).slice(0, max + 2);
   }
 };
+// Cartões pedidos no aplicativo instalado, onde o Claude não responde. A nota ganha "pede" (a hora do pedido), viaja pela sincronização, e o caderno online atende assim que é aberto
+const Pedidos = {
+  roda: false, agora: '', erro: '', quem: Loja.novoId(), fez: new Set(),
+  get L() { return Loja.lista('notas').filter(n => n.pede && !fechada(n.mat) && !this.fez.has(n.id + n.pede)).sort((a, b) => a.pede - b.pede); },
+  larga(id) { const { pede, ...n } = Loja.get('notas', id) || {}; if (pede) Loja.por('notas', n, true); },
+  async anda(pediu) {
+    if (window.Local || this.roda || !IA.f || (this.erro && !pediu) || !this.L.length) return; this.roda = true; this.erro = ''; const F = []; let n;
+    try {
+      while ((n = this.L[0]) && await Loja.vez('pedidos', this.quem, 3e5)) {
+        const id = n.id, hora = n.pede; this.agora = id; this.pinta(); if (Nota.sujo && Nota.id === id) n = Nota.salvar();
+        const C = MD.limpo(n.corpo).length < 60 ? [] : await IA.cartoes(n, { min: 3, max: 10, ja: cartoesDe(id).map(rosto), questoes: await Saber.questoesDe(n) });
+        // Pode ter sido cancelado ou excluído enquanto o Claude escrevia
+        const v = Loja.get('notas', id); if (v?.pede !== hora) continue; const t = Date.now(); C.forEach((x, i) => salvarCartao({ ...x, criado: t, mat: v.mat || '', nota: id }, i)); this.fez.add(id + hora); this.larga(id); F.push([id, C.length]);
+      }
+    } catch (e) { this.erro = ERROS_IA[e?.code] || 'O Claude não respondeu agora.'; }
+    finally { this.roda = false; this.agora = ''; Loja.vez('pedidos', this.quem, 1000); this.pinta(); }
+    const q = F.reduce((s, x) => s + x[1], 0); if (!F.length) return; const u = F.at(-1)[0], tit = (Loja.get('notas', u)?.titulo || 'Sem título').slice(0, 50);
+    aviso(!q ? `Não saiu nenhum cartão bom de “${tit}”.` : F.length === 1 ? `${plural(q, 'cartão criado', 'cartões criados')} de “${tit}”. Confira.` : `${plural(q, 'cartão criado', 'cartões criados')} de ${F.length} notas. Confira.`, 'Ver', () => ir(F.length === 1 ? 'nota-' + u : 'cartoes'));
+  },
+  pinta() { if (document.body.classList.contains('abrindo')) return; if (rota.nome === 'hoje' && !ocupado()) Telas.hoje(); else if (rota.nome === 'nota') Nota.lado(); },
+  bloco() {
+    const q = this.L.length; if (!q) return ''; const cab = b => `<section class="bloco"><header><h2>Cartões pedidos</h2>${b}</header><p class="ajuda" role="status">`, quais = `${plural(q, 'nota espera', 'notas esperam')} cartões do Claude.`;
+    if (window.Local) return `${cab(Local.online('hoje', 'Abrir online'))}${quais} Eles ficam prontos quando o caderno online for aberto.</p></section>`;
+    return this.roda ? `${cab('')}Criando cartões de “${esc((Loja.get('notas', this.agora)?.titulo || 'Sem título').slice(0, 60))}”. Deixe esta página aberta.</p></section>` : `${cab('<button class="bt leve" data-a="pedidos-ja">Criar agora</button>')}${this.erro ? esc(this.erro) + ' ' : ''}${quais}</p></section>`;
+  },
+  botao: n => window.Local && Ponte.ligada && !n.pede && !n.ex && !fechada(n.mat) ? `<button class="bt leve" data-a="pedir">${ico('claude')}Pedir cartões ao Claude</button>` : '',
+  espera: n => window.Local && n.pede ? `<p class="ajuda">Cartões pedidos ao Claude. Ele cria quando o caderno online for aberto, e eles aparecem aqui sozinhos.</p><p class="acoes">${Local.online('hoje', 'Abrir online')}<button class="bt leve" data-a="pedir-nao">Cancelar pedido</button></p>` : Pedidos.agora === n.id ? '<p class="ajuda" role="status">O Claude está criando os cartões que você pediu.</p>' : ''
+};
+A['pedidos-ja'] = async () => { if (!IA.f) IA.f = await IA.pronta; if (!IA.f) return aviso('O Claude não está disponível nesta página agora. Recarregue e tente de novo.'); Pedidos.anda(true); };
+A['pedir'] = () => { const n = Nota.salvar(); if (MD.limpo(n.corpo).length < 60) return aviso('Escreva um pouco mais antes de pedir cartões.'); Loja.por('notas', { ...Loja.get('notas', n.id), pede: Date.now() }, true); Nota.lado(); Ponte.sinc(); aviso('Pedido guardado.'); };
+A['pedir-nao'] = () => { Nota.salvar(); Pedidos.larga(Nota.id); Nota.lado(); Ponte.sinc(); };
 const ERROS_IA = { not_granted: 'O uso do Claude não foi autorizado nesta página.', rate_limited: 'Limite de uso do Claude atingido. Tente mais tarde.', refused: 'O Claude não quis responder sobre este texto.', session_expired: 'Entre de novo na sua conta para usar o Claude.' };
 A['sugerir'] = async () => {
   const n = Nota.salvar(); if (MD.limpo(n.corpo).length < 60) { aviso('Escreva um pouco mais antes de pedir sugestões.'); return; }
@@ -2267,7 +2298,7 @@ Telas.hoje = () => {
       <span class="ficha frente" style="--c:${cor(x?.c.mat)}"><span class="aba">${esc(x ? nomeMat(x.c.mat) : 'Caderno')}</span><span class="linhas">${x ? esc((x.c.tipo === 'lac' ? MD.limpo(x.c.txt.replace(/\{\{(c\d+)::([\s\S]+?)(::[^}]*)?\}\}/g, (m, k, t) => k === x.k ? '\uE000' : t)).replace(/\uE000/g, '_____') : x.k === 'r' ? MD.limpo(x.c.a) : rosto(x.c)).slice(0, 130)) : 'Nada pendente. Os próximos cartões voltam no dia certo.'}</span></span></a></div></section>
   <nav class="divisorias" aria-label="Matérias">${materias().map(m => `<a href="#materia-${esc(m.id)}">${ponto(m.id)}${esc(m.nome)}${f.mat[m.id] ? `<em>${f.mat[m.id]}</em>` : ''}</a>`).join('')}<button data-a="materia-nova">${ico('mais')}Matéria</button></nav>
   <div class="pag colunas"><div><section class="bloco"><header><h2>Notas recentes</h2><a href="#notas">Ver todas</a></header>${recentes.length ? linhasNotas(recentes) : '<p class="nada">Nenhuma nota ainda. <a href="#como-usar">Veja como usar o caderno</a></p>'}</section></div>
-    <div>${window.Local ? Local.bloco() : ''}${blocoAulas()}${blocoAgenda()}<section class="bloco"><header><h2>Anotar rápido</h2></header><form id="f-rapido"><textarea id="rapido" rows="3" aria-label="Anotação rápida" placeholder="Uma ideia, uma dúvida para a próxima aula…">${esc(rascunhoRapido)}</textarea><button class="bt leve">Guardar</button></form></section></div></div>`;
+    <div>${window.Local ? Local.bloco() : ''}${Pedidos.bloco()}${blocoAulas()}${blocoAgenda()}<section class="bloco"><header><h2>Anotar rápido</h2></header><form id="f-rapido"><textarea id="rapido" rows="3" aria-label="Anotação rápida" placeholder="Uma ideia, uma dúvida para a próxima aula…">${esc(rascunhoRapido)}</textarea><button class="bt leve">Guardar</button></form></section></div></div>`;
 };
 document.addEventListener('input', e => { if (e.target.id === 'rapido') rascunhoRapido = e.target.value; });
 document.addEventListener('submit', e => {
@@ -2625,7 +2656,15 @@ function recorte(t, B) { const l = t.replace(/\s+/g, ' '); let i = 0; for (const
    aulas/<id> = {estado: 'feita' | 'pulada', nota, titulo, mat, ini, em}. Aula sem registro, já terminada, está a fazer. */
 const GCAL = 'Google Calendar', H1 = 36e5, ESTUDO = /\b(estud\p{L}*|revis\p{L}*|anki|flashcards?|exercicios?|questoes|resumos?|leitura|cronograma)\b/u;
 const Aulas = {
-  E: [], fase: 'parada', erro: '', parte: '', tentou: 0, sig: '', de: 0, ate: 0, sem: 0, n: 20, esq: {},
+  _E: [], _o: null,
+  // No aplicativo instalado, os eventos são os que o caderno online leu por último (conf/online)
+  get E() {
+    if (!window.Local) return this._E; const o = Loja.get('conf', 'online') || null; if (o === this._o) return this._E; this._o = o; const n = x => Number.isFinite(x);
+    this.de = +o?.de || this.semana(0); this.ate = +o?.ate || 0; return this._E = (Array.isArray(o?.E) ? o.E : []).filter(e => e && typeof e.id === 'string' && typeof e.titulo === 'string' && n(e.ini) && n(e.fim)).map(e => ({ url: '', ...e, dia: !!e.dia, onde: String(e.onde || '') }));
+  },
+  set E(v) { this._E = v; },
+  get viva() { return !!(Drive.m || (window.Local && Ponte.cabe)); },
+  fase: 'parada', erro: '', parte: '', tentou: 0, sig: '', de: 0, ate: 0, sem: 0, n: 20, esq: {},
   get cf() { return Loja.get('conf', 'agenda') || null; },
   guardar(o) { Loja.por('conf', { tudo: false, regras: [], ...this.cf, ...o, id: 'agenda' }, true); },
   msg: e => e?.nosso ? e.message : ({ server_not_connected: 'O Google Agenda não está ligado na sua conta do Claude. Em claude.ai, abra Configurações, Conectores, ligue o “Google Calendar” e volte aqui.', needs_reauth: 'O acesso ao Google Agenda venceu. Ligue o “Google Calendar” de novo em claude.ai, Configurações, Conectores.', not_in_manifest: 'Esta página não foi autorizada a ler seu Google Agenda. Recarregue para autorizar.', consent_required: 'Esta página ainda não foi autorizada a ler seu Google Agenda.', approval_required: 'Ler o Google Agenda precisa da sua autorização.', selection_required: 'Você tem mais de um Google Calendar ligado. Escolha qual usar quando o Claude perguntar.', blocked_by_policy: 'A leitura do Google Agenda não está disponível para páginas.' })[e?.code] || 'O Google Agenda não respondeu. Tente de novo.',
@@ -2663,15 +2702,23 @@ const Aulas = {
     return { id: Docs.resumo(String(e.id || titulo + ini)), titulo, ini, fim: fim > ini ? fim : ini + H1, dia, onde: typeof e.location === 'string' ? e.location.slice(0, 200) : '', url: /^https:\/\//.test(u) ? u : '' };
   },
   async carregar(forca) {
-    const cf = this.cf; if (!Drive.m || this.fase === 'lendo') return; if (!cf?.cals?.length) { this.E = []; this.fase = 'parada'; return; }
+    const cf = this.cf; if (!Drive.m || this.fase === 'lendo') return; if (!cf?.cals?.length) { this.E = []; this.fase = 'parada'; return this.leva(); }
     const sig = JSON.stringify([cf.cals.map(c => c.id), cf.desde]); if (!forca && sig === this.sig && Date.now() - this.tentou < 6e5) return;
     if (sig !== this.sig) this.E = []; this.sig = sig; this.fase = 'lendo'; this.tentou = Date.now(); const seg = this.semana(0); this.de = Math.min(seg, Math.max(+dataLocal(cf.desde), +dataLocal(hojeISO(-150)))); this.ate = seg + 35 * 24 * H1; this.pinta();
     const R = await Promise.allSettled(cf.cals.map(c => this.eventos(c, this.de, this.ate, forca))), ruins = R.map((r, i) => r.status === 'rejected' ? [r.reason, cf.cals[i]] : null).filter(Boolean), vistos = new Set();
     this.fase = 'pronta'; this.erro = this.parte = '';
     if (ruins.length === R.length) { this.erro = this.msg(ruins[0][0]); this.fase = 'erro'; if (/not_connected|reauth|manifest|consent|approval|policy/.test(ruins[0][0]?.code)) this.E = []; }
     else { if (ruins.length) this.parte = `Não consegui ler ${ruins.map(x => x[1].nome).join(' nem ')}.`; this.E = R.flatMap(r => r.value || []).filter(e => { const k = e.titulo + e.ini; return !vistos.has(k) && vistos.add(k) && !vistos.has(e.id) && vistos.add(e.id); }).sort((a, b) => a.ini - b.ini); }
-    this.pinta(); if (sig !== JSON.stringify([this.cf?.cals?.map(c => c.id), this.cf?.desde])) this.carregar();
+    this.leva(); this.pinta(); this.atende(); if (this.fase === 'pronta') this.quer = ''; if (sig !== JSON.stringify([this.cf?.cals?.map(c => c.id), this.cf?.desde])) this.carregar();
   },
+  // Deixa para o aplicativo instalado o que ele mostra sem falar com o Google. Vai cifrado, pela sincronização
+  leva() {
+    if (window.Local || Loja.modo !== 'nuvem' || !Loja.get('conf', 'ponte')?.seg) return; const a = Loja.get('conf', 'online'), t = Date.now(), leu = !!this.cf && this.fase === 'pronta' && !this.parte, de = Math.max(this.de, this.semana(-2));
+    const E = !this.cf ? [] : !leu ? a?.E || [] : this.todas().filter(e => e.fim > de || (e.k === 'aula' && !e.est)).slice(-400).map(({ id, titulo, ini, fim, dia, onde }) => ({ id, titulo, ini, fim, ...(dia && { dia }), ...(onde && { onde }) }));
+    const n = { id: 'online', url: linkSeguro($('meta[name=endereco]')?.content), E, de: leu ? de : a?.de || 0, ate: leu ? this.ate : a?.ate || 0, em: a?.em || 0 }; if (Loja.igual(a, n) && (!leu || t - n.em < 216e5)) return; Loja.por('conf', { ...n, em: leu ? t : n.em }, true);
+  },
+  // Aberto pelo “Anexar” do aplicativo instalado: espera a agenda carregar para já vir com a aula escolhida
+  quer: '', atende() { const id = this.quer; if (!id || !this.E.some(e => e.id === id)) return; this.quer = ''; if (rota.nome === 'aula' && Aula.fase === 'form') A['aula-anexar']({ dataset: { id } }); },
   pinta() { if (document.body.classList.contains('abrindo')) return; if (['hoje', 'agenda', 'materia'].includes(rota.nome) && !ocupado()) Telas[rota.nome](rota.arg); else if (rota.nome === 'aula') campoAula.pinta(); lateral(); },
   semana(n) { const d = dataLocal(hojeISO()); d.setDate(d.getDate() - (d.getDay() + 6) % 7 + n * 7); return +d; },
 
@@ -2707,6 +2754,9 @@ const Aulas = {
   prox(mat, T = this.todas()) { const t = Date.now(); return T.filter(e => e.k !== 'outro' && !e.est && e.fim > t && (!mat || e.mat === mat)); },
   marcar(id, estado, nota = '') { const e = this.E.find(e => e.id === id), a = Loja.get('aulas', id); if (!e && !a) return; Loja.por('aulas', { id, titulo: e?.titulo || a.titulo, ini: e?.ini || a.ini, mat: e ? this.tipo(e).mat : a.mat, estado, nota, em: Date.now() }); return () => a ? Loja.por('aulas', a) : Loja.tirar('aulas', id); },
   regra(titulo, m) { const k = this.chave(titulo), R = this.cf?.regras || []; this.guardar({ regras: [...R.filter(r => r.k !== k), ...(m ? [{ k, m }] : [])] }); this.pinta(); return () => { this.guardar({ regras: R }); this.pinta(); }; },
+  // No aplicativo, antes de o caderno online ter mandado a agenda pela primeira vez
+  falta: () => window.Local && !Loja.get('conf', 'online')?.em ? '<p class="nada">Abra o caderno online uma vez para as aulas chegarem aqui.</p>' : '',
+  lida() { const em = Loja.get('conf', 'online').em, d = curta(em); return `Lida pelo caderno online ${/^\d/.test(d) ? 'em ' : ''}${esc(d)}, às ${hora(em)}. Para ler de novo, abra online.`; },
   // A aula provável de um material novo: a única pendente da matéria nos últimos dias
   sugere(mat) { const L = mat ? this.pend(mat).filter(e => e.fim > Date.now() - 7 * 24 * H1) : []; return L.length === 1 ? L[0].id : ''; }
 };
@@ -2718,20 +2768,21 @@ const horario = e => e.dia ? 'dia todo' : `${hora(e.ini)} às ${hora(e.fim)}`;
 const diaDaSemana = (t, o = 'long') => new Date(t).toLocaleDateString('pt-BR', { weekday: o }).replace('.', '');
 const porExtenso = t => new Date(t).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 const quandoAula = e => { const d = faltam(isoDe(e.ini)); return d > 1 && d < 7 ? diaDaSemana(e.ini) : emDias(d); };
+const anexarAula = (e, c = 'bt leve', r = 'Anexar') => window.Local ? Local.online('anexar-' + e.id, r, c) : `<button class="${c}" data-a="aula-anexar" data-id="${esc(e.id)}"${r === 'Anexar' ? ` aria-label="Anexar material de ${esc(e.titulo)}"` : ''}>${r}</button>`;
 const linhaAula = e => { const d = new Date(e.ini), hoje = faltam(isoDe(e.ini)) === 0, acabou = e.fim <= Date.now();
   return `<li class="${e.k === 'prova' || hoje && !acabou ? 'perto' : ''}"><button class="quando" data-a="aula-abrir" data-id="${esc(e.id)}" aria-label="Abrir ${esc(e.titulo)}"><b>${d.getDate()}</b><small>${d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</small></button>
   <div><b>${esc(e.titulo)}</b><small>${ponto(e.mat)}${e.k === 'prova' ? 'Prova, ' : ''}${e.mat && semAcento(nomeMat(e.mat)) !== semAcento(e.titulo) ? esc(nomeMat(e.mat)) + ', ' : ''}${quandoAula(e)}, ${horario(e)}${e.onde && !acabou ? `, ${esc(e.onde.slice(0, 60))}` : ''}</small></div>
-  ${!e.mat && e.k === 'aula' ? `<button class="bt leve" data-a="aula-abrir" data-id="${esc(e.id)}" aria-label="Escolher a matéria de ${esc(e.titulo)}">Matéria?</button>` : e.k === 'aula' && (acabou || hoje && e.ini <= Date.now()) ? `<button class="bt leve" data-a="aula-anexar" data-id="${esc(e.id)}" aria-label="Anexar material de ${esc(e.titulo)}">Anexar</button>` : ''}</li>`; };
+  ${!e.mat && e.k === 'aula' ? `<button class="bt leve" data-a="aula-abrir" data-id="${esc(e.id)}" aria-label="Escolher a matéria de ${esc(e.titulo)}">Matéria?</button>` : e.k === 'aula' && (acabou || hoje && e.ini <= Date.now()) ? anexarAula(e) : ''}</li>`; };
 const avisoAgenda = () => Aulas.fase === 'erro' ? `<p class="erro">${esc(Aulas.erro)}</p><p class="acoes"><button class="bt leve" data-a="agenda-ler">Tentar de novo</button></p>` : Aulas.fase === 'lendo' && !Aulas.E.length ? '<p class="nada">Lendo sua agenda…</p>' : '';
 
 // ---- blocos em outras telas ----
 function blocoAulas() {
-  if (!Drive.m) return ''; const cab = t => `<section class="bloco"><header><h2>Aulas</h2>${t}</header>`;
+  if (!Aulas.viva || (window.Local && !Aulas.cf)) return ''; const cab = t => `<section class="bloco"><header><h2>Aulas</h2>${t}</header>`;
   if (!Aulas.cf) return cab('') + `<p class="nada">Veja as próximas aulas do Google Agenda e quais ainda não viraram nota.</p><p class="acoes"><button class="bt leve" data-a="agenda-ligar">Ligar Google Agenda</button></p></section>`;
   const T = Aulas.todas(), P = Aulas.pend('', T), X = Aulas.prox('', T).filter(e => faltam(isoDe(e.ini)) <= 1).slice(0, 3), L = [...X, ...P.slice(0, 3)], av = avisoAgenda();
-  return cab('<a href="#agenda">Ver agenda</a>') + (av || (L.length ? `<ul class="agenda">${L.map(linhaAula).join('')}</ul>${P.length > 3 ? `<p class="ajuda">e mais ${P.length - 3} a fazer</p>` : ''}` : '<p class="nada">Nenhuma aula hoje ou amanhã, e nada a fazer.</p>')) + '</section>';
+  return cab('<a href="#agenda">Ver agenda</a>') + (av || Aulas.falta() || (L.length ? `<ul class="agenda">${L.map(linhaAula).join('')}</ul>${P.length > 3 ? `<p class="ajuda">e mais ${P.length - 3} a fazer</p>` : ''}` : '<p class="nada">Nenhuma aula hoje ou amanhã, e nada a fazer.</p>')) + '</section>';
 }
-const blocoPendentes = mat => { const L = Drive.m && Aulas.cf ? Aulas.pend(mat) : []; return L.length ? `<section class="bloco"><header><h2>Aulas a fazer</h2><a href="#agenda">Ver agenda</a></header><ul class="agenda">${L.slice(0, 5).map(linhaAula).join('')}</ul>${L.length > 5 ? `<p class="ajuda">e mais ${L.length - 5}</p>` : ''}</section>` : ''; };
+const blocoPendentes = mat => { const L = Aulas.viva && Aulas.cf ? Aulas.pend(mat) : []; return L.length ? `<section class="bloco"><header><h2>Aulas a fazer</h2><a href="#agenda">Ver agenda</a></header><ul class="agenda">${L.slice(0, 5).map(linhaAula).join('')}</ul>${L.length > 5 ? `<p class="ajuda">e mais ${L.length - 5}</p>` : ''}</section>` : ''; };
 // Na aba Aula: a qual aula da agenda o material pertence
 const campoAula = () => {
   const a = Aula; if (!Aulas.cf || !Aulas.E.length) return ''; if (!a.evQuis) a.ev = Aulas.sugere(a.mat); const T = Aulas.todas(), t = Date.now(), L = T.filter(e => e.k === 'aula' && !e.est && e.ini <= t && e.ini >= +dataLocal(Aulas.cf.desde) && (!a.mat || !e.mat || e.mat === a.mat) || e.id === a.ev).reverse().slice(0, 60);
@@ -2753,19 +2804,21 @@ function tiraSemana(T) {
 }
 Telas.agenda = () => {
   const M = $('#main'), cf = Aulas.cf;
-  if (!cf) { M.innerHTML = `<section class="campo hoje aula"><div class="dentro"><div class="fala"><h1>Suas aulas do Google Agenda</h1><p>Veja a semana, as próximas aulas e quais já aconteceram e ainda não viraram nota. O caderno só lê: nada muda no seu Google Agenda.</p>${Drive.m ? '<p class="acoes"><button class="bt grande" data-a="agenda-ligar">Ligar Google Agenda</button></p>' : '<p class="ajuda">Para ligar, abra este caderno no claude.ai com a sua conta.</p>'}</div>
+  if (!cf) { M.innerHTML = `<section class="campo hoje aula"><div class="dentro"><div class="fala"><h1>Suas aulas do Google Agenda</h1><p>Veja a semana, as próximas aulas e quais já aconteceram e ainda não viraram nota. O caderno só lê: nada muda no seu Google Agenda.</p>${window.Local ? Local.pedeAgenda() : Drive.m ? '<p class="acoes"><button class="bt grande" data-a="agenda-ligar">Ligar Google Agenda</button></p>' : '<p class="ajuda">Para ligar, abra este caderno no claude.ai com a sua conta.</p>'}</div>
     <div class="pilha" aria-hidden="true">${[['Qui', 1], ['Ter', 2], ['Seg', 0]].map(([d, c], i) => `<span class="ficha ${i < 2 ? 'tras t' + (2 - i) : 'frente'}" style="--c:var(--m${c})"><span class="aba">${d}</span>${i < 2 ? '' : '<span class="linhas">A aula aconteceu? Ela fica na lista até você anexar o material e a nota sair.</span>'}</span>`).join('')}</div></div></section><div class="pag">${blocoAgenda()}</div>`; return; }
-  const T = Aulas.todas(), P = Aulas.pend('', T), X = Aulas.prox('', T), px = X.find(e => e.k === 'aula' && e.ini > Date.now()), tem = T.some(e => e.k === 'aula'), av = Drive.m ? avisoAgenda() : '<p class="nada">Abrindo a ligação com o Google Agenda…</p>';
+  const T = Aulas.todas(), P = Aulas.pend('', T), X = Aulas.prox('', T), px = X.find(e => e.k === 'aula' && e.ini > Date.now()), tem = T.some(e => e.k === 'aula'), av = Aulas.viva ? avisoAgenda() || Aulas.falta() : '<p class="nada">Abrindo a ligação com o Google Agenda…</p>';
   const F = Loja.lista('aulas').filter(a => Aulas.estado(a.id)).sort((a, b) => b.ini - a.ini), vis = new Set(), O = T.filter(e => e.k === 'outro').sort((a, b) => Math.abs(a.ini - Date.now()) - Math.abs(b.ini - Date.now())).filter(e => { const k = Aulas.chave(e.titulo); return !vis.has(k) && vis.add(k); }), aberto = Object.fromEntries($$('details[id]', M).map(d => [d.id, d.open]));
   const cand = av ? [] : Aulas.candidatas(), convite = cand.length && !cf.matOk ? `<div class="convite"><p><b>${plural(cand.length, 'evento se repete e pode ser matéria', 'eventos se repetem e podem ser matérias')}.</b> Marque quais são da faculdade e o caderno cria todas de uma vez.</p><p class="acoes"><button class="bt" data-a="agenda-materias">Escolher matérias</button><button class="bt leve" data-a="agenda-mat-nao">Agora não</button></p></div>` : '';
   const h1 = av ? 'Agenda' : P.length ? `${plural(P.length, 'aula', 'aulas')} a fazer` : tem ? 'Aulas em dia' : 'Nenhuma aula encontrada';
   const sub = av ? '' : !tem ? (T.length ? 'Li sua agenda, mas nenhum evento tem o nome de uma matéria. Em “Outros eventos”, diga quais são aulas.' : 'Não há eventos nas agendas escolhidas neste período.') : px ? `Próxima: ${esc(px.mat ? nomeMat(px.mat) : px.titulo)}, ${quandoAula(px)} às ${hora(px.ini)}${px.onde ? ', ' + esc(px.onde.slice(0, 60)) : ''}.` : 'Nenhuma aula marcada nas próximas semanas.';
-  M.innerHTML = `<section class="campo agd"><div class="dentro"><header><div><h1>${h1}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="acoes"><button class="bt claro" data-a="agenda-ler"${Aulas.fase === 'lendo' ? ' disabled' : ''}>${Aulas.fase === 'lendo' ? 'Lendo…' : 'Atualizar'}</button><button class="bt claro" data-a="agenda-ligar">Ajustar</button></div></header>${tiraSemana(T)}</div></section>
+  M.innerHTML = `<section class="campo agd"><div class="dentro"><header><div><h1>${h1}</h1>${sub ? `<p>${sub}</p>` : ''}${window.Local && !av ? `<p class="lida">${Aulas.lida()}</p>` : ''}</div><div class="acoes">${window.Local ? Local.online('agenda', 'Abrir online', 'bt claro') : `<button class="bt claro" data-a="agenda-ler"${Aulas.fase === 'lendo' ? ' disabled' : ''}>${Aulas.fase === 'lendo' ? 'Lendo…' : 'Atualizar'}</button><button class="bt claro" data-a="agenda-ligar">Ajustar</button>`}</div></header>${tiraSemana(T)}</div></section>
   <div class="pag colunas"><div><section class="bloco"><header><h2>A fazer</h2></header>${convite}${av || (P.length ? `<ul class="agenda">${P.slice(0, Aulas.n).map(linhaAula).join('')}</ul>${P.length > Aulas.n ? `<button class="bt leve" data-a="agenda-mais">Mostrar mais ${Math.min(20, P.length - Aulas.n)}</button>` : ''}` : '<p class="nada">Quando uma aula termina, ela aparece aqui até virar nota.</p>')}${Aulas.parte ? `<p class="erro">${esc(Aulas.parte)}</p>` : ''}</section>
     ${F.length ? `<details id="d-feitas"${aberto['d-feitas'] ? ' open' : ''}><summary>Feitas <span>${F.length}</span></summary><ul class="agenda">${F.slice(0, 60).map(a => `<li><button class="quando" data-a="aula-abrir" data-id="${esc(a.id)}" aria-label="Abrir ${esc(a.titulo)}"><b>${new Date(a.ini).getDate()}</b><small>${new Date(a.ini).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</small></button><div><b>${esc(a.titulo)}</b><small>${ponto(a.mat)}${a.estado === 'pulada' ? 'Deixada de lado' : esc(nomeMat(a.mat))}</small></div>${a.nota ? `<a class="bt leve" href="#nota-${esc(a.nota)}">Nota</a>` : ''}</li>`).join('')}</ul></details>` : ''}</div>
     <div><section class="bloco"><header><h2>Próximas</h2></header>${X.length ? `<ul class="agenda">${X.slice(0, 8).map(linhaAula).join('')}</ul>${X.length > 8 ? `<p class="ajuda">e mais ${X.length - 8} depois dessas</p>` : ''}` : '<p class="nada">Nada marcado nas próximas semanas.</p>'}</section>${blocoAgenda()}
     ${O.length ? `<details id="d-outros"${aberto['d-outros'] ?? !tem ? ' open' : ''}><summary>Outros eventos <span>${O.length}</span></summary><p class="ajuda">Se algum for aula, diga a matéria. Vale para todos com o mesmo nome.</p>${cand.length ? '<p class="acoes"><button class="bt leve" data-a="agenda-materias">Criar matérias da agenda</button></p>' : ''}<ul class="agenda">${O.slice(0, 40).map(e => `<li><button class="quando" data-a="aula-abrir" data-id="${esc(e.id)}" aria-label="Abrir ${esc(e.titulo)}"><b>${new Date(e.ini).getDate()}</b><small>${new Date(e.ini).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</small></button><div><b>${esc(e.titulo)}</b><small>${diaDaSemana(e.ini)}, ${horario(e)}</small></div><button class="bt leve" data-a="aula-abrir" data-id="${esc(e.id)}" aria-label="Dizer que ${esc(e.titulo)} é aula">É aula</button></li>`).join('')}</ul></details>` : ''}</div></div>`;
 };
+// Link do aplicativo instalado: abre a aba Aula já com esta aula escolhida
+Telas.anexar = id => { Aulas.quer = id; history.replaceState(null, '', '#aula'); navegar(); Aulas.atende(); };
 // Em tela pequena o dia mostra só as cores; o toque abre a lista
 A['agenda-dia'] = el => {
   const k = el.dataset.d, T = Aulas.todas().filter(e => e.k !== 'outro' && isoDe(e.ini) === k), G = Loja.lista('agenda').filter(x => x.data === k && !x.feito), d = porExtenso(+dataLocal(k));
@@ -2786,7 +2839,7 @@ A['agenda-ligar'] = async () => {
     <footer>${cf ? '<button type="button" class="bt risco" data-a="agenda-desligar">Desligar</button>' : ''}<button class="bt">Salvar</button></footer></form>`;
   $('#f-ga').onsubmit = e => { e.preventDefault(); const cals = $$('[name=cal]:checked', e.target).map(i => L[+i.value]).map(({ id, nome }) => ({ id, nome })); if (!cals.length) { $('#ga-erro').textContent = 'Marque pelo menos uma agenda.'; return; } Aulas.guardar({ cals, tudo: !!e.target.elements.tudo.value, desde: $('#ga-desde').value }); Dlg.fechar(); Aulas.sem = 0; if (rota.nome !== 'agenda') ir('agenda'); Aulas.carregar(true); };
 };
-A['agenda-desligar'] = () => { const cf = Aulas.cf; Dlg.fechar(); Loja.tirar('conf', 'agenda'); Aulas.E = []; Aulas.fase = 'parada'; Aulas.sig = ''; Aulas.pinta(); aviso('Google Agenda desligado do caderno. O que você marcou como feito continua guardado.', 'Desfazer', () => { Loja.por('conf', cf); Aulas.carregar(true); }); };
+A['agenda-desligar'] = () => { const cf = Aulas.cf; Dlg.fechar(); Loja.tirar('conf', 'agenda'); Aulas.leva(); Aulas.E = []; Aulas.fase = 'parada'; Aulas.sig = ''; Aulas.pinta(); aviso('Google Agenda desligado do caderno. O que você marcou como feito continua guardado.', 'Desfazer', () => { Loja.por('conf', cf); Aulas.carregar(true); }); };
 
 // Matérias criadas de uma vez, a partir dos eventos que se repetem
 A['agenda-mat-nao'] = () => { Aulas.guardar({ matOk: true }); Telas.agenda(); };
@@ -2812,7 +2865,7 @@ A['aula-abrir'] = el => {
   Dlg.abrir(`${topoDlg(esc(e.titulo))}<div class="aj umaula"><p>${esc(porExtenso(e.ini))}${e.velha ? '' : ', ' + horario(e)}${e.onde ? `. ${esc(e.onde)}` : ''}.${e.url ? ` <a href="${esc(e.url)}" target="_blank" rel="noopener">Ver no Google Agenda</a>` : ''}</p>
     ${e.velha ? '' : `<label>${outro ? 'É aula de qual matéria?' : 'Matéria'}<select id="ev-mat">${opcoesMat(e.mat, 'Escolha a matéria')}</select></label><p class="ajuda">Vale para todos os eventos com esse nome.</p>`}
     ${e.est ? `<p>${e.est === 'feita' ? 'Está marcada como feita.' : 'Você deixou esta aula de lado.'}</p><p class="acoes">${nota ? `<a class="bt" href="#nota-${esc(nota.id)}" data-fecha>Abrir nota</a>` : ''}<button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="">Voltar para a fazer</button></p>`
-    : outro || e.k === 'prova' ? (e.k === 'prova' ? `<p class="acoes"><button class="bt leve" data-a="aula-nao" data-id="${esc(id)}">Não é da faculdade</button></p>` : '') : `<p class="acoes">${e.ini <= Date.now() ? `<button class="bt" data-a="aula-anexar" data-id="${esc(id)}">Anexar material</button>` : ''}<button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="feita">Já está feita</button><button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="pulada">Deixar de lado</button><button class="bt leve" data-a="aula-nao" data-id="${esc(id)}">Não é aula</button></p>
+    : outro || e.k === 'prova' ? (e.k === 'prova' ? `<p class="acoes"><button class="bt leve" data-a="aula-nao" data-id="${esc(id)}">Não é da faculdade</button></p>` : '') : `<p class="acoes">${e.ini <= Date.now() ? anexarAula(e, 'bt', 'Anexar material') : ''}<button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="feita">Já está feita</button><button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="pulada">Deixar de lado</button><button class="bt leve" data-a="aula-nao" data-id="${esc(id)}">Não é aula</button></p>
       ${N.length && e.ini <= Date.now() ? `<label>Já tem uma nota desta aula?<select id="ev-nota"><option value="">Escolha a nota</option>${N.map(n => `<option value="${esc(n.id)}">${esc((n.titulo || 'Sem título').slice(0, 80))}</option>`).join('')}</select></label>` : ''}`}</div>`);
   const m = $('#ev-mat'), s = $('#ev-nota'), f = $('#dlg [data-fecha]'); if (f) f.onclick = () => Dlg.fechar();
   if (m) m.onchange = () => { const volta = Aulas.regra(e.titulo, m.value), nm = m.value; Dlg.fechar(); aviso(nm ? `“${e.titulo.slice(0, 40)}” agora é de ${nomeMat(nm)}.` : 'Matéria tirada.', 'Desfazer', volta); };
@@ -2894,7 +2947,7 @@ const Arquivo = {
     for (const f of files) {
       const s = await f.text();
       if (/\.json$/i.test(f.name)) {
-        try { const j = JSON.parse(s); if (j.app !== 'caderno') throw 0; if (j.tipo) { const m = await Sinc.abrirArquivo(f); if (files.length === 1) { achaNota.limpar(); redesenhar(); return aviso(m); } continue; } for (const t of Object.keys(Loja.D)) for (const o of j.dados[t] || []) if (/^[\w.-]{1,60}$/.test(o?.id || '') && t !== 'copias' && !(t === 'conf' && (['drive', 'sem-net', 'ponte'].includes(o.id) || o.per))) { Loja.por(t, t === 'materias' && o.per && !Periodos.get(o.per) ? { ...o, per: '', fim: false, arq: true } : o, true); bk++; } for (const o of j.dados.fontes || []) if (/^[\w.-]{1,60}$/.test(o?.id || '')) await Loja.guardarFonte(o).catch(() => {}); } catch (e) { if (e?.nosso && files.length === 1) return aviso(e.message); ruim++; }
+        try { const j = JSON.parse(s); if (j.app !== 'caderno') throw 0; if (j.tipo) { const m = await Sinc.abrirArquivo(f); if (files.length === 1) { achaNota.limpar(); redesenhar(); return aviso(m); } continue; } for (const t of Object.keys(Loja.D)) for (const o of j.dados[t] || []) if (/^[\w.-]{1,60}$/.test(o?.id || '') && t !== 'copias' && !(t === 'conf' && (['drive', 'sem-net', 'ponte', 'online'].includes(o.id) || o.per))) { Loja.por(t, t === 'materias' && o.per && !Periodos.get(o.per) ? { ...o, per: '', fim: false, arq: true } : o, true); bk++; } for (const o of j.dados.fontes || []) if (/^[\w.-]{1,60}$/.test(o?.id || '')) await Loja.guardarFonte(o).catch(() => {}); } catch (e) { if (e?.nosso && files.length === 1) return aviso(e.message); ruim++; }
         continue;
       }
       let corpo = s.replace(/\r\n?/g, '\n').normalize('NFC'), m = '', tg = [];
@@ -2922,7 +2975,7 @@ const Arquivo = {
     const cab = '#separator:tab\n#html:false\n#deck column:3\n', cs = Loja.lista('cartoes');
     const qa = cs.filter(c => c.tipo === 'qa').flatMap(c => [[c.q, c.a], ...(c.inv ? [[c.a, c.q]] : [])].map(([q, a]) => [cel(q), cel(a + (c.extra ? '\n\n' + c.extra : '')), bar(c)].join('\t'))), lac = cs.filter(c => c.tipo === 'lac').map(c => [cel(c.txt), cel(c.extra), bar(c)].join('\t'));
     if (qa.length) F.push(['anki/perguntas.txt', enc.encode(cab + qa.join('\n') + '\n')]); if (lac.length) F.push(['anki/lacunas.txt', enc.encode(cab + lac.join('\n') + '\n')]);
-    F.push(['backup.json', enc.encode(JSON.stringify({ app: 'caderno', versao: 1, feito: new Date().toISOString(), dados: { ...Object.fromEntries(Object.keys(Loja.D).map(t => [t, Loja.lista(t).filter(o => t !== 'conf' || o.id !== 'ponte')])), fontes } }))]);
+    F.push(['backup.json', enc.encode(JSON.stringify({ app: 'caderno', versao: 1, feito: new Date().toISOString(), dados: { ...Object.fromEntries(Object.keys(Loja.D).map(t => [t, Loja.lista(t).filter(o => t !== 'conf' || !['ponte', 'online'].includes(o.id))])), fontes } }))]);
     return { zip: zipar(F), faltou };
   }
 };
@@ -3241,7 +3294,7 @@ const Copia = {
   },
 
   // ---- backup do dia ----
-  dados() { return Object.keys(Loja.D).filter(t => t !== 'copias').flatMap(t => Loja.lista(t).filter(o => !o.ex && !Loja.noMaco(t, o.id) && !(t === 'conf' && ['drive', 'ponte'].includes(o.id))).map(o => [t, JSON.stringify(o)])); },
+  dados() { return Object.keys(Loja.D).filter(t => t !== 'copias').flatMap(t => Loja.lista(t).filter(o => !o.ex && !Loja.noMaco(t, o.id) && !(t === 'conf' && ['drive', 'ponte', 'online'].includes(o.id))).map(o => [t, JSON.stringify(o)])); },
   backupVencido() {
     const hoje = hojeISO(), u = this.cf.backups?.at(-1); if (this.diaVisto === hoje || u?.dia === hoje) return null; const L = this.dados(); if (!L.some(x => x[0] === 'notas' || x[0] === 'cartoes')) return null;
     const h = Docs.resumo(L.map(x => x[1]).join('\n')); if (u?.h === h) { this.diaVisto = hoje; return null; } return { L, h, dia: hoje };
@@ -3520,7 +3573,7 @@ const Guia = {
     ['Todo dia', 'Abra Hoje e toque em “Começar revisão” antes de estudar coisa nova. Seja sincero ao responder: se errou, marque Errei, e o cartão volta logo. Pular um dia não estraga nada, só junta mais para o seguinte.', '<a class="bt leve" href="#hoje">Abrir Hoje</a>'],
     ['Uma vez por semana', 'Em Agenda, veja o que sobrou em “A fazer” e monte as notas que faltam. Aproveite para ligar assuntos parecidos: dentro de uma nota, digite [[ e escolha a outra.', '<a class="bt leve" href="#agenda">Abrir Agenda</a>'],
     ['Quando marcarem uma prova', 'Ponha a data em “Provas e entregas”, na página da matéria. Na última semana, use “Treinar tudo” para passar por todos os cartões dela. O treino não atrapalha a revisão de cada dia.', ''],
-    ['Quando for ficar sem internet', () => Ponte.cabe ? 'Use o Caderno instalado no tablet ou no celular. Ele abre pelo ícone, com ou sem internet, com todas as notas e cartões. O que você fizer lá aparece aqui sozinho quando a internet voltar.' : '<ol><li>Antes, em Ajustes, use “Baixar para usar sem internet” e abra o arquivo no Chrome ou no Edge do computador.</li><li>Leia, escreva e revise nele. Cada mudança fica guardada no computador.</li><li>Na volta, toque em “Salvar mudanças” lá e em “Trazer mudanças” aqui, em Ajustes.</li></ol>', '<button class="bt leve" data-a="ajustes">Abrir Ajustes</button>'],
+    ['Quando for ficar sem internet', () => Ponte.cabe ? 'Use o Caderno instalado no tablet ou no celular. Ele abre pelo ícone, com ou sem internet, com todas as notas, os cartões e as aulas da agenda. O que você fizer lá aparece aqui sozinho quando a internet voltar, e os cartões que você pedir ao Claude são criados quando este caderno for aberto.' : '<ol><li>Antes, em Ajustes, use “Baixar para usar sem internet” e abra o arquivo no Chrome ou no Edge do computador.</li><li>Leia, escreva e revise nele. Cada mudança fica guardada no computador.</li><li>Na volta, toque em “Salvar mudanças” lá e em “Trazer mudanças” aqui, em Ajustes.</li></ol>', '<button class="bt leve" data-a="ajustes">Abrir Ajustes</button>'],
     ['No fim do período', 'Em cada matéria, “Montar apostila” junta todas as notas em um Google Docs. Depois, em Ajustes, use “Encerrar este período”: as notas ficam guardadas, e o caderno recomeça leve na pasta seguinte.', '<button class="bt leve" data-a="ajustes">Abrir Ajustes</button>']
   ]
 };
@@ -3573,12 +3626,13 @@ A['app-icone'] = async () => { try { await Arquivo.d.save({ filename: 'icone-cad
 /* O caderno sem internet. Aqui fica o que as duas versões usam: montar o arquivo que roda sozinho, com uma cópia das notas e dos cartões, e juntar depois o que mudou de cada lado sem apagar nada.
    Ida   = {app, versao: 2, tipo: 'levar', id, feito, dados: {tipo: [objetos]}, per: [períodos encerrados], imgs: {id: data:}, sem: conf/sem-net}.
    Volta = {app, versao: 2, tipo: 'mudancas', ap, n, feito, itens: [{t, id, o, b, a}], imgs}. o = como está lá, b = como saiu daqui, a = [[n, resumo]] do que já foi salvo antes (em dias, o próprio objeto).
+   conf/online = {url, E: [eventos], de, ate, em}: o que o aplicativo instalado precisa saber do caderno online. Só o online escreve (Aulas.leva) e só viaja pela sincronização.
    conf/sem-net = {ap: {<aparelho>: último n que entrou}, trocas: {<imagem criada lá>: <a mesma aqui>}}.
    O que é só da versão sem internet (guardar no aparelho, telas, instalar) está em local/local.js. */
 const Sinc = {
-  TIPOS: ['materias', 'notas', 'cartoes', 'agenda', 'dias', 'conf'],
+  TIPOS: ['materias', 'notas', 'cartoes', 'agenda', 'aulas', 'dias', 'conf'],
   SCRIPTS: ['srs', 'md', 'loja', 'base', 'cartoes', 'notas', 'leitura', 'som', 'aula', 'docs', 'telas', 'conhecimento', 'agenda', 'mapa', 'arquivo', 'copia', 'pastas', 'periodos', 'guia', 'aparelho', 'sinc', 'ponte'],
-  viaja: (t, id) => Sinc.TIPOS.includes(t) && (t !== 'conf' || id === 'geral'),
+  viaja: (t, id) => Sinc.TIPOS.includes(t) && (t !== 'conf' || ['geral', 'agenda', 'online'].includes(id)),
   bom: (t, o) => o && typeof o === 'object' && /^[\w.-]{1,60}$/.test(o.id || '') && Sinc.viaja(t, o.id),
   sinal: o => o ? Docs.resumo(Loja.canon(o)) : '',
   erro: m => Object.assign(new Error(m), { nosso: true }),
@@ -3608,7 +3662,7 @@ const Sinc = {
   // ---- do caderno online para o arquivo ----
   async levar() {
     if (Nota.sujo) Nota.salvar(); await Periodos.todos(); const dados = {}, imgs = {}; let peso = 0, faltou = 0;
-    for (const t of this.TIPOS) dados[t] = Loja.lista(t).filter(o => this.viaja(t, o.id));
+    for (const t of this.TIPOS) dados[t] = Loja.lista(t).filter(o => this.viaja(t, o.id) && !(t === 'conf' && o.id === 'online'));
     // As imagens das notas mais novas primeiro, até um tamanho que o navegador ainda abre bem
     for (const id of this.imagens([...dados.notas].sort((a, b) => b.mod - a.mod).concat(dados.cartoes))) try {
       if (peso > 8e7) throw 0; const r = await arqDe(id); if (!r.ok) throw 0; const b = await r.blob(); if (!/^image\/(png|jpeg|webp|gif)$/.test(b.type)) throw 0; peso += b.size; imgs[id] = await this.emTexto(b);
@@ -3879,7 +3933,7 @@ const Ponte = {
         const voltas = async () => { for (let i = 0; i < 8; i++) { this.mexido = false; this.desde = 0; if (await this.volta()) { await this.trazImagens(); return; } await this.espera(150 + Math.random() * 500); } throw { code: 'mudo' }; };
         if (window.Local) { if (navigator.locks) await navigator.locks.request('caderno-ponte', { ifAvailable: true }, async l => { if (l) await voltas(); else feito = false; }); else await voltas(); }
         else if (await Loja.vez('ponte', this.quem, 9e4)) try { await voltas(); } finally { Loja.vez('ponte', this.quem, 1000); } else feito = false;
-        if (feito) { this.ult = Date.now(); this.erro = this.cod = ''; this.falhas = 0; if (this.c.copias) aviso(this.c.copias === 1 ? 'Uma nota tinha mudado em dois lugares. Guardei as duas versões.' : `${this.c.copias} notas tinham mudado em dois lugares. Guardei as duas versões de cada uma.`); }
+        if (feito) { setTimeout(() => Pedidos.anda()); this.ult = Date.now(); this.erro = this.cod = ''; this.falhas = 0; if (this.c.copias) aviso(this.c.copias === 1 ? 'Uma nota tinha mudado em dois lugares. Guardei as duas versões.' : `${this.c.copias} notas tinham mudado em dois lugares. Guardei as duas versões de cada uma.`); }
       } catch (e) {
         if (e?.code === 'depois') this.calma = this.mexido = true; else { this.mexido = true; this.falhas++; this.cod = e?.code || 'mudo'; if (!window.Local && ['tool_error', 'mudo', 'upstream_error', 'server_unavailable'].includes(this.cod)) await this.religar().catch(() => {}); this.erro = this.msg(this.cod); if (['chave', 'cheio', 'pedido', 'grande', 'server_not_connected', 'needs_reauth', 'not_in_manifest', 'approval_required', 'consent_required', 'selection_required', 'blocked_by_policy'].includes(this.cod)) this.travada = true; if (!e?.code) console.warn('sincronização', e); }
       } finally { this.roda = null; this.fase = ''; this.pinta(); this.marca(this.calma ? 15000 : undefined); this.calma = false; }
@@ -3911,8 +3965,9 @@ const Ponte = {
   pinta() { const e = $('#estado'), r = this.rotulo(); if (e && e.className === 'salvo' && r) e.textContent = r; $$('[data-ponte]').forEach(x => { x.textContent = this.linha(); }); const b = $('[data-a=ponte-agora]'); if (b) b.disabled = !!this.roda; },
   painel() {
     if (window.Local) return this.ligada ? `<p data-ponte role="status">${esc(this.linha())}</p><p class="ajuda">O que você faz aqui aparece no caderno online e nos outros aparelhos, e o contrário também.</p><p class="acoes"><button class="bt leve" data-a="ponte-agora">Sincronizar agora</button><button class="bt leve" data-a="ponte-sair">${this.cod === 'chave' ? 'Ligar de novo' : 'Desligar deste aparelho'}</button></p>` : '<p class="ajuda">Ligue uma vez, e este aparelho e o caderno online passam a se atualizar sozinhos sempre que houver internet.</p><p class="acoes"><button class="bt" data-a="ponte-codigo">Ligar ao caderno online</button></p>';
-    if (!this.cf.seg) return `<p class="ajuda">Ligue uma vez, e o caderno do tablet, do celular e este aqui passam a se atualizar sozinhos sempre que houver internet. As notas passam pelo seu Supabase cifradas: só os seus aparelhos têm a chave.</p><p class="acoes"><button class="bt" data-a="ponte-ligar"${Drive.m ? '' : ' disabled'}>Ligar sincronização</button></p>`;
-    return `<p data-ponte role="status">${esc(this.linha())}</p><div id="pt-ap"></div><p class="acoes"><button class="bt" data-a="ponte-aparelho">Ligar um aparelho</button><button class="bt leve" data-a="ponte-agora">Sincronizar agora</button><button class="bt leve" data-a="ponte-fim">Desligar</button></p>`;
+    const inst = linkSeguro(this.cf.casa || '') ? '<button class="bt leve" data-a="ponte-instalar">Instalar o aplicativo</button>' : '';
+    if (!this.cf.seg) return `<p class="ajuda">Ligue uma vez, e o caderno do tablet, do celular e este aqui passam a se atualizar sozinhos sempre que houver internet. As notas passam pelo seu Supabase cifradas: só os seus aparelhos têm a chave.</p><p class="acoes"><button class="bt" data-a="ponte-ligar"${Drive.m ? '' : ' disabled'}>Ligar sincronização</button>${inst}</p>`;
+    return `<p data-ponte role="status">${esc(this.linha())}</p><div id="pt-ap"></div><p class="acoes"><button class="bt" data-a="ponte-aparelho">Ligar um aparelho</button>${inst}<button class="bt leve" data-a="ponte-agora">Sincronizar agora</button><button class="bt leve" data-a="ponte-fim">Desligar</button></p>`;
   },
   redesenha() { const e = $('#aj-net'); if (e) { e.innerHTML = Sinc.painel(); this.aparelhos(); } },
   async aparelhos() {
@@ -3940,18 +3995,22 @@ A['ponte-ligar'] = async el => {
   el.disabled = true; el.textContent = 'Ligando…'; const c = Ponte.cf, s = Ponte.b64(crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   try {
     const K = await Ponte.chaves(s), t = await Ponte.sql(`select caderno.liga('${Ponte.hex(await Ponte.resumo(K.entra))}') as r`); if (!t.includes('CAD1|ok|FIM')) throw { code: 'mudo' };
-    Loja.por('conf', { ...c, seg: s, rev: 0, fora: {} }, true); Object.assign(Ponte, { I: null, fora: null, bRev: -1, semImg: new Set(), ult: 0, erro: '', cod: '' }); await Ponte.sinc(true); Ponte.redesenha(); if (Ponte.erro) return aviso(Ponte.erro); A['ponte-aparelho']();
+    Loja.por('conf', { ...c, seg: s, rev: 0, fora: {} }, true); Object.assign(Ponte, { I: null, fora: null, bRev: -1, semImg: new Set(), ult: 0, erro: '', cod: '' }); Aulas.leva(); await Ponte.sinc(true); Ponte.redesenha(); if (Ponte.erro) return aviso(Ponte.erro); A['ponte-aparelho']();
   } catch (e) { Ponte.K = null; aviso(Ponte.msg(e?.code)); Ponte.redesenha(); }
 };
 A['ponte-fim'] = () => { Dlg.abrir(`${topoDlg('Desligar a sincronização')}<div class="drv"><p>A cópia que está no Supabase é apagada, e os aparelhos param de receber mudanças. As notas continuam aqui e em cada aparelho.</p><footer class="acoes"><button class="bt leve" data-a="fechar">Agora não</button><button class="bt" data-a="ponte-fim-ja">Desligar</button></footer></div>`); };
 A['ponte-fim-ja'] = async el => {
   el.disabled = true; try { while (Ponte.roda) await Ponte.roda; if (!(await Ponte.sql('select caderno.desliga() as r')).includes('CAD1|ok|FIM')) throw { code: 'mudo' }; const { seg, rev, fora, ...c } = Ponte.cf; clearTimeout(Ponte.t); Loja.por('conf', c, true); Object.assign(Ponte, { K: null, ult: 0, erro: '', cod: '', bRev: -1, fora: null }); Dlg.fechar(); $('#estado').textContent = ''; aviso('Sincronização desligada.'); } catch (e) { el.disabled = false; aviso(Ponte.msg(e?.code)); }
 };
+A['ponte-instalar'] = () => {
+  const casa = linkSeguro(Ponte.cf.casa || ''); if (!casa) return;
+  const d = Dlg.abrir(`${topoDlg('Instalar o aplicativo')}<div class="drv"><ol class="passo"><li>No tablet ou no celular, abra este endereço no Chrome:</li></ol><label class="so-ler">Endereço<textarea id="pt-casa" rows="2" style="field-sizing:content;resize:none" readonly>${esc(casa)}</textarea></label><p class="acoes"><a class="bt" href="${esc(casa)}" target="_blank" rel="noopener noreferrer">Abrir o endereço</a><button class="bt leve" data-a="ponte-copiar" data-de="#pt-casa">Copiar endereço</button></p><ol class="passo" start="2"><li>Toque em “Instalar”, no alto da página. Se esse botão não aparecer, abra o menu do Chrome (três pontinhos), toque em “Adicionar à tela inicial” e depois em “Instalar”.</li><li>Feche o navegador e abra o Caderno pelo ícone novo.</li><li>Volte aqui, toque em “Ligar um aparelho” e cole o código no aplicativo.</li></ol></div>`, { classe: 'largo' }); $('#pt-casa', d).onfocus = e => e.target.select();
+};
 A['ponte-aparelho'] = () => {
   const c = Ponte.cf, k = Ponte.codigo(), casa = linkSeguro(c.casa || '');
-  const d = Dlg.abrir(`${topoDlg('Ligar um aparelho')}<div class="drv"><ol class="passo"><li>No tablet ou no celular, abra o Caderno pelo ícone dele${casa ? ` (ou <a href="${esc(casa)}" target="_blank" rel="noopener noreferrer">por este endereço</a>)` : ''} e entre em Ajustes.</li><li>Toque em “Ligar ao caderno online”. Se esse botão não aparecer, feche o Caderno e abra de novo.</li><li>Cole este código:</li></ol><label class="so-ler">Código<textarea id="pt-meu" rows="4" readonly>${esc(k)}</textarea></label><p class="acoes"><button class="bt" data-a="ponte-copiar">Copiar código</button>${casa ? `<a class="bt leve" href="${esc(casa)}#ligar=${esc(k)}" target="_blank" rel="noopener noreferrer">Ligar este mesmo aparelho</a>` : ''}</p><p class="ajuda">Quem tiver este código lê as suas notas. Não mande para ninguém.</p></div>`, { classe: 'largo' }); $('#pt-meu', d).onfocus = e => e.target.select();
+  const d = Dlg.abrir(`${topoDlg('Ligar um aparelho')}<div class="drv"><ol class="passo"><li>No tablet ou no celular, abra o Caderno pelo ícone dele e entre em Ajustes.${casa ? ' Se ele ainda não está instalado, <button class="elo" data-a="ponte-instalar">instale primeiro</button>.' : ''}</li><li>Toque em “Ligar ao caderno online”. Se esse botão não aparecer, feche o Caderno e abra de novo.</li><li>Cole este código:</li></ol><label class="so-ler">Código<textarea id="pt-meu" rows="4" readonly>${esc(k)}</textarea></label><p class="acoes"><button class="bt" data-a="ponte-copiar">Copiar código</button>${casa ? `<a class="bt leve" href="${esc(casa)}#ligar=${esc(k)}" target="_blank" rel="noopener noreferrer">Ligar este mesmo aparelho</a>` : ''}</p><p class="ajuda">Quem tiver este código lê as suas notas. Não mande para ninguém.</p></div>`, { classe: 'largo' }); $('#pt-meu', d).onfocus = e => e.target.select();
 };
-A['ponte-copiar'] = async el => { const t = $('#pt-meu'); let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (x) {} } if (ok) { el.textContent = 'Copiado'; setTimeout(() => { if (el.isConnected) el.textContent = 'Copiar código'; }, 2500); } else aviso('Segure o dedo sobre o código e escolha Copiar.'); };
+A['ponte-copiar'] = async el => { const t = $(el.dataset.de || '#pt-meu'), nome = el.textContent; let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (x) {} } if (ok) { el.textContent = 'Copiado'; setTimeout(() => { if (el.isConnected) el.textContent = nome; }, 2500); } else aviso('Segure o dedo sobre o texto e escolha Copiar.'); };
 
 </script>
 <script>
@@ -3959,7 +4018,7 @@ A['ponte-copiar'] = async el => { const t = $('#pt-meu'); let ok = false; try { 
    itens = o caderno como está agora; base = como ele saiu do online; env = o que já foi salvo para levar de volta; img = imagens; meta = {ap, n, feito, ida, salvou}.
    Quem monta a página é Sinc.pagina (js/sinc.js), que explica também os dois arquivos de ida e volta. */
 window.Local = (() => {
-  const NOME = 'caderno-local', LOJAS = ['itens', 'base', 'env', 'img', 'meta'], DIARIO = 'caderno-diario-', aba = DIARIO + Math.random().toString(36).slice(2), base = new Map(), env = new Map(), urls = new Map(), imgs = new Map(), meta = { ap: '', n: 0, feito: '', ida: '', salvou: 0, ponte: null };
+  const NOME = 'caderno-local', LOJAS = ['itens', 'base', 'env', 'img', 'meta'], DIARIO = 'caderno-diario-', aba = DIARIO + Math.random().toString(36).slice(2), base = new Map(), env = new Map(), urls = new Map(), imgs = new Map(), meta = { ap: '', n: 0, feito: '', ida: '', salvou: 0, ponte: null, sabe: 0 };
   let bd = null, canal = null, instala = null, novidade = '', codigo = '', nova = false, reg = null;
   // O link “Ligar este mesmo aparelho” traz o código depois do #. Ele sai do endereço na hora e só vale depois que a pessoa confirma
   const pegaCodigo = () => { const m = /^#ligar=([\w.-]+)$/.exec(location.hash); if (!m) return; codigo = m[1]; history.replaceState(null, '', '#hoje'); if (!document.body.classList.contains('abrindo')) { const c = codigo; codigo = ''; Ponte.perguntar(c); } };
@@ -3988,6 +4047,9 @@ window.Local = (() => {
         } catch (e) {}
         navigator.storage?.persist?.().catch(() => {}); try { canal = new BroadcastChannel('caderno-local'); canal.onmessage = e => e.data === 'tudo' ? location.reload() : L.deFora(e.data); } catch (e) {}
       }
+      // Versões antigas deste aplicativo recebiam estes itens sem saber mostrar: eles ficaram só na cópia de comparação, e sem isto pareceriam apagados aqui
+      if (meta.sabe < 2) { const X = []; for (const [k, v] of base) { const [t, id] = parte(k); if ((t === 'aulas' || k === 'conf/agenda' || k === 'conf/online') && !Loja.D[t].has(id)) { Loja.D[t].set(id, v); X.push(['itens', k, limpo(v)]); } } meta.sabe = 2; await poe([...X, ...metas()]); }
+      document.body.classList.toggle('ponte', Ponte.cabe);
       if (!meta.ap) { meta.ap = Loja.novoId(); await poe(metas()); }
       const s = document.getElementById('levar')?.textContent.trim(); if (s) try { novidade = await L.receber(JSON.parse(s), true) || ''; } catch (e) { novidade = 'Não consegui ler as notas que vieram no arquivo. Baixe de novo do caderno online.'; }
       Arquivo.d = { save: async ({ filename, data }) => { const u = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])), a = Object.assign(document.createElement('a'), { href: u, download: filename }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4); return { status: 'saved' }; } };
@@ -4052,7 +4114,13 @@ window.Local = (() => {
     },
 
     // ---- telas ----
+    get endereco() { const u = Loja.get('conf', 'online')?.url || ''; return /^https:\/\/claude\.ai\/[\w\/-]+$/.test(u) ? u : ''; },
+    // Abre o caderno online direto na tela certa; sem endereço conhecido, não há o que mostrar
+    online: (h, r, c = 'bt leve') => L.endereco ? `<a class="${c}" href="${esc(L.endereco + '#' + h)}" target="_blank" rel="noopener noreferrer">${r}</a>` : '',
+    aLigar: h => !Ponte.ligada ? '<p class="acoes"><button class="bt grande" data-a="ponte-codigo">Ligar ao caderno online</button></p>' : L.endereco ? `<p class="acoes">${L.online(h, 'Abrir no caderno online', 'bt grande')}</p>` : '<p class="ajuda">Abra o caderno online uma vez, com internet, e o atalho aparece aqui.</p>',
+    pedeAgenda: () => `<p>${Ponte.ligada ? 'Ligue uma vez no caderno online. Depois, as aulas aparecem aqui sozinhas, até sem internet.' : 'Ligue este aparelho ao caderno online, e as aulas aparecem aqui.'}</p>${L.aLigar('agenda')}`,
     trazer: (c = 'bt leve') => `<label class="${c} arq">Trazer do caderno online<input type="file" data-trazer accept=".html,.json,text/html,application/json"></label>`,
+    la(tit, txt, h, resto = '') { $('#main').innerHTML = `<section class="campo"><div class="dentro"><div class="fala"><h1>${tit}</h1><p>${txt}</p>${L.aLigar(h)}</div></div></section>${resto ? `<div class="pag">${resto}</div>` : ''}`; },
     conta: n => n === 1 ? '1 mudança ainda está só aqui.' : `${n.toLocaleString('pt-BR')} mudanças ainda estão só aqui.`,
     entrada: () => Ponte.ligada ? '' : Ponte.cabe ? '<button class="bt grande" data-a="ponte-codigo">Ligar ao caderno online</button>' : L.trazer('bt grande claro'),
     painel() {
@@ -4075,8 +4143,8 @@ window.Local = (() => {
     <li><h3>Estudar</h3><div><p>Leia, escreva e revise como sempre. Cada mudança é guardada na hora neste aparelho, mesmo sem internet.</p></div></li>
     <li><h3>O resto é sozinho</h3><div><p>Com internet, o que você muda aqui vai em alguns segundos, e o que mudou nos outros chega quando você abre o Caderno ou em até um minuto com ele aberto. Se a mesma nota mudou em dois lugares, ficam as duas versões.</p></div></li>
     <li><h3>Atualizar o aplicativo</h3><div><p>Uma versão nova do Caderno também entra sozinha. Para puxar na hora, abra Ajustes e toque em “Procurar atualização”.</p><p class="acoes"><button class="bt leve" data-a="ajustes">Abrir Ajustes</button></p></div></li></ol></section>
-  <section class="bloco"><div class="colunas iguais"><div><h2>Funciona aqui</h2><ul class="regras"><li>Escrever, ler e ligar notas, com fórmulas e imagens</li><li>Criar e revisar cartões, nas mesmas datas</li><li>Provas e entregas, mapa, progresso e busca</li><li>Exportar tudo</li></ul></div>
-    <div><h2>Só no caderno online</h2><ul class="regras"><li>Anexar uma aula e o Claude escrever a nota</li><li>Aulas do Google Agenda</li><li>Pastas e textos do Google Drive</li><li>Livros e questões do Conhecimento</li></ul></div></div></section></div>`;
+  <section class="bloco"><div class="colunas iguais"><div><h2>Funciona aqui</h2><ul class="regras"><li>Escrever, ler e ligar notas, com fórmulas e imagens</li><li>Criar e revisar cartões, nas mesmas datas</li><li>Ver as aulas do Google Agenda, como o caderno online leu por último</li><li>Pedir cartões ao Claude, que ele cria quando o caderno online for aberto</li><li>Provas e entregas, mapa, progresso e busca</li><li>Exportar tudo</li></ul></div>
+    <div><h2>Abre no caderno online</h2><ul class="regras"><li>Anexar uma aula e o Claude escrever a nota</li><li>Livros e questões do Conhecimento</li><li>Pastas e textos do Google Drive</li></ul></div></div></section></div>`;
     },
     depois() {
       if (!bd) { const f = document.createElement('div'); f.className = 'faixa-l'; f.setAttribute('role', 'status'); f.innerHTML = '<p>Aberto deste jeito, este aparelho não guarda nada do caderno. Antes de fechar, salve suas mudanças.</p><button class="bt" data-a="mud-salvar">Salvar mudanças</button>'; document.body.prepend(f); document.body.classList.add('sem-guarda'); addEventListener('beforeunload', e => { if (L.novas().length) e.preventDefault(); }); }
@@ -4121,7 +4189,10 @@ A['local-atualizar'] = async el => {
 A['convite-nao'] = () => { try { localStorage.setItem('caderno-convite', Date.now()); } catch (e) {} Local.convite(); };
 A['local-instalar'] = async () => { const i = Local.instala; Dlg.fechar(); try { await i.prompt(); } catch (e) { aviso('Use “Adicionar à tela inicial”, no menu do navegador.'); } };
 // O que depende do Claude ou do Google não existe aqui
-for (const t of ['aula', 'agenda', 'conhecimento']) Telas[t] = () => { history.replaceState(null, '', '#hoje'); navegar(); };
+for (const t of ['aula', 'agenda', 'conhecimento']) {
+  const tela = { agenda: Telas.agenda, aula: () => Local.la('Anexar aula', 'Junte a transcrição, os slides e as anotações no caderno online. O Claude escreve a nota e os cartões, e eles aparecem aqui sozinhos.', 'aula', blocoPendentes()), conhecimento: a => Local.la('Conhecimento', 'Os livros, as questões de provas e os resumos ficam no caderno online, onde o Claude consulta.', 'conhecimento' + (a ? '-' + a : '')) }[t];
+  Telas[t] = a => { if (Ponte.cabe) return tela(a); history.replaceState(null, '', '#hoje'); navegar(); };
+}
 // Atalho do ícone: já abre escrevendo
 Telas['nova-nota'] = () => { history.replaceState(null, '', '#hoje'); rota = { nome: 'hoje', arg: '' }; A['nota-nova'](); };
 Telas['como-usar'] = () => {
@@ -4166,7 +4237,7 @@ Telas['como-usar'] = () => {
     const d = volta?.dlg; if (d?.cartao) abrirCartao(d.cartao); else if (d?.agenda) abrirAgenda(d.agenda); else if (d?.materia) abrirMateria(d.materia);
     if (window.Local) { Local.depois(); return Ponte.comecar(); } if (!window.claude?.use) return;
     claude.use('assets').then(a => { Img.a = a; if (a && rota.nome === 'nota' && !$('.ferr [data-k=imagem]') && !Nota.sujo) { const id = Nota.id; Nota.id = null; Telas.nota(id); } else if (a && rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); }).catch(() => {});
-    IA.pronta = claude.use('sample').then(async f => { IA.f = f; if (f) IA.lim = await f.limits().catch(() => null); if (f && rota.nome === 'nota') Nota.lado(); return f; }).catch(() => null);
+    IA.pronta = claude.use('sample').then(async f => { IA.f = f; if (f) IA.lim = await f.limits().catch(() => null); if (f && rota.nome === 'nota') Nota.lado(); if (f) setTimeout(() => Pedidos.anda(), 1500); return f; }).catch(() => null);
     claude.use('mcp').then(m => { Drive.m = m; if (m) { Aulas.carregar(); setTimeout(() => Copia.anda(), 6000); if (Loja.modo === 'nuvem') Ponte.comecar(); } if (!m || ocupado()) return; if (['hoje', 'agenda'].includes(rota.nome)) Telas[rota.nome](); else if (rota.nome === 'notas') Telas.notas(); else if (rota.nome === 'aula' && Aula.fase === 'form') Telas.aula(); else if (rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); else if (rota.nome === 'nota') Nota.lado(); else if (rota.nome === 'materia') Telas.materia(rota.arg); }).catch(() => {});
     Aparelho.vestir(); if (Loja.modo === 'nuvem') setTimeout(() => Periodos.retomar(), 3000);
     claude.use('downloads').then(x => Arquivo.d = x).catch(() => {});
