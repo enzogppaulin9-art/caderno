@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
+<meta name="versao" content="23/12/2026 às 21:19">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#ffc9b5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2730" media="(prefers-color-scheme: dark)">
@@ -54,13 +55,13 @@ textarea{resize:vertical;line-height:1.5}select{cursor:pointer}input[type=checkb
 #lateral a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}#lateral em{font-style:normal;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}#abas em{background:var(--tinta);color:var(--no-tinta);border-radius:9px;padding:1px 8px}
 .busca{background:color-mix(in srgb,var(--bg) 55%,transparent)}.busca span{flex:1;text-align:start}.busca kbd{background:none;color:var(--ink);font-family:inherit;opacity:.75}
 #lista-materias{flex:1}#lista-materias h2{font-size:15px;display:flex;align-items:center;justify-content:space-between;padding-inline-start:11px}#lista-materias h2 button{width:40px;height:40px;display:grid;place-items:center;border-radius:10px}#lista-materias h2 button:hover{background:var(--campo2)}#lista-materias p{padding:0 11px;font-size:14.5px}#lista-materias h2:not(:first-child){min-height:40px;margin-top:10px}#lista-materias .ponto{margin-inline-end:0}
-.pe{display:flex;align-items:center;flex-wrap:wrap}#b-ajustes{width:auto}#estado{font-size:13.5px;padding:0 10px}#estado button{color:var(--alerta);text-decoration:underline;min-height:40px;text-align:start}
+.pe{display:flex;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;z-index:1;margin-top:auto;background:var(--campo);box-shadow:0 -8px 10px var(--campo),0 14px 0 var(--campo)}#b-ajustes{width:auto}#estado{font-size:13.5px;padding:0 10px}#estado button{color:var(--alerta);text-decoration:underline;min-height:40px;text-align:start}
 
 .pag{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,40px) clamp(16px,3.4vw,48px) 72px}
 .topo{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}.topo h1{font-size:clamp(30px,3.6vw,40px)}
 .colunas{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px clamp(28px,4vw,60px);align-items:start}.colunas.iguais{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bloco{margin-bottom:34px}.bloco>header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-bottom:8px}.bloco form{display:grid;gap:10px;justify-items:start}
-.campo{background:var(--campo)}.dentro{max-width:1240px;margin:0 auto;padding:clamp(30px,4.4vw,60px) clamp(16px,3.4vw,48px)}.linha-data{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}.acesso{display:none}.acesso .so{color:var(--ink)}
+.campo{background:var(--campo)}.dentro{max-width:1240px;margin:0 auto;padding:clamp(30px,4.4vw,60px) clamp(16px,3.4vw,48px)}#topo{display:none}
 .divisorias{display:none;gap:8px;overflow-x:auto;padding:14px clamp(16px,3.4vw,48px) 0;scrollbar-width:none}.divisorias :is(a,button){display:flex;align-items:center;gap:4px;flex:none;min-height:44px;padding:6px 15px;border-radius:12px;background:var(--suave);color:var(--ink);font-weight:600;text-decoration:none}.divisorias em{font-style:normal;color:var(--ink2);margin-inline-start:6px}.divisorias .i{width:17px;height:17px}
 .espera{min-height:100vh;display:grid;align-items:center}.espera h1{margin-bottom:12px}
 .hoje .dentro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(28px,4vw,60px);align-items:center;min-height:min(430px,56vh)}
@@ -185,27 +186,30 @@ dialog.busca-d{margin-top:9vh;width:min(600px,calc(100vw - 24px))}.busca-topo{di
 #aj-espaco,#aj-drive,#aj-app,#aj-per,#aj-net{display:grid;gap:10px}.som{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)!important}.grav{color:var(--ink2);font-size:15px}#au-som{margin:14px 0 0}#au-gd{display:grid;gap:6px}#au-gd p{font-size:16px}.dir :is(button,a){display:grid!important;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:48px;padding:5px 0;text-align:start}.dir .i{color:var(--tinta)}.dir b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.dir small{display:block}#per-n{margin-top:6px}#aj-per .ln small{display:block}.medida{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-weight:600;font-variant-numeric:tabular-nums}.medida span+span{font-weight:500;color:var(--ink2)}.medida .barra{grid-column:1/-1;background:var(--suave);border:1px solid var(--linha)}#aj-drive>.barra{background:var(--suave);border:1px solid var(--linha);flex:none}#aj-drive summary{min-height:36px;align-content:center;cursor:pointer;font-weight:600}.app{display:flex;gap:16px;align-items:center}.app img{border-radius:15px;flex:none}
 @media(max-width:1180px){.dupla{grid-template-columns:minmax(0,1fr)}#lado{border:0;border-top:2px solid var(--margem);max-width:900px;width:100%;margin:0 auto;padding:26px clamp(16px,4vw,64px) 90px}.folha{padding-bottom:40px}}
 @media(max-width:980px){
-body{grid-template-columns:108px minmax(0,1fr)}.divisorias{display:flex}#lateral{padding:14px 7px;align-items:stretch}.marca{justify-content:center;padding:0}.marca span,.busca span,.busca kbd,#b-ajustes span,#lista-materias h2,#lista-materias p,#estado:not(.erro){display:none}
-#lateral a:not(.marca),.busca,#b-ajustes{flex-direction:column;justify-content:center;gap:2px;font-size:13px;min-height:52px;padding:4px 2px;position:relative;text-align:center}#b-ajustes{width:100%;min-height:44px}#lateral a span{flex:none;max-width:100%}#abas em{position:absolute;top:1px;right:3px;padding:0 6px;font-size:13px}#lista-materias a span,#lista-materias em{display:none}#lista-materias{display:none}#estado{padding:0;font-size:13px}}
+body{grid-template-columns:108px minmax(0,1fr)}.divisorias{display:flex}#lateral{padding:14px 7px;align-items:stretch}.marca{justify-content:center;padding:0}.marca span,.busca span,.busca kbd,#lista-materias h2,#lista-materias p,#estado:not(.erro){display:none}
+#lateral a:not(.marca),.busca,#b-ajustes{flex-direction:column;justify-content:center;gap:2px;font-size:13px;min-height:52px;padding:4px 2px;position:relative;text-align:center}#b-ajustes{width:100%}#lateral a span{flex:none;max-width:100%}#abas em{position:absolute;top:1px;right:3px;padding:0 6px;font-size:13px}#lista-materias a span,#lista-materias em{display:none}#lista-materias{display:none}#estado{padding:0;font-size:13px}}
 @media(max-width:860px){.semana{gap:4px}.semana li{min-height:92px;padding:8px 2px;justify-items:center;gap:6px;border-radius:3px 10px 10px 10px}.dia{display:grid;justify-items:center;gap:3px;padding:0}.dia small{line-height:1}.dia b{display:grid;place-items:center;height:30px}.hj .dia b{width:30px;height:30px}.semana li{position:relative}.abre-dia{display:block;position:absolute;inset:0;width:100%;border-radius:inherit}.abre-dia:hover{background:color-mix(in srgb,var(--tinta) 8%,transparent)}.chs{display:none}.pts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:36px}.pts i{width:10px;height:10px;border-radius:4px;background:var(--c)}.pts .falta{background:none;border:2.5px solid var(--c)}.pts .feita{opacity:.4}.pts .prova{border-radius:50%;box-shadow:0 0 0 2px var(--marca)}
 .vagas{grid-template-columns:minmax(0,1fr);gap:44px}.vaga{min-height:0;gap:8px}.rotina>li{grid-template-columns:32px minmax(0,1fr)}.rotina>li>div{grid-column:2}.aula:not(.hoje) .dentro{grid-template-columns:minmax(0,1fr)}.colunas,.colunas.iguais{grid-template-columns:minmax(0,1fr)}.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
 .so-cel{display:inline-flex}.preparo li{grid-template-columns:28px minmax(0,1fr)}.preparo li>.bt{grid-column:2;justify-self:start;margin-top:4px}
-.acesso{display:flex}body{display:block;padding-bottom:66px}#lateral{position:fixed;inset:auto 0 0;height:66px;flex-direction:row;padding:5px 4px;z-index:10;overflow:visible;gap:0}.marca,.busca,.pe{display:none}#abas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:1px}#abas a{font-size:12.5px!important;letter-spacing:-.01em}
-[data-tela=estudo],[data-tela=treino]{padding-bottom:0}.hoje .dentro{grid-template-columns:minmax(0,1fr);padding-block:26px 34px;gap:22px;min-height:0}.pilha{width:86%;margin-top:30px;aspect-ratio:1.6}.aula .pilha .t1 .aba{right:23%;max-width:42%}.aula .pilha.com{display:none}.passos{grid-template-columns:minmax(0,1fr)}
+.sem-guarda .faixa-l{grid-column:auto}#topo{display:flex;align-items:center;gap:2px;background:var(--campo);padding:6px 10px 6px 16px}#topo .marca{display:flex;justify-content:flex-start;flex:1;min-width:0;min-height:44px;font-size:20px}#topo .marca svg{width:26px;height:26px}#topo .marca span{display:inline}#topo .so{color:var(--ink)}.aj-b{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px 0 10px;margin-inline-start:4px;border-radius:11px;background:color-mix(in srgb,var(--bg) 55%,transparent);color:var(--ink);font-weight:650}
+body{display:block;padding-bottom:66px}#lateral{position:fixed;inset:auto 0 0;height:66px;flex-direction:row;padding:5px 4px;z-index:10;overflow:visible;gap:0}#lateral .marca,.busca,.pe{display:none}#abas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:1px}#abas a{font-size:12.5px!important;letter-spacing:-.01em}
+[data-tela=estudo],[data-tela=treino]{padding-bottom:0}:is([data-tela=estudo],[data-tela=treino]) #topo{display:none}.hoje .dentro{grid-template-columns:minmax(0,1fr);padding-block:26px 34px;gap:22px;min-height:0}.pilha{width:86%;margin-top:30px;aspect-ratio:1.6}.aula .pilha .t1 .aba{right:23%;max-width:42%}.aula .pilha.com{display:none}.passos{grid-template-columns:minmax(0,1fr)}
 .pauta::before{left:0}.pauta li,.pauta.c li{grid-template-columns:minmax(0,1fr) auto;padding:10px 0 10px 14px;gap:0 8px}.pauta .mg{grid-column:1/-1}.pauta .tx,.pauta.c .tx{padding:3px 0;grid-column:1/-1}.pauta .qd{font-size:13.5px;grid-column:1}.pauta.c li{grid-template-columns:minmax(0,1fr) 44px 44px}
 .nbar{flex-wrap:wrap}.nbar select{flex:1;max-width:none}.nbar .modo{order:5;width:100%;margin:0}.nbar .modo button{flex:1;justify-content:center}.md .qa{grid-template-columns:minmax(0,1fr)}.md .qa span{border:0;padding-top:0}
 .filtros{flex-wrap:wrap}.filtros input{flex:1 1 100%}.baralhos li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.baralhos b{grid-column:1/-1}.baralhos span{grid-column:1/-1}.dois{grid-template-columns:minmax(0,1fr)}
-.fontes li{grid-template-columns:minmax(0,1fr) 44px}.fontes .tx{grid-column:1}.fontes .so{grid-column:2}.estante li{grid-template-columns:10px minmax(0,1fr) 44px}.estante .tx{grid-column:2}.estante .so{grid-column:3}.modelo-b{padding-inline:16px}#abas a:is([href="#conhecimento"],[href="#mapa"]){display:none}.fontes :is(select,input){grid-column:1/-1;grid-row:auto}.mapa{height:calc(100dvh - 66px)}#aviso{bottom:78px;width:calc(100vw - 24px);justify-content:space-between}.notas-bt{gap:7px}.notas-bt b{font-size:16.5px}.atalhos{display:none}.estudo{padding-inline:12px}.calor{grid-auto-columns:15px}}
+.fontes li{grid-template-columns:minmax(0,1fr) 44px}.fontes .tx{grid-column:1}.fontes .so{grid-column:2}.estante li{grid-template-columns:10px minmax(0,1fr) 44px}.estante .tx{grid-column:2}.estante .so{grid-column:3}.modelo-b{padding-inline:16px}#abas a:is([href="#conhecimento"],[href="#mapa"]){display:none}.fontes :is(select,input){grid-column:1/-1;grid-row:auto}.mapa{height:calc(100dvh - 122px)}#aviso{bottom:78px;width:calc(100vw - 24px);justify-content:space-between}.notas-bt{gap:7px}.notas-bt b{font-size:16.5px}.atalhos{display:none}.estudo{padding-inline:12px}.calor{grid-auto-columns:15px}}
 [data-tela=estudo] #aviso,[data-tela=treino] #aviso{bottom:auto;top:72px}
-@media(max-width:359px){#abas a{font-size:11px!important}.linha-data{gap:4px}.acesso .so{width:40px;min-width:40px}}
+@media(max-width:359px){#abas a{font-size:11px!important}#topo .marca span{display:none}}
+@media(max-height:640px) and (min-width:641px){#b-guia{display:none!important}#lateral{gap:8px}}
 /* Sem internet: some o que depende do Claude ou do Google */
 .local :is(a[href="#aula"],a[href="#agenda"],a[href^="#conhecimento"],[data-a=aula-nova]),.local .bloco:has(>header a[href^="#conhecimento"]){display:none!important}
-.arq.indo{opacity:.5;pointer-events:none}.uso .colunas h2+.regras{margin-top:12px}.sem-guarda{grid-template-rows:auto minmax(0,1fr)}.faixa-l p{margin:0}.faixa-l.instale{background:var(--campo2);font-weight:500}.faixa-l span{display:flex;gap:10px}.passo{margin:0;padding:0 0 0 1.4em;display:grid;gap:8px;list-style:decimal}.passo a{color:var(--tinta)}#pt-meu,#pt-cod{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere;word-break:break-all;width:100%}#aj-net>[data-ponte]{margin:0;font-weight:600}.faixa-l{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;background:var(--marca);color:var(--ink);padding:10px 16px;font-weight:600}
+.arq.indo{opacity:.5;pointer-events:none}.uso .colunas h2+.regras{margin-top:12px}.sem-guarda{grid-template-rows:auto minmax(0,1fr)}.sem-guarda #lateral{grid-row:1/span 2}.sem-guarda #main{grid-row:2}.sem-guarda:not([data-tela=estudo]):not([data-tela=treino]) :is(.faixa-l,#main){grid-column:2}.faixa-l p{margin:0}.faixa-l.instale{background:var(--campo2);font-weight:500}.faixa-l span{display:flex;gap:10px}.passo{margin:0;padding:0 0 0 1.4em;display:grid;gap:8px;list-style:decimal}.passo a{color:var(--tinta)}#pt-meu,#pt-cod{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere;word-break:break-all;width:100%}#aj-net>[data-ponte]{margin:0;font-weight:600}.faixa-l{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;background:var(--marca);color:var(--ink);padding:10px 16px;font-weight:600}
 @media(max-width:640px){.local #abas{grid-template-columns:repeat(5,minmax(0,1fr))}.local #abas a[href="#mapa"]{display:flex}.local .so-cel[href="#mapa"]{display:none}}
 </style>
 </head>
 <body class="abrindo local">
+<header id="topo"></header>
 <nav id="lateral" aria-label="Principal">
   <a class="marca" href="#hoje"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="2" width="20" height="24" rx="4" fill="var(--tinta)"/><path d="M11 9h9M11 13h6" stroke="var(--no-tinta)" stroke-width="2" stroke-linecap="round"/><path d="M3 7h5M3 14h5M3 21h5" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/></svg><span>Caderno</span></a>
   <button class="busca" data-a="buscar" id="b-busca"></button>
@@ -910,6 +914,8 @@ function lateral() {
 $('#b-busca').innerHTML = ico('busca') + '<span>Buscar</span><kbd>Ctrl K</kbd>';
 $('#b-guia').innerHTML = ico('ajuda') + '<span>Como usar</span>';
 $('#b-ajustes').innerHTML = ico('ajustes') + '<span>Ajustes</span>';
+// No celular o menu fica embaixo e só tem as abas: o resto mora nesta barra, igual em todas as telas
+$('#topo').innerHTML = `<a class="marca" href="#hoje">${$('#lateral .marca').innerHTML}</a><button class="so" data-a="buscar" aria-label="Buscar">${ico('busca')}</button><a class="so" href="#conhecimento" aria-label="Conhecimento">${ico('livro')}</a><button class="aj-b" data-a="ajustes">${ico('ajustes')}Ajustes</button>`;
 
 </script>
 <script>
@@ -2253,7 +2259,7 @@ Telas.hoje = () => {
   if (vazio) return comeco();
   const f = Fila.contar(), dia = diaHoje(), mats = Object.keys(f.mat), x = Fila.proximo(null), feitas = dia.n || 0;
   const recentes = Loja.lista('notas').filter(n => !fechada(n.mat)).sort(porData).slice(0, 6), pilha = [...new Set([x?.c.mat || '', ...mats])].slice(0, 4), vazias = f.total > 1 ? Math.max(0, Math.min(f.total, 3) - pilha.length) : 0;
-  $('#main').innerHTML = `<section class="campo hoje"><div class="dentro"><div class="fala"><div class="linha-data"><p class="data">${data}</p><span class="acesso"><button class="so" data-a="buscar" aria-label="Buscar">${ico('busca')}</button><a class="so" href="#conhecimento" aria-label="Conhecimento">${ico('livro')}</a><button class="so" data-a="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></span></div>
+  $('#main').innerHTML = `<section class="campo hoje"><div class="dentro"><div class="fala"><p class="data">${data}</p>
     <h1>${f.total ? `${plural(f.total, 'cartão', 'cartões')} para hoje` : Loja.D.cartoes.size ? 'Revisão em dia' : Periodos.L.length ? 'Período novo' : 'Seu primeiro cartão'}</h1>
     <p>${f.total ? `Cerca de ${Fila.minutos(f.total)} min${f.nov.length ? `, com ${plural(f.nov.length, 'novo', 'novos')}` : ''}${feitas ? `. Você já respondeu ${feitas}` : ''}.` : Loja.D.cartoes.size ? (feitas ? `Você respondeu ${plural(feitas, 'cartão', 'cartões')} hoje.` : 'Nada vence hoje. Bom dia para escrever uma nota.') : 'Escreva uma nota e transforme o que importa em cartões.'}</p>
     <p class="acoes">${f.total ? `<a class="bt grande" href="#estudo-tudo">Começar revisão</a>` : f.guardados ? `<button class="bt grande" data-a="mais-novos">Ver ${Math.min(10, f.guardados)} novos</button>` : ''}<button class="bt grande ${f.total || f.guardados ? 'claro' : ''}" data-a="nota-nova">Nova nota</button><a class="bt grande claro" href="#aula">Anexar aula</a></p></div>
@@ -2273,7 +2279,7 @@ function comeco() {
     <form id="f-comeco"><input id="mat-nome" maxlength="80" aria-label="Nome da matéria" placeholder="Nome da matéria" autocomplete="off"><button class="bt grande ${chips.length ? 'claro' : ''}">Adicionar</button></form>
     ${chips.length ? `<p class="acoes"><button class="bt grande" data-a="montar">Montar caderno com ${plural(chips.length, 'matéria', 'matérias')}</button></p>` : `<p class="acoes">${window.Local ? Local.entrada() : ''}<button class="elo" data-a="exemplo">Ver com um exemplo de Biologia</button><a class="elo" href="#como-usar">${window.Local ? 'Como funciona sem internet' : 'Como usar no dia a dia'}</a></p>`}</div>
     <div class="pilha">${(chips.length ? chips.slice(-4) : ['', '', '']).map((n, i, a) => { const j = a.length - 1 - i; return `<span class="ficha ${j ? 'tras t' + j : 'frente'}" style="--c:var(--m${(chips.length ? chips.indexOf(n) : [4, 2, 0][i]) % 8})"><span class="aba">${esc(n) || '&nbsp;'}</span>${j ? '' : `<span class="linhas">${chips.length ? 'Suas notas e cartões de ' + esc(n) + ' ficam aqui.' : 'Escreva a primeira matéria e aperte Enter.'}</span>`}</span>`; }).join('')}</div></div></section>
-    ${chips.length ? `<div class="pag"><ul class="chips">${chips.map((c, i) => `<li><i class="ponto" style="background:var(--m${i % 8})"></i>${esc(c)}<button class="so" data-a="tira-chip" data-i="${i}" aria-label="Tirar ${esc(c)}">${ico('fecha')}</button></li>`).join('')}</ul></div>` : `<div class="pag passos"><div>${window.Local ? (Ponte.cabe ? '<h2>Ligue</h2><p>Com o código do caderno online, suas notas e cartões vêm para cá e passam a se atualizar sozinhos.</p>' : '<h2>Traga</h2><p>No caderno online, abra Ajustes e use “Baixar para usar sem internet”. Escolha o arquivo aqui, e suas notas e cartões vêm junto.</p>') : '<h2>Anexe</h2><p>Junte a transcrição, suas anotações à mão e os slides. O Claude escreve a nota e cria os cartões.</p>'}</div><div><h2>Escreva</h2><p>Corrija e complete com suas palavras. Ligue uma nota à outra com colchetes duplos.</p></div><div><h2>Revise</h2><p>Todo dia o caderno separa os cartões que você está perto de esquecer.</p></div></div>`}`;
+    ${chips.length ? `<div class="pag"><ul class="chips">${chips.map((c, i) => `<li><i class="ponto" style="background:var(--m${i % 8})"></i>${esc(c)}<button class="so" data-a="tira-chip" data-i="${i}" aria-label="Tirar ${esc(c)}">${ico('fecha')}</button></li>`).join('')}</ul></div>` : `<div class="pag passos"><div>${window.Local ? (Ponte.ligada ? '<h2>Ligado</h2><p>O que você criar no caderno online aparece aqui sozinho, e o contrário também.</p>' : Ponte.cabe ? '<h2>Ligue</h2><p>Com o código do caderno online, suas notas e cartões vêm para cá e passam a se atualizar sozinhos.</p>' : '<h2>Traga</h2><p>No caderno online, abra Ajustes e use “Baixar para usar sem internet”. Escolha o arquivo aqui, e suas notas e cartões vêm junto.</p>') : '<h2>Anexe</h2><p>Junte a transcrição, suas anotações à mão e os slides. O Claude escreve a nota e cria os cartões.</p>'}</div><div><h2>Escreva</h2><p>Corrija e complete com suas palavras. Ligue uma nota à outra com colchetes duplos.</p></div><div><h2>Revise</h2><p>Todo dia o caderno separa os cartões que você está perto de esquecer.</p></div></div>`}`;
 }
 A['tira-chip'] = el => { chips.splice(+el.dataset.i, 1); comeco(); };
 A['montar'] = () => { const c = chips; chips = []; c.forEach((nome, i) => Loja.por('materias', { id: Loja.novoId(), nome, cor: i % 8, detalhe: '', criado: Date.now() + i }, true)); redesenhar(); };
@@ -2351,12 +2357,14 @@ document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.ke
 // ---- ajustes ----
 A['ajustes'] = async () => {
   const c = cfg(), arq = materias(true).filter(m => m.arq && !m.per), ex = Loja.lista('materias').some(m => m.ex);
-  Dlg.abrir(`${topoDlg('Ajustes')}<div class="aj"><p class="acoes"><button class="bt leve" data-a="guia">${ico('ajuda')}Como usar o caderno</button></p><label for="aj-meta">Quanto você quer lembrar <output id="aj-o">${Math.round(c.meta * 100)}%</output></label><input type="range" id="aj-meta" min="80" max="96" value="${Math.round(c.meta * 100)}"><p class="ajuda" id="aj-t"></p>
+  Dlg.abrir(`${topoDlg('Ajustes')}<div class="aj"><p class="acoes"><button class="bt leve" data-a="guia">${ico('ajuda')}Como usar o caderno</button></p>
+    <h3>${window.Local ? 'Caderno online' : Ponte.cabe ? 'Tablet e celular' : 'Sem internet'}</h3><div id="aj-net">${Sinc.painel()}</div>
+    ${window.Local ? Local.sobre() : ''}
+    <h3>Revisão</h3><label for="aj-meta">Quanto você quer lembrar <output id="aj-o">${Math.round(c.meta * 100)}%</output></label><input type="range" id="aj-meta" min="80" max="96" value="${Math.round(c.meta * 100)}"><p class="ajuda" id="aj-t"></p>
     <label class="lado-a">Cartões novos por dia<input type="number" id="aj-novos" min="0" max="200" value="${c.novos}"></label><p class="ajuda">Cada novo de hoje volta várias vezes nas próximas semanas. Entre 10 e 20 costuma ser sustentável.</p>
     <h3>Seus dados</h3><p class="ajuda">${Loja.modo === 'nuvem' ? 'Ficam salvos na sua conta e aparecem em qualquer aparelho onde você abrir esta página. Quem receber o link tem o próprio caderno, separado do seu.' : window.Local ? Ponte.ligada ? 'Ficam guardados neste aparelho e, cifrados, no seu Supabase, por onde chegam ao caderno online.' : 'Ficam guardados neste aparelho e não saem dele. Limpar os dados do navegador apaga tudo daqui.' : 'Estão só neste navegador. Exporte uma cópia de vez em quando.'}</p>
     <div id="aj-espaco"></div>
     <p class="acoes">${Arquivo.d ? `<button class="bt leve" data-a="exportar">Exportar tudo (.zip)</button>` : ''}<label class="bt leve arq">Importar .md ou backup<input type="file" id="aj-imp" multiple accept=".md,.markdown,.txt,.json,text/markdown,application/json"></label>${ex ? '<button class="bt leve" data-a="tira-exemplo">Remover exemplo</button>' : ''}</p>
-    <h3>${window.Local ? 'Caderno online' : Ponte.cabe ? 'Tablet e celular' : 'Sem internet'}</h3><div id="aj-net">${Sinc.painel()}</div>
     ${window.Local ? '' : `<h3>Aulas no Google Drive</h3><div id="aj-drive">${Copia.painel()}</div>
     <h3>Períodos</h3><div id="aj-per">${Periodos.painel()}</div>
     <h3>Aplicativo no computador</h3><div id="aj-app">${Aparelho.painel()}</div>`}
@@ -3624,6 +3632,7 @@ ${cabeca || `<link rel="icon" href="${icone}">`}
 <style>${css}</style>
 </head>
 <body class="abrindo local">
+<header id="topo"></header>
 <nav id="lateral" aria-label="Principal">
   <a class="marca" href="#hoje"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="2" width="20" height="24" rx="4" fill="var(--tinta)"/><path d="M11 9h9M11 13h6" stroke="var(--no-tinta)" stroke-width="2" stroke-linecap="round"/><path d="M3 7h5M3 14h5M3 21h5" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/></svg><span>Caderno</span></a>
   <button class="busca" data-a="buscar" id="b-busca"></button>
@@ -3951,7 +3960,7 @@ A['ponte-copiar'] = async el => { const t = $('#pt-meu'); let ok = false; try { 
    Quem monta a página é Sinc.pagina (js/sinc.js), que explica também os dois arquivos de ida e volta. */
 window.Local = (() => {
   const NOME = 'caderno-local', LOJAS = ['itens', 'base', 'env', 'img', 'meta'], DIARIO = 'caderno-diario-', aba = DIARIO + Math.random().toString(36).slice(2), base = new Map(), env = new Map(), urls = new Map(), imgs = new Map(), meta = { ap: '', n: 0, feito: '', ida: '', salvou: 0, ponte: null };
-  let bd = null, canal = null, instala = null, novidade = '', codigo = '';
+  let bd = null, canal = null, instala = null, novidade = '', codigo = '', nova = false, reg = null;
   // O link “Ligar este mesmo aparelho” traz o código depois do #. Ele sai do endereço na hora e só vale depois que a pessoa confirma
   const pegaCodigo = () => { const m = /^#ligar=([\w.-]+)$/.exec(location.hash); if (!m) return; codigo = m[1]; history.replaceState(null, '', '#hoje'); if (!document.body.classList.contains('abrindo')) { const c = codigo; codigo = ''; Ponte.perguntar(c); } };
   const pede = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), fim = t => new Promise((ok, no) => { t.oncomplete = () => ok(); t.onerror = t.onabort = () => no(t.error); });
@@ -4045,7 +4054,7 @@ window.Local = (() => {
     // ---- telas ----
     trazer: (c = 'bt leve') => `<label class="${c} arq">Trazer do caderno online<input type="file" data-trazer accept=".html,.json,text/html,application/json"></label>`,
     conta: n => n === 1 ? '1 mudança ainda está só aqui.' : `${n.toLocaleString('pt-BR')} mudanças ainda estão só aqui.`,
-    entrada: () => Ponte.cabe ? '<button class="bt grande" data-a="ponte-codigo">Ligar ao caderno online</button>' : L.trazer('bt grande claro'),
+    entrada: () => Ponte.ligada ? '' : Ponte.cabe ? '<button class="bt grande" data-a="ponte-codigo">Ligar ao caderno online</button>' : L.trazer('bt grande claro'),
     painel() {
       const inst = instala ? '<p class="acoes"><button class="bt leve" data-a="local-instalar">Instalar neste aparelho</button></p>' : ''; if (Ponte.ligada) return Ponte.painel() + inst; const M = L.mudancas(), N = L.novas(M).length;
       const arq = `<p class="ajuda">${M.length ? (N ? L.conta(N) : 'O arquivo com as suas mudanças já foi salvo. Se ainda não levou, está na pasta Downloads.') : 'Este caderno está igual à cópia que veio do online.'} Para levar, salve as mudanças e, no caderno online, abra Ajustes e use “Trazer mudanças”.</p><p class="acoes">${M.length ? `<button class="bt${N ? '' : ' leve'}" data-a="mud-salvar">Salvar mudanças${N ? '' : ' de novo'}</button>` : ''}${L.trazer()}</p>`; return (Ponte.cabe ? `${Ponte.painel()}<details><summary>Levar em um arquivo</summary>${arq}</details>` : arq) + inst;
@@ -4064,18 +4073,37 @@ window.Local = (() => {
   <div class="pag uso"><section class="bloco"><header><h2>Como funciona</h2></header><ol class="rotina">
     <li><h3>Ligar uma vez</h3><div><p>${on ? 'Este aparelho já está ligado.' : 'No caderno online, em Ajustes, toque em “Ligar um aparelho” e copie o código. Aqui, toque em “Ligar ao caderno online” e cole.'}</p></div></li>
     <li><h3>Estudar</h3><div><p>Leia, escreva e revise como sempre. Cada mudança é guardada na hora neste aparelho, mesmo sem internet.</p></div></li>
-    <li><h3>O resto é sozinho</h3><div><p>Com internet, o que você muda aqui vai em alguns segundos, e o que mudou nos outros chega quando você abre o Caderno ou em até um minuto com ele aberto. Se a mesma nota mudou em dois lugares, ficam as duas versões.</p></div></li></ol></section>
+    <li><h3>O resto é sozinho</h3><div><p>Com internet, o que você muda aqui vai em alguns segundos, e o que mudou nos outros chega quando você abre o Caderno ou em até um minuto com ele aberto. Se a mesma nota mudou em dois lugares, ficam as duas versões.</p></div></li>
+    <li><h3>Atualizar o aplicativo</h3><div><p>Uma versão nova do Caderno também entra sozinha. Para puxar na hora, abra Ajustes e toque em “Procurar atualização”.</p><p class="acoes"><button class="bt leve" data-a="ajustes">Abrir Ajustes</button></p></div></li></ol></section>
   <section class="bloco"><div class="colunas iguais"><div><h2>Funciona aqui</h2><ul class="regras"><li>Escrever, ler e ligar notas, com fórmulas e imagens</li><li>Criar e revisar cartões, nas mesmas datas</li><li>Provas e entregas, mapa, progresso e busca</li><li>Exportar tudo</li></ul></div>
     <div><h2>Só no caderno online</h2><ul class="regras"><li>Anexar uma aula e o Claude escrever a nota</li><li>Aulas do Google Agenda</li><li>Pastas e textos do Google Drive</li><li>Livros e questões do Conhecimento</li></ul></div></div></section></div>`;
     },
     depois() {
       if (!bd) { const f = document.createElement('div'); f.className = 'faixa-l'; f.setAttribute('role', 'status'); f.innerHTML = '<p>Aberto deste jeito, este aparelho não guarda nada do caderno. Antes de fechar, salve suas mudanças.</p><button class="bt" data-a="mud-salvar">Salvar mudanças</button>'; document.body.prepend(f); document.body.classList.add('sem-guarda'); addEventListener('beforeunload', e => { if (L.novas().length) e.preventDefault(); }); }
-      if (bd) L.convite(); if (novidade) aviso(novidade); if (/^https?:$/.test(location.protocol)) try { L.versao(); } catch (e) {} if (codigo) { const c = codigo; codigo = ''; Ponte.perguntar(c); }
+      if (bd) L.convite(); try { const v = JSON.parse(sessionStorage.getItem('caderno-nova')); if (v) { sessionStorage.removeItem('caderno-nova'); if (v.pediu) novidade ||= 'Pronto. O aplicativo está na versão mais nova.'; if (v.r || v.c.length) { rascunhoRapido = v.r; chips = v.c; redesenhar(); } } } catch (e) {} if (novidade) aviso(novidade); if (/^https?:$/.test(location.protocol)) try { L.versao(); } catch (e) {} if (codigo) { const c = codigo; codigo = ''; Ponte.perguntar(c); }
     },
+    sobre() {
+      if (!/^https?:$/.test(location.protocol) || !navigator.serviceWorker) return ''; const v = document.querySelector('meta[name=versao]')?.content;
+      return `<h3>Versão do aplicativo</h3><p class="ajuda" id="aj-ver" role="status">${nova ? 'Há uma versão nova pronta para entrar.' : `${v ? `Versão de ${esc(v)}. ` : ''}As novas entram sozinhas quando há internet.`}</p><p class="acoes"><button class="bt leve" data-a="local-atualizar">${nova ? 'Atualizar agora' : 'Procurar atualização'}</button></p>`;
+    },
+    // Pedido da pessoa: procura, baixa e troca na hora, com tudo guardado antes. Devolve o que dizer quando não há o que trocar
+    async atualizar() {
+      const w = navigator.serviceWorker, espera = async (f, ms) => { const a = Date.now(); while (!f() && Date.now() - a < ms) await new Promise(r => setTimeout(r, 150)); return f(); };
+      if (!nova) {
+        if (!navigator.onLine) return 'Sem internet agora. Tente de novo quando a conexão voltar.';
+        try { reg ||= await w.register('sw.js'); await reg.update(); } catch (e) { return 'Não consegui procurar agora. Confira a internet e tente de novo.'; }
+        const n = reg.installing || reg.waiting; if (!n && reg.active === w.controller) return 'Você já está na versão mais nova.';
+        await espera(() => nova || n?.state === 'redundant', 90000); if (!nova) return 'A versão nova não terminou de baixar. Tente de novo em alguns minutos.';
+      }
+      if (Nota.sujo) Nota.salvar(); if (!await espera(() => !Loja.pendente && !Ponte.roda, 30000)) return 'Suas mudanças ainda estão sendo guardadas. Tente de novo em um instante.';
+      L.renova(true); return '';
+    },
+    // Recarrega levando junto o que estava escrito e ainda não virou nota nem matéria
+    renova(pediu) { nova = false; try { sessionStorage.setItem('caderno-nova', JSON.stringify({ pediu, r: rascunhoRapido, c: chips })); } catch (e) {} location.reload(); },
     // Uma versão nova do aplicativo é baixada por trás e entra assim que não atrapalhar
     versao() {
-      const w = navigator.serviceWorker; let tinha = !!w.controller, nova = false, reg = null, vista = Date.now();
-      const troca = () => { if (!nova || Loja.pendente || Nota.sujo || Ponte.roda || (!document.hidden && ($('#dlg').open || ocupado() || rascunhoRapido || ['estudo', 'treino'].includes(rota.nome) || (rota.nome === 'nota' && Nota.modo === 'escrever')))) return; nova = false; location.reload(); };
+      const w = navigator.serviceWorker; let tinha = !!w.controller, vista = Date.now();
+      const troca = () => { if (!nova || Loja.pendente || Nota.sujo || Ponte.roda || $('#dlg').open || (!document.hidden && (ocupado() || rascunhoRapido || ['estudo', 'treino'].includes(rota.nome) || (rota.nome === 'nota' && Nota.modo === 'escrever')))) return; L.renova(); };
       const ve = () => { if (reg && navigator.onLine && Date.now() - vista > 3e5) { vista = Date.now(); reg.update().catch(() => {}); } };
       w.register('sw.js').then(r => { reg = r; }).catch(() => {}); w.addEventListener('controllerchange', () => { if (!tinha) { tinha = true; return; } nova = true; troca(); }); addEventListener('online', () => { vista = 0; ve(); }); document.addEventListener('visibilitychange', () => { troca(); if (!document.hidden) ve(); }); setInterval(() => { troca(); if (!document.hidden) ve(); }, 30000);
     }
@@ -4086,6 +4114,9 @@ window.Local = (() => {
 })();
 A['mud-salvar'] = async el => {
   el.disabled = true; try { const n = await Local.salvar(); Dlg.fechar(); redesenhar(); aviso(n ? 'Salvo na pasta Downloads. No caderno online, abra Ajustes e use “Trazer mudanças”.' : 'Não há nada novo para levar.'); } catch (e) { aviso('Não consegui salvar o arquivo. Tente de novo.'); } if (el.isConnected) el.disabled = false;
+};
+A['local-atualizar'] = async el => {
+  const e = $('#aj-ver'); el.disabled = true; if (e) e.textContent = 'Procurando uma versão nova…'; const r = await Local.atualizar(); if (!r) { if (e) e.textContent = 'Atualizando…'; return; } if (e?.isConnected) e.textContent = r; else aviso(r); el.disabled = false;
 };
 A['convite-nao'] = () => { try { localStorage.setItem('caderno-convite', Date.now()); } catch (e) {} Local.convite(); };
 A['local-instalar'] = async () => { const i = Local.instala; Dlg.fechar(); try { await i.prompt(); } catch (e) { aviso('Use “Adicionar à tela inicial”, no menu do navegador.'); } };
