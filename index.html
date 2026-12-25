@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="versao" content="23/12/2026 às 21:52">
+<meta name="versao" content="24/12/2026 às 23:33">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#ffc9b5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2730" media="(prefers-color-scheme: dark)">
@@ -61,7 +61,7 @@ textarea{resize:vertical;line-height:1.5}select{cursor:pointer}input[type=checkb
 .topo{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}.topo h1{font-size:clamp(30px,3.6vw,40px)}
 .colunas{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px clamp(28px,4vw,60px);align-items:start}.colunas.iguais{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bloco{margin-bottom:34px}.bloco>header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-bottom:8px}.bloco form{display:grid;gap:10px;justify-items:start}
-.campo{background:var(--campo)}.dentro{max-width:1240px;margin:0 auto;padding:clamp(30px,4.4vw,60px) clamp(16px,3.4vw,48px)}#topo{display:none}
+.campo{background:var(--campo)}.hoje{overflow-x:clip}.dentro{max-width:1240px;margin:0 auto;padding:clamp(30px,4.4vw,60px) clamp(16px,3.4vw,48px)}#topo{display:none}
 .divisorias{display:none;gap:8px;overflow-x:auto;padding:14px clamp(16px,3.4vw,48px) 0;scrollbar-width:none}.divisorias :is(a,button){display:flex;align-items:center;gap:4px;flex:none;min-height:44px;padding:6px 15px;border-radius:12px;background:var(--suave);color:var(--ink);font-weight:600;text-decoration:none}.divisorias em{font-style:normal;color:var(--ink2);margin-inline-start:6px}.divisorias .i{width:17px;height:17px}
 .espera{min-height:100vh;display:grid;align-items:center}.espera h1{margin-bottom:12px}
 .hoje .dentro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(28px,4vw,60px);align-items:center;min-height:min(430px,56vh)}
@@ -100,8 +100,8 @@ textarea{resize:vertical;line-height:1.5}select{cursor:pointer}input[type=checkb
 .folha{padding:14px clamp(16px,4vw,64px) 120px;max-width:900px;width:100%;margin:0 auto}
 .nbar{display:flex;align-items:center;gap:6px;margin-bottom:20px}.nbar select{width:auto;max-width:230px;flex:0 1 auto;border-color:transparent;background-color:var(--suave)}.nbar .modo{margin-inline-start:auto}
 .seg{display:inline-flex;background:var(--suave);border-radius:12px;padding:4px;gap:2px}.seg button,.seg label{display:flex;align-items:center;gap:6px;min-height:38px;padding:4px 13px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--ink2)}.seg input{position:absolute;opacity:0;pointer-events:none}.seg button[aria-pressed=true],.seg label:has(:checked){background:var(--tinta);color:var(--no-tinta)}.seg label:has(:focus-visible){outline:3px solid var(--tinta);outline-offset:2px}.seg .i{width:17px;height:17px}
-.titulo,.papel{display:grid}.titulo::after,.papel>*{grid-area:1/1}.titulo textarea{grid-area:1/1}
-.titulo::after{content:attr(data-v);white-space:pre-wrap;visibility:hidden;overflow-wrap:break-word}.titulo::after,.titulo textarea{font:700 clamp(30px,4vw,42px)/1.12 var(--tit);padding:0 0 4px;border:0;width:100%;min-height:0;background:none}.titulo textarea{resize:none;overflow:hidden;height:100%}.titulo textarea:focus,#nc:focus{outline:0}
+.titulo,.papel{display:grid;grid-template-columns:minmax(0,1fr)}.titulo::after,.papel>*{grid-area:1/1}.titulo textarea{grid-area:1/1}
+.titulo::after{content:attr(data-v);white-space:pre-wrap;visibility:hidden}.titulo::after,.titulo textarea{overflow-wrap:anywhere}.titulo::after,.titulo textarea{font:700 clamp(30px,4vw,42px)/1.12 var(--tit);padding:0 0 4px;border:0;width:100%;min-height:0;background:none}.titulo textarea{resize:none;overflow:hidden;height:100%}.titulo textarea:focus,#nc:focus{outline:0}
 .ferr{position:sticky;top:0;z-index:3;display:flex;gap:2px;overflow-x:auto;background:var(--bg);padding:8px 0;margin:8px 0 10px;border-bottom:2px solid var(--margem);scrollbar-width:none}.ferr button{min-width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none}.ferr button:hover{background:var(--suave)}.ferr mark{padding:0 5px}
 .papel{min-height:46vh}#eco,#nc{font:17px/1.7 "Figtree","Segoe UI",sans-serif;padding:4px 0;border:0;margin:0;width:100%;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:0;tab-size:4}
 #nc{background:none;color:transparent;caret-color:var(--ink);resize:none;overflow:hidden;height:100%;border-radius:0;min-height:0}#nc::selection{background:color-mix(in srgb,var(--tinta) 28%,transparent)}#eco{pointer-events:none;color:var(--ink)}
@@ -109,7 +109,7 @@ textarea{resize:vertical;line-height:1.5}select{cursor:pointer}input[type=checkb
 .folha[data-modo=ler] :is(.ferr,.papel,#modelos),.folha[data-modo=escrever] #lido{display:none}.folha[data-modo=ler] #lido{border-top:2px solid var(--margem);margin-top:14px;padding-top:18px}
 #modelos span{color:var(--ink2)}
 #lado{border-inline-start:1px solid var(--linha);padding:26px 22px 60px;display:grid;gap:30px;align-content:start}#lado h2{font-size:17px;margin-bottom:10px}#lado h2 em{font-style:normal;color:var(--ink2);font-weight:500}#lado h3{font-size:15px;margin:16px 0 6px}#lado .par+.ajuda{margin:14px 0 8px}
-.par{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mini li{padding:7px 0;border-bottom:1px solid var(--linha);line-height:1.35}.mini li>button:first-child,.mini a{text-align:start;color:var(--ink);text-decoration:none;font-weight:600;min-height:28px;overflow-wrap:anywhere}.mini li>button:first-child:hover,.mini a:hover{color:var(--tinta)}.mini small{display:block}.mini .ln{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.par{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mini li{padding:7px 0;border-bottom:1px solid var(--linha);line-height:1.35}.mini li>button:first-child,.mini a{text-align:start;color:var(--ink);text-decoration:none;font-weight:600;min-height:28px;overflow-wrap:anywhere}.mini li>button:first-child:hover,.mini a:hover{color:var(--tinta)}.mini small{display:block}.mini .ln>span:first-child{overflow-wrap:anywhere}.mini .ln{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mm{width:100%;overflow:visible}.mm path{stroke:var(--linha2);stroke-width:1.6}.mm text{font-size:13px;fill:var(--ink);text-anchor:middle}.mm circle{stroke:var(--bg);stroke-width:2}.mm a:hover text{fill:var(--tinta);font-weight:700}
 #auto{position:fixed;z-index:20;background:var(--ficha);border:1.5px solid var(--linha2);border-radius:12px;padding:5px;width:min(300px,calc(100vw - 16px));box-shadow:0 14px 30px -12px #0005}#auto button{display:block;width:100%;text-align:start;min-height:42px;padding:6px 11px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#auto [aria-selected=true]{background:var(--marca)}
 
@@ -129,7 +129,7 @@ textarea{resize:vertical;line-height:1.5}select{cursor:pointer}input[type=checkb
 .barra{flex:1;height:10px;border-radius:6px;background:var(--campo2);overflow:hidden}.barra i{display:block;height:100%;background:var(--tinta);border-radius:6px;transition:width .3s}
 .ficha.grande{width:min(820px,100%);margin-top:38px;display:grid;grid-template-rows:minmax(0,1fr) auto;border-top:3px solid var(--margem);align-self:stretch}.grande .aba{bottom:calc(100% + 3px)}
 .grande .corpo{padding:clamp(24px,4.5vw,52px) clamp(18px,5vw,60px);display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:38vh}.corpo[data-a]{cursor:pointer}.frase{font:600 clamp(21px,2.7vw,29px)/1.38 var(--tit)}.frase code{font-size:.8em}.corpo hr{border:0;border-top:2px solid var(--linha2);margin:22px 0;width:100%}.resposta{font-size:clamp(19px,2.1vw,23px);line-height:1.5}.md.frase>*,.md.resposta>*{margin-bottom:.4em}.extra{margin-top:18px;color:var(--ink2);font-size:16px}
-.grande footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:6px 20px;border-top:1px solid var(--linha);font-size:14.5px;color:var(--ink2)}.grande footer :is(a,button){display:flex;align-items:center;gap:6px;color:inherit;text-decoration:none;min-height:44px}.grande footer :is(a,button):hover{color:var(--tinta)}.grande footer .i{width:17px;height:17px}.grande footer span{margin-inline-start:auto}
+.grande footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:6px 20px;border-top:1px solid var(--linha);font-size:14.5px;color:var(--ink2)}.grande footer :is(a,button){min-width:0;overflow-wrap:anywhere;text-align:start;display:flex;align-items:center;gap:6px;color:inherit;text-decoration:none;min-height:44px}.grande footer :is(a,button):hover{color:var(--tinta)}.grande footer .i{width:17px;height:17px}.grande footer span{margin-inline-start:auto}
 .notas-bt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;width:min(820px,100%)}.notas-bt button{min-height:64px;border-radius:14px;background:var(--ficha);display:grid;place-content:center;box-shadow:0 3px 0 var(--sombra);line-height:1.25}.notas-bt button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sombra)}.notas-bt b{font:700 18px var(--tit)}.notas-bt .g3,.notas-bt .cheio{background:var(--tinta);color:var(--no-tinta)}.notas-bt .g3 small{color:inherit}.notas-bt .g1{color:var(--alerta)}
 .atalhos{font-size:14px}.fim{grid-template-rows:minmax(0,1fr);align-items:center}.fim .ficha{align-self:center;margin:0}.fim .corpo{gap:14px;font-size:17px}.fim .acoes{margin-top:10px}
 .oclusao{position:relative;width:fit-content;max-width:100%;margin:0 auto;line-height:0}.oclusao img{max-width:100%;max-height:56vh;border-radius:8px}.oclusao i{position:absolute;border-radius:5px;display:grid;place-items:center;font:700 18px/1 var(--tit)}.oclusao .tampa{background:var(--margem)}.oclusao .alvo{background:var(--tinta);color:var(--no-tinta)}.oclusao .aberta{outline:3px solid var(--tinta);outline-offset:1px}.oclusao.edita{touch-action:none;cursor:crosshair;user-select:none}.oclusao.edita i{opacity:.82}.oclusao.edita img{pointer-events:none;max-height:46vh}
@@ -170,7 +170,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;c
 dialog.leitura{width:min(940px,calc(100vw - 24px));height:calc(100dvh - 32px)}.leitor{padding:16px clamp(12px,3vw,28px) 40px;display:grid;gap:16px}#lt-o{display:grid;gap:14px;justify-items:center}#lt-o :is(img,canvas){display:block;width:100%;height:auto;background:#fff}.pg{width:100%;border:1px solid var(--linha2);background:#fff}.cru{white-space:pre-wrap}.dtopo h2{overflow-wrap:anywhere}
 
 /* diálogos e avisos */
-dialog{border:0;border-radius:18px;padding:0;background:var(--bg);color:var(--ink);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-shadow:0 30px 70px -20px #0007}dialog.largo{width:min(640px,calc(100vw - 24px))}dialog::backdrop{background:color-mix(in srgb,#1a1420 50%,transparent)}
+dialog{border:0;border-radius:18px;padding:0;background:var(--bg);color:var(--ink);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-shadow:0 30px 70px -20px #0007}dialog.largo{width:min(640px,calc(100vw - 24px))}dialog p{overflow-wrap:anywhere}dialog::backdrop{background:color-mix(in srgb,#1a1420 50%,transparent)}
 .dtopo{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 10px 22px;background:var(--campo);position:sticky;top:0;z-index:2}.dtopo h2{font-size:22px}
 dialog form,.aj,#ia{display:grid;gap:15px;padding:20px 22px 22px}:is(#ia,#ga) form{padding:0}dialog label:not(.bt,.ck,.seg label,.cores label){display:grid;gap:5px;font-weight:600}.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}dialog [data-t]{display:grid;gap:13px;justify-items:start}dialog [data-t]>label:not(.bt,.ck){width:100%}.ck{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}dialog form footer{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}dialog form footer .risco{margin-inline-end:auto}.erro{color:var(--alerta);font-weight:600}.erro:empty{display:none}.seg{justify-self:start}
 .cores{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}.cores legend{font-weight:600;margin-bottom:5px}.cores label{position:relative;display:grid;place-items:center;width:44px;height:44px;cursor:pointer}.cores input{position:absolute;opacity:0}.cores i{width:32px;height:32px;border-radius:10px;background:var(--c)}.cores :checked+i{outline:3px solid var(--ink);outline-offset:3px}.cores :focus-visible+i{outline:3px solid var(--tinta);outline-offset:3px}
@@ -200,7 +200,8 @@ body{display:block;padding-bottom:66px}#lateral{position:fixed;inset:auto 0 0;he
 .filtros{flex-wrap:wrap}.filtros input{flex:1 1 100%}.baralhos li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.baralhos b{grid-column:1/-1}.baralhos span{grid-column:1/-1}.dois{grid-template-columns:minmax(0,1fr)}
 .fontes li{grid-template-columns:minmax(0,1fr) 44px}.fontes .tx{grid-column:1}.fontes .so{grid-column:2}.estante li{grid-template-columns:10px minmax(0,1fr) 44px}.estante .tx{grid-column:2}.estante .so{grid-column:3}.modelo-b{padding-inline:16px}#abas a:is([href="#conhecimento"],[href="#mapa"]){display:none}.fontes :is(select,input){grid-column:1/-1;grid-row:auto}.mapa{height:calc(100dvh - 122px)}#aviso{bottom:78px;width:calc(100vw - 24px);justify-content:space-between}.notas-bt{gap:7px}.notas-bt b{font-size:16.5px}.atalhos{display:none}.estudo{padding-inline:12px}.calor{grid-auto-columns:15px}}
 [data-tela=estudo] #aviso,[data-tela=treino] #aviso{bottom:auto;top:72px}
-@media(max-width:359px){#abas a{font-size:11px!important}#topo .marca span{display:none}}
+@media(max-width:400px){.medida{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:359px){dialog .seg :is(label,button){padding-inline:9px}#abas a{font-size:11px!important}#topo .marca span{display:none}}
 @media(max-height:640px) and (min-width:641px){#b-guia{display:none!important}#lateral{gap:8px}}
 /* Sem internet: some o que depende do Claude ou do Google */
 .local:not(.ponte) :is(a[href="#aula"],a[href="#agenda"],a[href^="#conhecimento"],[data-a=aula-nova]),.local:not(.ponte) .bloco:has(>header a[href^="#conhecimento"]){display:none!important}
@@ -444,6 +445,9 @@ if (typeof module !== 'undefined') module.exports = SRS;
    #etiquetas, quadros > [!tipo], fórmulas $x$ e $$x$$. Tudo passa pelo DOMPurify antes de ir para a tela. */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const semAcento = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Contas sobre o texto de uma nota, feitas uma vez por versão dela: com o período inteiro no caderno, refazer tudo a cada tecla pesa no celular
+const porNota = f => { const m = new WeakMap(); return o => { let v = m.get(o); if (v === undefined) m.set(o, v = f(o)); return v; }; };
+const elosDe = porNota(o => MD.links(o.corpo)), etiquetasDe = porNota(o => MD.tags(o.corpo)), buscaDe = porNota(o => semAcento(o.titulo + ' ' + o.corpo));
 
 const MD = (() => {
   const QUADROS = { nota: 'Nota', info: 'Info', dica: 'Dica', tip: 'Dica', atencao: 'Atenção', warning: 'Atenção', definicao: 'Definição', abstract: 'Resumo',
@@ -487,7 +491,7 @@ const MD = (() => {
       return `<div class="embed"><a class="wl" href="#nota-${esc(n.id)}">${esc(n.titulo)}${sec ? ' › ' + esc(sec) : ''}</a>${h}</div>`;
     }),
     inline('wl', /^\[\[([^\]\n]+)\]\]/, /\[\[/, (m, t) => ({ ...t, x: m[1] }), t => {
-      const [ref, nome] = t.x.split('|'), alvo = ref.split('#')[0].trim(), n = ctx.achar?.(alvo);
+      const [ref, nome] = t.x.split('|'), alvo = ref.split('#')[0].trim(), n = ctx.achar?.(alvo); if (!alvo) return esc(nome || ref);
       return n ? `<a class="wl" href="#nota-${esc(n.id)}">${esc(nome || ref)}</a>` : `<a href="#" class="wl falta" data-titulo="${esc(alvo)}">${esc(nome || ref)}</a>`;
     }),
     inline('lac', /^\{\{([\s\S]+?)\}\}/, /\{\{/, function (m, t) {
@@ -833,9 +837,11 @@ const emDias = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n === -1 ? 'ontem' 
 const curta = t => { const d = new Date(t), n = SRS.diasEntre(t, Date.now()); return n < 1 ? 'hoje' : n === 1 ? 'ontem' : d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', ...(d.getFullYear() !== new Date().getFullYear() && { year: '2-digit' }) }).replace('.', ''); };
 
 // ---- ações ----
-const A = {};
+const A = {}; let tExcluir = -1e4;
 document.addEventListener('click', ev => {
   const el = ev.target.closest('[data-a]'); if (!el || el.disabled) return;
+  // Toque duplo em Excluir: o segundo cairia no item de baixo, que subiu
+  if (/-excluir$/.test(el.dataset.a)) { if (ev.timeStamp - tExcluir < 450) return; tExcluir = ev.timeStamp; }
   const f = A[el.dataset.a]; if (f) { if (el.tagName === 'A') ev.preventDefault(); f(el, ev); }
 });
 
@@ -850,17 +856,22 @@ function aviso(txt, rotulo, fazer) {
 
 // ---- diálogo ----
 const Dlg = {
-  aoFechar: null, foto: null,
+  aoFechar: null, foto: null, ini: '', em: '',
   abrir(html, { classe = '', fechar = null, foto = null } = {}) {
     const d = $('#dlg'); if (d.open) this.fechar();
-    d.className = classe; d.innerHTML = html; this.aoFechar = fechar; this.foto = foto;
-    d.showModal(); return d;
+    d.className = classe; d.innerHTML = html; this.aoFechar = fechar; this.foto = foto; this.em = location.hash; this.ini = '';
+    d.showModal(); if (foto) queueMicrotask(() => { if (this.foto === foto && d.open) this.ini = JSON.stringify(foto()); }); return d;
   },
-  fechar() { const d = $('#dlg'); if (!d.open) return; const f = this.aoFechar; this.aoFechar = null; this.foto = null; d.close(); d.innerHTML = ''; f?.(); }
+  fechar() { const d = $('#dlg'); if (!d.innerHTML) return; const f = this.aoFechar; this.aoFechar = null; this.foto = null; if (d.open) d.close(); d.innerHTML = ''; f?.(); },
+  // Fechada sem salvar (no X, no voltar do aparelho, no Esc): o que foi escrito ainda pode ser recuperado
+  largar() { let v = null; try { v = this.ini && this.foto?.(); } catch (e) {} const mudou = v && JSON.stringify(v) !== this.ini; this.fechar(); if (mudou) aviso('Fechado sem salvar.', 'Continuar', () => this.reabrir(v)); },
+  reabrir(v) { if (v?.cartao) abrirCartao(v.cartao); else if (v?.agenda) abrirAgenda(v.agenda); else if (v?.materia) abrirMateria(v.materia); }
 };
-$('#dlg').addEventListener('cancel', e => { e.preventDefault(); Dlg.fechar(); });
+$('#dlg').addEventListener('cancel', e => { e.preventDefault(); Dlg.largar(); });
+// O Android pode fechar a janela sem avisar antes
+$('#dlg').addEventListener('close', () => { if (!$('#dlg').open) Dlg.largar(); });
 $('#dlg').addEventListener('mousedown', e => { if (e.target === e.currentTarget && !$('#dlg form[data-rascunho]')) Dlg.fechar(); });
-A['fechar'] = () => Dlg.fechar();
+A['fechar'] = () => Dlg.largar();
 const topoDlg = t => `<header class="dtopo"><h2>${t}</h2><button type="button" class="so" data-a="fechar" aria-label="Fechar">${ico('fecha')}</button></header>`;
 
 // ---- dica ao passar o mouse nos gráficos ----
@@ -877,24 +888,32 @@ function mostraDica(el) {
 
 // ---- rotas ----
 const Telas = {}; let rota = { nome: '', arg: '' }, aoSair = null;
+// De onde a pessoa veio ao abrir uma nota: {h: tela, y: rolagem, direto: sem outra nota no meio}
+let origem = null; try { history.scrollRestoration = 'manual'; } catch (e) {}
 function lerRota() {
-  const h = decodeURIComponent(location.hash.slice(1)) || 'hoje', m = /^(nota|materia|estudo|treino|conhecimento|periodo|anexar)-(.+)$/.exec(h);
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { h = ''; } h ||= 'hoje'; const m = /^(nota|materia|estudo|treino|conhecimento|periodo|anexar)-(.+)$/.exec(h);
   return m ? { nome: m[1], arg: m[2] } : { nome: Telas[h] ? h : 'hoje', arg: '' };
 }
 function ir(h) { if (location.hash === '#' + h) navegar(); else location.hash = h; }
 function navegar() {
-  const r = lerRota(), troca = r.nome !== rota.nome || r.arg !== rota.arg;
-  if (troca) { aoSair?.(); aoSair = null; }
+  const r = lerRota(), troca = r.nome !== rota.nome || r.arg !== rota.arg, ja = r.nome + (r.arg && '-' + r.arg), era = rota.nome + (rota.arg && '-' + rota.arg); let y = 0;
+  if (troca) {
+    if (Dlg.em !== location.hash) Dlg.largar();
+    if (r.nome !== 'nota') { if (rota.nome === 'nota' && origem?.h === ja) y = origem.y; origem = null; } else if (rota.nome && rota.nome !== 'nota') origem = { h: era, y: scrollY, direto: true }; else if (origem) origem.direto = false;
+    aoSair?.(); aoSair = null;
+  }
   rota = r; document.body.dataset.tela = r.nome; $('#auto').hidden = true; $('#dica').hidden = true;
   Telas[r.nome](r.arg); lateral();
-  if (troca) { scrollTo(0, 0); if (!$('#main').contains(document.activeElement)) $('#main').focus({ preventScroll: true }); }
+  if (troca) { scrollTo(0, y); if (!$('#main').contains(document.activeElement)) $('#main').focus({ preventScroll: true }); }
 }
 let adiado = false;
 const ocupado = () => { const a = document.activeElement; return $('#main').contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !['checkbox', 'button', 'file'].includes(a.type); };
 function redesenhar() {
   if (['nota', 'estudo', 'treino'].includes(rota.nome)) { Telas[rota.nome].atualizar?.(); return lateral(); }
   if (ocupado()) { adiado = true; return lateral(); }
-  adiado = false; Telas[rota.nome](rota.arg); lateral();
+  // O que estava aberto ou rolado de lado continua como estava
+  adiado = false; const ab = $$('#main details').map(d => d.open), dv = $('.divisorias')?.scrollLeft;
+  Telas[rota.nome](rota.arg); lateral(); const N = $$('#main details'); if (N.length === ab.length) N.forEach((d, i) => { if (d.open !== ab[i]) d.open = ab[i]; }); if (dv) { const d = $('.divisorias'); if (d) d.scrollLeft = dv; }
 }
 // Se a tela se redesenha com a janela de escolher arquivo aberta, o campo sai da página e a escolha se perderia: aqui ele volta por um instante só para avisar
 let campoArq;
@@ -992,8 +1011,11 @@ const arqDe = id => window.Local ? Local.resposta(id) : fetch('/_blob/' + id);
 
 // ---- sessão de revisão ----
 let S = null;
-Telas.estudo = arg => { if (!S || S.arg !== arg || S.treino) S = { arg, mat: arg === 'tudo' ? null : arg === 'soltos' ? '' : arg, hist: [], feitos: 0, certos: 0, ini: Date.now() }; S.virado = false; S.atual = null; passar(); aoSair = () => { clearTimeout(S?.relogio); }; };
+// Quem sai no meio (para ler a nota, por exemplo) continua de onde parou; depois de meia hora, ou de terminar, começa outra
+const continua = (arg, treino) => S && S.arg === arg && !!S.treino === treino && !S.fim && Date.now() - S.ult < 18e5;
+Telas.estudo = arg => { if (!continua(arg, false)) S = { arg, mat: arg === 'tudo' ? null : arg === 'soltos' ? '' : arg, hist: [], feitos: 0, certos: 0, ini: Date.now() }; S.virado = false; S.atual = null; passar(); aoSair = () => { clearTimeout(S?.relogio); }; };
 Telas.treino = arg => {
+  if (continua(arg, true)) return passar();
   const L = Loja.lista('cartoes').filter(c => ativo(c) && (c.mat || '') === (arg === 'soltos' ? '' : arg)).flatMap(c => chaves(c).map(k => ({ c, k, e: est(c, k) })));
   const r = x => x.e.st ? SRS.lembrar(SRS.diasEntre(x.e.last, Date.now()), x.e.s) : 0;
   S = { arg, treino: true, mat: arg, fila: L.sort((a, b) => r(a) - r(b) || embaralho(a.c.id) - embaralho(b.c.id)).map(x => ({ id: x.c.id, k: x.k })), hist: [], feitos: 0, certos: 0, ini: Date.now(), total: L.length };
@@ -1002,7 +1024,7 @@ Telas.treino = arg => {
 function passar() {
   if (S.treino) { while (S.fila.length && !Loja.get('cartoes', S.fila[0].id)) S.fila.shift(); S.atual = S.fila[0] ? { ...S.fila[0] } : null; }
   else { const p = Fila.proximo(S.mat, S.feitos); S.atual = p ? { id: p.c.id, k: p.k } : null; }
-  S.virado = false; S.t0 = Date.now(); telaEstudo();
+  S.virado = false; S.t0 = S.ult = Date.now(); S.fim = !S.atual; telaEstudo(); scrollTo(0, 0);
 }
 Telas.estudo.atualizar = Telas.treino.atualizar = () => { if (S?.atual && !Loja.get('cartoes', S.atual.id)) passar(); };
 
@@ -1026,34 +1048,36 @@ function telaEstudo() {
     <p class="atalhos">${S.virado ? (S.treino ? 'Teclas 1 e 3' : 'Teclas 1 a 4') + ' respondem, Z desfaz' : 'Espaço mostra a resposta'}</p></section>`;
   MD.vivo(m);
 }
-A['virar'] = () => { if (S?.atual && !S.virado) { S.virado = true; telaEstudo(); } };
+A['virar'] = () => { if (S?.atual && !Loja.get('cartoes', S.atual.id)) return passar(); if (S?.atual && !S.virado) { S.virado = true; telaEstudo(); } };
 A['responder'] = el => responder(+el.dataset.g);
 function responder(g) {
   if (!S?.atual || !S.virado) return;
-  const { id, k } = S.atual, c = Loja.get('cartoes', id), e = est(c, k), t = Date.now(), dia = diaHoje(), ms = Math.min(6e4, t - S.t0);
-  S.hist.push({ c, dia, atual: S.atual, fila: S.fila && [...S.fila], feitos: S.feitos, certos: S.certos }); if (S.hist.length > 40) S.hist.shift();
-  const d = { ...dia, ms: (dia.ms || 0) + ms };
+  const { id, k } = S.atual, c = Loja.get('cartoes', id); if (!c) return passar(); const e = est(c, k), t = Date.now(), dia = diaHoje(), ms = Math.min(6e4, Math.max(0, t - S.t0)), h = { e: c.srs?.[k], dia: dia.id };
+  S.hist.push(h); Object.assign(h, { atual: S.atual, fila: S.fila && [...S.fila], feitos: S.feitos, certos: S.certos }); if (S.hist.length > 40) S.hist.shift(); const conta = d => { h.mais = Object.fromEntries(Object.keys(d).filter(q => typeof d[q] === 'number').map(q => [q, d[q] - (dia[q] || 0)])); Loja.por('dias', d, true); };
+  const d = { ...dia, ms: (dia.ms || 0) + ms }; S.ms = (S.ms || 0) + ms;
   if (S.treino) {
     d.tr = (dia.tr || 0) + 1; const x = S.fila.shift();
     if (g === 1) S.fila.splice(Math.min(5, S.fila.length), 0, x); else { S.feitos++; S.certos++; }
-    Loja.por('dias', d, true); return passar();
+    conta(d); return passar();
   }
   const n = SRS.responder(e, g, t, { meta: cfg().meta, carga: Fila.carga() });
   n.h = [...(e.h || []), [Math.round(t / 1000), g]].slice(-80);
   d.n = (dia.n || 0) + 1; if (g === 1) d.err = (dia.err || 0) + 1; if (!e.st) d.novos = (dia.novos || 0) + 1;
   if (e.st === 2) { d.rt = (dia.rt || 0) + 1; if (g > 1) d.ro = (dia.ro || 0) + 1; }
-  Loja.por('cartoes', { ...c, srs: { ...c.srs, [k]: n } }, true); Loja.por('dias', d, true);
+  Loja.por('cartoes', { ...c, srs: { ...c.srs, [k]: n } }, true); conta(d);
   S.feitos++; if (g > 1) S.certos++;
   if (n.laps > e.laps && n.laps >= TEIMOSO) aviso(`Você já esqueceu este cartão ${n.laps} vezes. Vale reescrevê-lo ou reler a nota.`, 'Editar', () => abrirCartao({ id }));
   passar();
 }
 A['desfazer'] = () => {
-  const h = S?.hist.pop(); if (!h) return;
-  Loja.por('cartoes', h.c, true); Loja.por('dias', h.dia, true);
-  Object.assign(S, { feitos: h.feitos, certos: h.certos, fila: h.fila || S.fila, atual: h.atual, virado: true, t0: Date.now() }); telaEstudo();
+  const h = S?.hist.pop(); if (!h) return; const { id, k } = h.atual, c = Loja.get('cartoes', id); if (!c) return A.desfazer();
+  // Tira só esta resposta: o texto corrigido e o que chegou de outro aparelho ficam
+  if (!S.treino) Loja.por('cartoes', { ...c, srs: Object.fromEntries(Object.entries({ ...c.srs, [k]: h.e }).filter(x => x[1])) }, true);
+  const d = { ...Loja.get('dias', h.dia), id: h.dia }; for (const q in h.mais) if (h.mais[q]) d[q] = Math.max(0, (d[q] || 0) - h.mais[q]); Loja.por('dias', d, true);
+  Object.assign(S, { feitos: h.feitos, certos: h.certos, fila: h.fila || S.fila, atual: h.atual, virado: true, fim: false, t0: Date.now() }); telaEstudo();
 };
 function fimEstudo() {
-  const f = Fila.montar(S.mat), min = Math.max(1, Math.round((Date.now() - S.ini) / 6e4));
+  const f = Fila.montar(S.mat), min = Math.max(1, Math.round((S.ms || 0) / 6e4));
   const am = [...Fila.carga()].find(([d]) => d === SRS.chaveDia(SRS.diaDe(Date.now(), 1)))?.[1] || 0;
   $('#main').innerHTML = `<section class="campo estudo fim"><div class="ficha grande"><div class="corpo">
     <h1>${S.feitos ? (S.treino ? 'Treino completo' : 'Revisão em dia') : S.treino ? 'Nada para treinar aqui' : 'Nada para revisar agora'}</h1>
@@ -1099,8 +1123,8 @@ function pintarCartoes() {
 }
 A['mais-cartoes'] = () => { filtroC.n += 60; pintarCartoes(); };
 document.addEventListener('input', ev => { const k = { 'fc-q': 'q', 'fc-mat': 'mat', 'fc-ver': 'ver' }[ev.target.id]; if (k) { filtroC[k] = ev.target.value; filtroC.n = 60; pintarCartoes(); } });
-A['cartao-pausar'] = el => { const c = Loja.get('cartoes', el.dataset.id); Loja.por('cartoes', { ...c, susp: !c.susp }); };
-A['cartao-excluir'] = el => { const c = Loja.get('cartoes', el.dataset.id); if ($('#dlg').open) Dlg.fechar(); Loja.tirar('cartoes', c.id); aviso('Cartão excluído.', 'Desfazer', () => Loja.por('cartoes', c)); };
+A['cartao-pausar'] = el => { const c = Loja.get('cartoes', el.dataset.id); if (c) Loja.por('cartoes', { ...c, susp: !c.susp }); };
+A['cartao-excluir'] = el => { const c = Loja.get('cartoes', el.dataset.id); if ($('#dlg').open) Dlg.fechar(); if (!c) return; Loja.tirar('cartoes', c.id); aviso('Cartão excluído.', 'Desfazer', () => Loja.por('cartoes', c)); };
 A['cartao-editar'] = el => abrirCartao({ id: el.dataset.id });
 A['cartao-novo'] = el => abrirCartao({ mat: el.dataset.mat || (rota.nome === 'materia' ? rota.arg : ''), nota: el.dataset.nota || '' });
 
@@ -1193,14 +1217,14 @@ const fonteDe = f => { const som = f.tipo === 'gravacao', g = f.gd?.[0], u = lin
 const cartoesDe = id => Loja.lista('cartoes').filter(c => c.nota === id);
 function listarNotas() {
   const q = semAcento(filtroN.q.trim());
-  return Loja.lista('notas').filter(n => (filtroN.mat === '*' ? !fechada(n.mat) : (n.mat || '') === filtroN.mat) && (!filtroN.tag || MD.tags(n.corpo).includes(filtroN.tag)) && (!q || semAcento(n.titulo + ' ' + n.corpo).includes(q))).sort(porData);
+  return Loja.lista('notas').filter(n => (filtroN.mat === '*' ? !fechada(n.mat) : (n.mat || '') === filtroN.mat) && (!filtroN.tag || etiquetasDe(n).includes(filtroN.tag)) && (!q || buscaDe(n).includes(q))).sort(porData);
 }
 function linhasNotas(L, comMat = true) {
   const qt = {}; Loja.lista('cartoes').forEach(c => c.nota && (qt[c.nota] = (qt[c.nota] || 0) + 1));
   return `<ul class="pauta">${L.map(n => `<li><span class="mg">${comMat ? ponto(n.mat) + esc(nomeMat(n.mat)) : curta(n.mod)}</span><a class="tx" href="#nota-${esc(n.id)}"><b>${n.fix ? ico('pino') : ''}${esc(n.titulo || 'Sem título')}</b><small>${esc(MD.limpo(n.corpo.slice(0, 500)).slice(0, 150) || 'Em branco')}</small></a><span class="qd">${qt[n.id] ? plural(qt[n.id], 'cartão', 'cartões') + (comMat ? ', ' : '') : ''}${comMat ? curta(n.mod) : ''}</span></li>`).join('')}</ul>`;
 }
 Telas.notas = () => {
-  const todas = Loja.lista('notas'), etq = {}; todas.forEach(n => MD.tags(n.corpo).forEach(t => etq[t] = (etq[t] || 0) + 1));
+  const todas = Loja.lista('notas'), etq = {}; todas.forEach(n => etiquetasDe(n).forEach(t => etq[t] = (etq[t] || 0) + 1));
   const tg = Object.entries(etq).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => x[0]); if (filtroN.tag && !etq[filtroN.tag]) filtroN.tag = '';
   $('#main').innerHTML = `<div class="pag"><header class="topo"><h1>Notas</h1><div class="acoes"><a class="bt leve so-cel" href="#mapa">${ico('mapa')}Mapa</a>${Drive.m ? '<button class="bt leve" data-a="drive" data-modo="nota">Abrir do Google Docs</button><button class="bt leve" data-a="pastas">Pastas do Drive</button>' : ''}<button class="bt" data-a="nota-nova">${ico('mais')}Nova nota</button></div></header>
     ${todas.length ? `<div class="filtros"><input type="search" id="fn-q" placeholder="Procurar no texto das notas" aria-label="Procurar no texto das notas" value="${esc(filtroN.q)}"><select id="fn-mat" aria-label="Matéria"><option value="*">Todas as matérias</option>${opcoesMat(filtroN.mat === '*' ? null : filtroN.mat)}</select></div>
@@ -1229,6 +1253,8 @@ const FERR = [['titulo', 'Título', 'T'], ['negrito', 'Negrito', '<b>N</b>'], ['
 const Nota = {
   id: null, modo: 'ler', sujo: false, t: null, tituloIni: '',
   get n() { return Loja.get('notas', this.id); },
+  // A seta leva para a tela de onde a pessoa veio; sem isso, para a matéria
+  volta: mat => origem ? '#' + origem.h : mat ? '#materia-' + mat : '#notas',
   salvar() {
     clearTimeout(this.t); const n = this.n; if (!n) return null; if (!this.sujo) return n;
     const T = $('#nt'), C = $('#nc'); if (!T) return n;
@@ -1249,16 +1275,16 @@ const Nota = {
   },
   lido() { MD.por($('#lido'), this.n.corpo, { achar: achaNota }); $$('#lido input[type=checkbox]').filter(x => !x.closest('.embed')).forEach((x, i) => { x.disabled = false; x.dataset.i = i; x.setAttribute('aria-label', 'Tarefa'); }); if (!this.n.corpo.trim()) $('#lido').innerHTML = '<p class="nada">Em branco. Toque em Escrever para começar.</p>'; },
   trocar(m) {
-    if (this.sujo) this.salvar(); this.modo = m; const f = $('.folha'); f.dataset.modo = m;
+    const f = $('.folha'); if (!f) return; if (this.sujo) this.salvar(); this.modo = m; f.dataset.modo = m;
     $$('.modo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
     m === 'ler' ? this.lido() : this.eco();
   },
-  eco() { const c = $('#nc'); if (c) $('#eco').innerHTML = realce(c.value) + '\n'; const md = $('#modelos'); if (md) md.hidden = !!c.value.trim(); },
+  eco() { const c = $('#nc'); if (c) pintarEco($('#eco'), c.value); const md = $('#modelos'); if (md) md.hidden = !!c.value.trim(); },
   lado() {
     const L = $('#lado'), n = this.n; if (!L || !n) return;
     const cs = cartoesDe(n.id), p = pendentesDoTexto(n), tit = n.titulo.trim(), alvo = semAcento(tit);
-    const outras = Loja.lista('notas').filter(o => o.id !== n.id), citam = tit ? outras.filter(o => MD.links(o.corpo).some(t => semAcento(t) === alvo)) : [];
-    const soltas = tit.length > 3 ? outras.filter(o => !citam.includes(o)).map(o => ({ o, i: mencao(o.corpo, tit) })).filter(x => x.i >= 0).slice(0, 6) : [];
+    const outras = Loja.lista('notas').filter(o => o.id !== n.id), citam = tit ? outras.filter(o => elosDe(o).some(t => semAcento(t) === alvo)) : [];
+    const soltas = tit.length > 3 ? outras.filter(o => !citam.includes(o)).map(o => ({ o, i: mencao(o, tit) })).filter(x => x.i >= 0).slice(0, 6) : [];
     const pend = [p.novos.length && `Criar ${plural(p.novos.length, 'cartão', 'cartões')}`, p.mudou.length && `${p.novos.length ? 'atualizar' : 'Atualizar'} ${plural(p.mudou.length, p.novos.length ? 'outro' : 'cartão', p.novos.length ? 'outros' : 'cartões')}`].filter(Boolean).join(' e ');
     L.innerHTML = `<section><h2>Cartões desta nota${cs.length ? ` <em>${cs.length}</em>` : ''}</h2>
       ${pend ? `<button class="bt cheia" data-a="cartoes-do-texto">${pend} do texto</button>` : ''}
@@ -1272,20 +1298,21 @@ const Nota = {
   }
 };
 const plano = s => String(s).replace(/[\u00c0-\u024f]/g, c => c.normalize('NFD')[0]).toLowerCase();
-function mencao(corpo, tit) {
-  const s = plano(corpo.replace(/\[\[[^\]\n]*\]\]/g, x => ' '.repeat(x.length)).replace(/`[^`]*`/g, x => ' '.repeat(x.length))), t = plano(tit); let i = -1;
+const semLinks = porNota(o => plano(o.corpo.replace(/\[\[[^\]\n]*\]\]/g, x => ' '.repeat(x.length)).replace(/`[^`]*`/g, x => ' '.repeat(x.length))));
+function mencao(o, tit) {
+  const s = semLinks(o), t = plano(tit); let i = -1;
   while ((i = s.indexOf(t, i + 1)) >= 0) if (!/[a-z0-9]/.test(s[i - 1] || ' ') && !/[a-z0-9]/.test(s[i + t.length] || ' ')) return i;
   return -1;
 }
 function trecho(corpo, tit) { const l = corpo.split('\n').find(l => /\[\[/.test(l) && semAcento(l).includes('[[' + semAcento(tit))) || ''; return MD.limpo(l).slice(0, 110); }
 A['vincular'] = el => {
-  const o = Loja.get('notas', el.dataset.id), tit = Nota.n.titulo.trim(), i = mencao(o.corpo, tit); if (i < 0) return;
+  const o = Loja.get('notas', el.dataset.id), tit = Nota.n.titulo.trim(), i = mencao(o, tit); if (i < 0) return;
   const x = o.corpo.slice(i, i + tit.length); Loja.por('notas', { ...o, corpo: o.corpo.slice(0, i) + (x === tit ? `[[${tit}]]` : `[[${tit}|${x}]]`) + o.corpo.slice(i + tit.length) });
   aviso('Notas ligadas.', 'Desfazer', () => Loja.por('notas', o));
 };
 function miniMapa(n) {
-  const viz = new Map(); MD.links(n.corpo).forEach(t => { const o = achaNota(t); if (o && o.id !== n.id) viz.set(o.id, o); });
-  if (n.titulo.trim()) Loja.lista('notas').forEach(o => { if (o.id !== n.id && MD.links(o.corpo).some(t => achaNota(t)?.id === n.id)) viz.set(o.id, o); });
+  const viz = new Map(); elosDe(n).forEach(t => { const o = achaNota(t); if (o && o.id !== n.id) viz.set(o.id, o); });
+  if (n.titulo.trim()) Loja.lista('notas').forEach(o => { if (o.id !== n.id && elosDe(o).some(t => achaNota(t)?.id === n.id)) viz.set(o.id, o); });
   const V = [...viz.values()].slice(0, 9); if (!V.length) return '';
   const p = V.map((o, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / V.length; return [150 + Math.cos(a) * 92, 105 + Math.sin(a) * 74, o]; }), corta = s => esc(s.length > 20 ? s.slice(0, 19) + '…' : s);
   return `<section><h2>Vizinhança</h2><svg class="mm" viewBox="0 ${Math.min(80, ...p.map(q => q[1] - 32)).toFixed(0)} 300 ${(Math.max(130, ...p.map(q => q[1] + 34)) - Math.min(80, ...p.map(q => q[1] - 32))).toFixed(0)}" role="img" aria-label="Notas ligadas a esta">${p.map(([x, y]) => `<path d="M150 105L${x.toFixed(1)} ${y.toFixed(1)}"/>`).join('')}<circle cx="150" cy="105" r="9" style="fill:${cor(n.mat)}"/>${p.map(([x, y, o]) => `<a href="#nota-${esc(o.id)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" style="fill:${cor(o.mat)}"/><text x="${x.toFixed(1)}" y="${(y + (y < 100 ? -12 : 21)).toFixed(1)}">${corta(o.titulo || 'Sem título')}</text></a>`).join('')}</svg></section>`;
@@ -1298,7 +1325,7 @@ Telas.nota = id => {
   if (Nota.id === id && $('.folha')?.dataset.nota === id) return;
   Object.assign(Nota, { id, sujo: false, tituloIni: n.titulo });
   $('#main').innerHTML = `<div class="dupla"><article class="folha" data-nota="${esc(id)}">
-    <header class="nbar"><a class="so" href="${n.mat ? '#materia-' + esc(n.mat) : '#notas'}" id="n-volta" aria-label="Voltar">${ico('volta')}</a><select id="n-mat" aria-label="Matéria da nota">${opcoesMat(n.mat)}</select>
+    <header class="nbar"><a class="so" href="${esc(Nota.volta(n.mat))}" id="n-volta" aria-label="Voltar">${ico('volta')}</a><select id="n-mat" aria-label="Matéria da nota">${opcoesMat(n.mat)}</select>
       <div class="seg modo" role="group" aria-label="Modo"><button data-a="modo" data-m="escrever">${ico('lapis')}Escrever</button><button data-a="modo" data-m="ler">${ico('livro')}Ler</button></div>
       <button class="so" data-a="fixar" id="n-fix" aria-pressed="${!!n.fix}" aria-label="Fixar no topo">${ico('pino')}</button><button class="so" data-a="nota-excluir" aria-label="Excluir nota">${ico('lixo')}</button></header>
     <div class="cresce titulo"><textarea id="nt" rows="1" placeholder="Título da nota" aria-label="Título">${esc(n.titulo)}</textarea></div>
@@ -1315,6 +1342,7 @@ Telas.nota.atualizar = () => {
   if (!Nota.sujo) { const T = $('#nt'), C = $('#nc'); if (T && T.value !== n.titulo) { T.value = n.titulo; Nota.tituloIni = n.titulo; crescer(); } if (C && C.value !== n.corpo) { const p = C.selectionStart; C.value = n.corpo; if (document.activeElement === C) C.setSelectionRange(p, p); } Nota.modo === 'ler' ? Nota.lido() : Nota.eco(); if (document.activeElement !== $('#n-mat')) $('#n-mat').innerHTML = opcoesMat(n.mat); }
   Nota.lado();
 };
+document.addEventListener('click', e => { if (!e.target.closest('#n-volta') || !window.Local || !origem?.direto) return; e.preventDefault(); const h = origem.h, a = location.hash; history.back(); setTimeout(() => { if (location.hash === a) ir(h); }, 250); });
 const crescer = () => { const t = $('#nt'); if (t) t.parentElement.dataset.v = t.value + ' '; };
 A['modo'] = el => { lembra.por('modo', el.dataset.m); Nota.trocar(el.dataset.m); if (el.dataset.m === 'escrever') $('#nc').focus(); };
 A['fixar'] = el => { const n = Nota.salvar(); Loja.por('notas', { ...n, fix: !n.fix }); el.setAttribute('aria-pressed', !n.fix); aviso(n.fix ? 'Nota solta.' : 'Nota fixada no topo da lista.'); };
@@ -1324,7 +1352,7 @@ A['modelo'] = el => { const c = $('#nc'); c.value = MODELOS[el.dataset.k]; Nota.
 document.addEventListener('input', ev => { if (ev.target.id === 'nt') { crescer(); Nota.mudou(); } if (ev.target.id === 'nc') { Nota.eco(); Nota.mudou(); sugerirLink(); } });
 document.addEventListener('focusout', ev => { if (ev.target.id === 'nt') Nota.renomear(); if (ev.target.id === 'nc') setTimeout(() => $('#auto').hidden = true, 150); });
 document.addEventListener('change', ev => {
-  if (ev.target.id === 'n-mat') { const n = Nota.salvar(), m = ev.target.value; Loja.por('notas', { ...n, mat: m }); cartoesDe(n.id).filter(c => (c.mat || '') === (n.mat || '')).forEach(c => Loja.por('cartoes', { ...c, mat: m })); $('#n-volta').href = m ? '#materia-' + m : '#notas'; }
+  if (ev.target.id === 'n-mat') { const n = Nota.salvar(), m = ev.target.value; Loja.por('notas', { ...n, mat: m }); cartoesDe(n.id).filter(c => (c.mat || '') === (n.mat || '')).forEach(c => Loja.por('cartoes', { ...c, mat: m })); $('#n-volta').href = Nota.volta(m); }
   if (ev.target.id === 'n-arq' && ev.target.files[0]) { porImagem(ev.target.files[0]); ev.target.value = ''; }
   if (ev.target.matches?.('#lido input[type=checkbox]')) { let i = +ev.target.dataset.i, j = -1; const n = Nota.n; Loja.por('notas', { ...n, mod: Date.now(), corpo: n.corpo.replace(/^(\s*(?:[-*+]|\d+\.) \[)([ xX])(\])/gm, (m, a, x, b) => ++j === i ? a + (x === ' ' ? 'x' : ' ') + b : m) }); }
 });
@@ -1332,19 +1360,29 @@ document.addEventListener('dblclick', ev => { if (ev.target.closest('#lido') && 
 document.addEventListener('click', ev => {
   const f = ev.target.closest('a.falta, a.tag'); if (!f || f.closest('#eco')) return; ev.preventDefault();
   if (f.dataset.titulo) { const n = criarNota({ titulo: f.dataset.titulo, mat: Nota.id ? Nota.n?.mat || '' : '' }); ir('nota-' + n.id); aviso('Nota criada a partir do link.'); }
-  else { filtroN = { q: '', mat: '*', tag: f.dataset.tag.toLowerCase(), n: 80 }; ir('notas'); }
+  else if (f.dataset.tag) { filtroN = { q: '', mat: '*', tag: f.dataset.tag.toLowerCase(), n: 80 }; ir('notas'); }
 });
 
-// Só cor e fundo: qualquer mudança de largura desalinha o texto do cursor
-function realce(s) {
-  let cod = false;
-  return esc(s).split('\n').map(l => {
-    if (/^```/.test(l)) { cod = !cod; return `<s class="k">${l}</s>`; } if (cod) return `<s class="k">${l}</s>`;
+// Só cor e fundo: qualquer mudança de largura desalinha o texto do cursor. Uma linha por bloco, e só as que mudaram são refeitas: numa nota comprida, redesenhar tudo a cada letra travava o celular
+function pintarEco(e, s) {
+  let cod = false; const K = s.split('\n').map(l => { const f = l.startsWith('```'), k = (f || cod ? 'k' : 't') + l; if (f) cod = !cod; return k; }), V = e.K && e.children.length === e.K.length ? e.K : [];
+  if (!V.length) e.textContent = ''; const m = Math.min(K.length, V.length); let a = 0, b = 0;
+  while (a < m && K[a] === V[a]) a++; while (b < m - a && K[K.length - 1 - b] === V[V.length - 1 - b]) b++;
+  const t = document.createElement('template'); t.innerHTML = K.slice(a, K.length - b).map(k => `<div>${realce(k) || '<br>'}</div>`).join('');
+  const sai = [...e.children].slice(a, V.length - b), fica = e.children[V.length - b] || null; sai.forEach(x => x.remove()); e.insertBefore(t.content, fica); e.K = K;
+}
+function realce(k) {
+  const l = esc(k.slice(1)); if (!l) return ''; if (k[0] === 'k') return `<s class="k">${l}</s>`;
     if (/^#{1,6} /.test(l)) return `<s class="h">${l}</s>`;
     return l.replace(/^(\s*)([-*+] \[[ xX]\]|[-*+]|\d+\.|&gt;)(?= )/, '$1<s class="p">$2</s>')
       .replace(/(==)(\S.*?)(==)/g, '<s class="m">$1$2$3</s>').replace(/!?\[\[[^\]]*\]\]/g, '<s class="l">$&</s>').replace(/\{\{.+?\}\}/g, '<s class="q">$&</s>')
       .replace(/ :: /, '<s class="q"> :: </s>').replace(/(\*\*)(.+?)(\*\*)/g, '<s class="f">$&</s>').replace(/\$\$?[^$]+\$\$?/g, '<s class="k">$&</s>');
-  }).join('\n');
+}
+// Onde o cursor está na tela, medido no realce
+function lugar(p) {
+  const v = $('#nc').value.slice(0, p), i = v.lastIndexOf('\n') + 1, d = $('#eco').children[v.split('\n').length - 1], r = document.createRange(); let c = p - i; if (!d) return $('#nc').getBoundingClientRect();
+  const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); let n, u = null; while ((n = w.nextNode())) { u = n; if (c <= n.length) break; c -= n.length; }
+  if (!u) return d.getBoundingClientRect(); r.setStart(u, Math.max(0, Math.min(c, u.length) - 1)); r.setEnd(u, Math.min(c, u.length)); const q = r.getBoundingClientRect(); return { left: q.right, top: q.top, bottom: q.bottom };
 }
 function inserir(txt, a, b) {
   const c = $('#nc'); c.focus(); if (a !== undefined) c.setSelectionRange(a, b);
@@ -1374,7 +1412,7 @@ function sugerirLink() {
   if (m[1].trim() && !L.some(t => semAcento(t) === q)) L.push(m[1].trim() + '\u0000');
   if (!L.length) { au.hidden = true; return; }
   escolha = 0; au.innerHTML = L.map((t, i) => `<button type="button" role="option" data-t="${esc(t.replace('\u0000', ''))}" aria-selected="${!i}">${t.endsWith('\u0000') ? 'Criar “' + esc(t.slice(0, -1)) + '”' : esc(t)}</button>`).join('');
-  const e = $('#eco'); e.textContent = c.value.slice(0, p); const s = document.createElement('span'); s.textContent = '|'; e.append(s); const r = s.getBoundingClientRect(); Nota.eco();
+  const r = lugar(p);
   au.hidden = false; au.style.left = Math.max(8, Math.min(r.left, innerWidth - au.offsetWidth - 8)) + 'px'; au.style.top = (r.bottom + au.offsetHeight + 8 > innerHeight ? r.top - au.offsetHeight - 4 : r.bottom + 4) + 'px';
 }
 function completar(t) {
@@ -1385,7 +1423,7 @@ addEventListener('scroll', () => { if ($('#auto').hidden) return; const g = esco
 
 document.addEventListener('keydown', ev => {
   if (ev.target.id === 'nt' && ev.key === 'Enter') { ev.preventDefault(); if (Nota.modo === 'ler') Nota.trocar('escrever'); $('#nc').focus(); return; }
-  if (rota.nome === 'nota' && (ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'e') { ev.preventDefault(); const m = Nota.modo === 'ler' ? 'escrever' : 'ler'; lembra.por('modo', m); Nota.trocar(m); if (m === 'escrever') $('#nc').focus(); return; }
+  if (rota.nome === 'nota' && (ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'e') { ev.preventDefault(); if (!$('.folha')) return; const m = Nota.modo === 'ler' ? 'escrever' : 'ler'; lembra.por('modo', m); Nota.trocar(m); if (m === 'escrever') $('#nc').focus(); return; }
   if (ev.target.id !== 'nc') return;
   const au = $('#auto'), c = ev.target;
   if (!au.hidden) {
@@ -2104,7 +2142,7 @@ const trazerVarios = (L, tipo) => { L.slice(0, 12).forEach(f => Aula.doDrive(f, 
 A['drive'] = el => {
   const modo = el.dataset.modo, sab = el.dataset.saber, matS = sab === 'modelo' ? '' : Saber.mat, tp = VAGAS[el.dataset.tipo] ? el.dataset.tipo : '', varios = modo !== 'nota', sel = new Map(); let F = [], t;
   Dlg.abrir(`${topoDlg(modo === 'nota' ? 'Abrir do Google Docs' : tp && tp !== 'apoio' ? `${VAGAS[tp].n} do Google Drive` : 'Anexar do Google Drive')}<div class="drv"><input type="search" id="gd-q" placeholder="Procurar pelo nome ou pelo texto" aria-label="Procurar no Google Drive">${sab ? '' : `<p class="acoes"><button class="bt leve" data-a="pastas" data-modo="${esc(modo)}" data-tipo="${tp}" data-mat="${esc(el.dataset.mat || '')}">Ver por pastas</button></p>`}${modo === 'nota' ? '<p class="ajuda">O documento vira uma nota do caderno, que você lê e edita aqui. O original só muda se você mandar salvar.</p>' : `<p class="ajuda">${sab || tp ? 'Marque quantos quiser.' : 'Marque tudo o que é desta aula. O caderno separa a transcrição, os slides e as anotações.'}</p>`}<div id="gd-l"><p class="nada">Buscando no seu Drive…</p></div>${varios ? '<p class="acoes gd-pe"><button class="bt" id="gd-vai" disabled>Anexar</button></p>' : ''}</div>`, { classe: 'largo' });
-  const busca = async () => { const v = ++Drive.vez, L = $('#gd-l'); try { F = await Drive.procurar($('#gd-q').value, modo); if (v !== Drive.vez || !L.isConnected) return; L.innerHTML = F.length ? `<ul class="mini">${F.map((f, i) => { const d = `${({ [GDOC]: 'Google Docs', [GSLIDE]: 'Google Slides', 'application/pdf': 'PDF' })[f.mimeType] || (/word/.test(f.mimeType) ? 'Word' : /presentation/.test(f.mimeType) ? 'PowerPoint' : /image/.test(f.mimeType) ? 'Imagem' : 'Texto')}${Date.parse(f.modifiedTime) ? ', ' + curta(Date.parse(f.modifiedTime)) : ''}`, n = esc(f.title || 'Sem título'); return varios ? `<li><label class="ck"><input type="checkbox" data-i="${i}"${sel.has(f.id) ? ' checked' : ''}><span><b>${n}</b><small>${d}</small></span></label></li>` : `<li><button data-i="${i}">${n}</button><small>${d}</small></li>`; }).join('')}</ul>` : '<p class="nada">Nada encontrado.</p>'; } catch (e) { if (v === Drive.vez && L.isConnected) { L.innerHTML = '<p class="erro"></p>'; $('p', L).textContent = Drive.msg(e); } } };
+  const busca = async () => { const v = ++Drive.vez, L = $('#gd-l'); if (!L) return; try { F = await Drive.procurar($('#gd-q').value, modo); if (v !== Drive.vez || !L.isConnected) return; L.innerHTML = F.length ? `<ul class="mini">${F.map((f, i) => { const d = `${({ [GDOC]: 'Google Docs', [GSLIDE]: 'Google Slides', 'application/pdf': 'PDF' })[f.mimeType] || (/word/.test(f.mimeType) ? 'Word' : /presentation/.test(f.mimeType) ? 'PowerPoint' : /image/.test(f.mimeType) ? 'Imagem' : 'Texto')}${Date.parse(f.modifiedTime) ? ', ' + curta(Date.parse(f.modifiedTime)) : ''}`, n = esc(f.title || 'Sem título'); return varios ? `<li><label class="ck"><input type="checkbox" data-i="${i}"${sel.has(f.id) ? ' checked' : ''}><span><b>${n}</b><small>${d}</small></span></label></li>` : `<li><button data-i="${i}">${n}</button><small>${d}</small></li>`; }).join('')}</ul>` : '<p class="nada">Nada encontrado.</p>'; } catch (e) { if (v === Drive.vez && L.isConnected) { L.innerHTML = '<p class="erro"></p>'; $('p', L).textContent = Drive.msg(e); } } };
   $('#gd-q').oninput = () => { clearTimeout(t); t = setTimeout(busca, 450); }; busca();
   if (varios) {
     const vai = $('#gd-vai');
@@ -2272,7 +2310,7 @@ const linhaAgenda = x => { const d = faltam(x.data), cs = x.tipo === 'prova' && 
   <div><b>${esc(x.titulo)}</b><small>${ponto(x.mat)}${esc(x.mat ? nomeMat(x.mat) : TIPOS_AG[x.tipo])}, ${d < 0 ? 'atrasada ' + emDias(d) : emDias(d)}${cs.length ? `, ${cs.filter(e => e.st).length} de ${cs.length} cartões vistos` : ''}</small></div>
   ${x.tipo === 'prova' ? (cs.length ? `<a class="bt leve" href="#treino-${esc(x.mat)}">Treinar</a>` : '') : `<button class="bt leve" data-a="agenda-feito" data-id="${esc(x.id)}">Concluir</button>`}</li>`; };
 const blocoAgenda = (mat, L = agenda(mat)) => `<section class="bloco"><header><h2>Provas e entregas</h2><button class="bt leve" data-a="agenda-nova" data-mat="${esc(mat || '')}">${ico('mais')}Data</button></header>${L.length ? `<ul class="agenda">${L.slice(0, 8).map(linhaAgenda).join('')}</ul>${L.length > 8 ? `<p class="ajuda">e mais ${L.length - 8} depois dessas</p>` : ''}` : '<p class="nada">Nenhuma data marcada.</p>'}</section>`;
-A['agenda-feito'] = el => { const x = Loja.get('agenda', el.dataset.id); Loja.por('agenda', { ...x, feito: true }); aviso('Concluída.', 'Desfazer', () => Loja.por('agenda', x)); };
+A['agenda-feito'] = el => { const x = Loja.get('agenda', el.dataset.id); if (!x) return; Loja.por('agenda', { ...x, feito: true }); aviso('Concluída.', 'Desfazer', () => Loja.por('agenda', x)); };
 A['agenda-nova'] = el => abrirAgenda({ mat: el.dataset.mat }); A['agenda-editar'] = el => abrirAgenda(Loja.get('agenda', el.dataset.id));
 function abrirAgenda(x) {
   Dlg.abrir(`${topoDlg(x.id ? 'Editar data' : 'Nova data')}<form id="f-ag" data-rascunho><div class="seg" role="radiogroup" aria-label="Tipo">${Object.entries(TIPOS_AG).map(([k, n]) => `<label><input type="radio" name="tipo" value="${k}"${(x.tipo || 'prova') === k ? ' checked' : ''}>${n}</label>`).join('')}</div>
@@ -2369,7 +2407,7 @@ A['buscar'] = () => {
     if (!s) { Loja.lista('notas').sort((a, b) => b.mod - a.mod).slice(0, 6).forEach(n => itens.push(['nota-' + n.id, 'notas', n.titulo || 'Sem título', nomeMat(n.mat)])); }
     else {
       materias(true).filter(m => casa(m.nome)).slice(0, 4).forEach(m => itens.push(['materia-' + m.id, 'livro', m.nome, 'Matéria']));
-      const N = Loja.lista('notas').map(n => ({ n, p: casa(n.titulo) ? (semAcento(n.titulo).startsWith(s) ? 3 : 2) : casa(n.corpo) ? 1 : 0 })).filter(x => x.p).sort((a, b) => b.p - a.p || b.n.mod - a.n.mod).slice(0, 10);
+      const N = Loja.lista('notas').map(n => ({ n, p: casa(n.titulo) ? (semAcento(n.titulo).startsWith(s) ? 3 : 2) : buscaDe(n).includes(s) ? 1 : 0 })).filter(x => x.p).sort((a, b) => b.p - a.p || b.n.mod - a.n.mod).slice(0, 10);
       N.forEach(({ n, p }) => { const l = MD.limpo(n.corpo), i = semAcento(l).indexOf(s); itens.push(['nota-' + n.id, 'notas', n.titulo || 'Sem título', p === 1 && i >= 0 ? (i > 30 ? '…' : '') + l.slice(Math.max(0, i - 30), i + 80) : nomeMat(n.mat)]); });
       Loja.lista('cartoes').filter(c => casa([c.q, c.a, c.txt, c.extra].join(' '))).slice(0, 6).forEach(c => itens.push(['=' + c.id, 'cartoes', rosto(c).slice(0, 100), nomeMat(c.mat)]));
       // Títulos de períodos encerrados aparecem mesmo sem carregar o período
@@ -2882,9 +2920,9 @@ Telas.mapa = () => {
   aoSair?.(); aoSair = null;
   const notas = Loja.lista('notas').filter(n => filtroM === '*' ? !fechada(n.mat) : (n.mat || '') === filtroM);
   if (!Loja.D.notas.size) { $('#main').innerHTML = `<div class="pag"><header class="topo"><h1>Mapa</h1></header><div class="vazio-tela"><h2>O mapa cresce com suas notas</h2><p>Escreva duas notas e ligue uma à outra com <code>[[nome da nota]]</code>.</p><p><button class="bt" data-a="nota-nova">Nova nota</button></p></div></div>`; return; }
-  const N = new Map(), E = [];
+  const N = new Map(), E = [], ja = new Set();
   notas.forEach(n => N.set(n.id, { id: n.id, t: n.titulo || 'Sem título', m: n.mat, g: 0 }));
-  notas.forEach(n => MD.links(n.corpo).forEach(t => { const o = achaNota(t); let k = o?.id; if (o && !N.has(k)) return; if (!o) { k = '?' + semAcento(t); if (!N.has(k)) N.set(k, { id: k, t, falta: true, g: 0 }); } if (k === n.id || E.some(e => (e[0] === n.id && e[1] === k) || (e[0] === k && e[1] === n.id))) return; E.push([n.id, k]); N.get(k).g++; N.get(n.id).g++; }));
+  notas.forEach(n => elosDe(n).forEach(t => { const o = achaNota(t); let k = o?.id; if (o && !N.has(k)) return; if (!o) { k = '?' + semAcento(t); if (!N.has(k)) N.set(k, { id: k, t, falta: true, g: 0 }); } const par = [n.id, k].sort().join(' '); if (k === n.id || ja.has(par)) return; ja.add(par); E.push([n.id, k]); N.get(k).g++; N.get(n.id).g++; }));
   const P = [...N.values()], ms = [...new Set(P.filter(p => !p.falta).map(p => p.m || ''))], soltas = P.filter(p => !p.g).length;
   $('#main').innerHTML = `<section class="mapa"><header class="topo"><h1>Mapa</h1><select id="fm" aria-label="Matéria"><option value="*">Todas as matérias</option>${opcoesMat(filtroM === '*' ? null : filtroM)}</select></header>
     <canvas id="cv" role="img" aria-label="${plural(notas.length, 'nota', 'notas')} e ${plural(E.length, 'ligação', 'ligações')}"></canvas>
@@ -2917,7 +2955,7 @@ Telas.mapa = () => {
   function roda() { raf = 0; if (!cv.isConnected) return; if (alfa > .02) { passo(); enquadra(); pinta(); raf = requestAnimationFrame(roda); } else pinta(); }
   const acorda = (a = 0) => { alfa = Math.max(alfa, a); if (!raf) raf = requestAnimationFrame(roda); };
   const mede = () => { const r = cv.getBoundingClientRect(), k = devicePixelRatio || 1; if (!r.width) return; W = r.width; H = r.height; cv.width = W * k; cv.height = H * k; cores(); enquadra(); pinta(); };
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, antes = calmo ? 420 : P.length > 300 ? 60 : 220; for (let i = 0; i < antes; i++) passo(); if (calmo) alfa = 0;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, antes = calmo ? 420 : P.length > 300 ? 60 : 220; const t0 = performance.now(); for (let i = 0; i < antes && performance.now() - t0 < (calmo ? 1200 : 220); i++) passo(); if (calmo) alfa = 0;
   const ro = new ResizeObserver(mede); ro.observe(cv); mede(); acorda(); document.fonts?.ready.then(() => cv.isConnected && pinta());
   const mo = new MutationObserver(() => { cores(); pinta(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   const mm = matchMedia('(prefers-color-scheme: dark)'), aoTema = () => { cores(); pinta(); }; mm.addEventListener('change', aoTema);
@@ -4234,7 +4272,7 @@ Telas['como-usar'] = () => {
     if (volta?.rota && !location.hash) history.replaceState(null, '', volta.rota);
     if (volta?.aula) Object.assign(Aula, volta.aula);
     navegar();
-    const d = volta?.dlg; if (d?.cartao) abrirCartao(d.cartao); else if (d?.agenda) abrirAgenda(d.agenda); else if (d?.materia) abrirMateria(d.materia);
+    Dlg.reabrir(volta?.dlg);
     if (window.Local) { Local.depois(); return Ponte.comecar(); } if (!window.claude?.use) return;
     claude.use('assets').then(a => { Img.a = a; if (a && rota.nome === 'nota' && !$('.ferr [data-k=imagem]') && !Nota.sujo) { const id = Nota.id; Nota.id = null; Telas.nota(id); } else if (a && rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); }).catch(() => {});
     IA.pronta = claude.use('sample').then(async f => { IA.f = f; if (f) IA.lim = await f.limits().catch(() => null); if (f && rota.nome === 'nota') Nota.lado(); if (f) setTimeout(() => Pedidos.anda(), 1500); return f; }).catch(() => null);
@@ -4247,9 +4285,10 @@ Telas['como-usar'] = () => {
   hot?.ready ? hot.ready(comecar) : comecar(hot?.data);
 
   const guardar = () => { if (Nota.sujo) Nota.salvar(); Loja.fechando(); };
-  addEventListener('pagehide', guardar); document.addEventListener('visibilitychange', () => { if (document.hidden) guardar(); else if (!document.body.classList.contains('abrindo')) Aulas.carregar(); });
+  addEventListener('pagehide', guardar); document.addEventListener('visibilitychange', () => { if (document.hidden) return guardar(); if (document.body.classList.contains('abrindo')) return; Aulas.carregar(); emDia(); });
   // Vira o dia ou vence um cartão em aprendizado: atualiza as contagens
-  setInterval(() => { if (document.hidden || document.body.classList.contains('abrindo')) return; Loja.retomar(); Aulas.carregar(); Copia.anda(); if (['hoje', 'cartoes', 'agenda'].includes(rota.nome) && !$('#dlg').open) redesenhar(); }, 60000);
+  const emDia = () => { if (['hoje', 'cartoes', 'agenda'].includes(rota.nome) && !$('#dlg').open) redesenhar(); };
+  setInterval(() => { if (document.hidden || document.body.classList.contains('abrindo')) return; Loja.retomar(); Aulas.carregar(); Copia.anda(); emDia(); }, 60000);
   addEventListener('claude:export', e => {
     if ($('#fn-lista ul')) e.detail.setRows('#fn-lista ul', listarNotas().map(n => ({ Título: n.titulo, Matéria: nomeMat(n.mat), Texto: n.corpo, Modificada: curta(n.mod) })));
     if ($('#fc-lista ul')) e.detail.setRows('#fc-lista ul', listarCartoes().map(c => ({ Frente: c.q || c.txt || rosto(c), Verso: c.a || '', Matéria: nomeMat(c.mat), Situação: quando(c) })));
