@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="versao" content="30/12/2026 às 18:10">
+<meta name="versao" content="30/12/2026 às 20:26">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#ffc9b5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2730" media="(prefers-color-scheme: dark)">
@@ -63,7 +63,7 @@ textarea{resize:vertical;line-height:1.5}select{cursor:pointer}input[type=checkb
 .colunas{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px clamp(28px,4vw,60px);align-items:start}.colunas.iguais{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bloco{margin-bottom:34px}.bloco>header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-bottom:8px}.bloco form{display:grid;gap:10px;justify-items:start}
 .campo{background:var(--campo)}.hoje{overflow-x:clip}.dentro{max-width:1240px;margin:0 auto;padding:clamp(30px,4.4vw,60px) clamp(16px,3.4vw,48px)}#topo{display:none}
-.divisorias{display:none;gap:8px;overflow-x:auto;padding:14px clamp(16px,3.4vw,48px) 0;scrollbar-width:none}.divisorias :is(a,button){display:flex;align-items:center;gap:4px;flex:none;min-height:44px;padding:6px 15px;border-radius:12px;background:var(--suave);color:var(--ink);font-weight:600;text-decoration:none}.divisorias em{font-style:normal;color:var(--ink2);margin-inline-start:6px}.divisorias .i{width:17px;height:17px}
+.divisorias{display:none;gap:8px;flex-wrap:wrap;padding:14px clamp(16px,3.4vw,48px) 0}.divisorias :is(a,button){display:flex;align-items:center;gap:4px;flex:none;min-height:44px;padding:6px 15px;border-radius:12px;background:var(--suave);color:var(--ink);font-weight:600;text-decoration:none}.divisorias em{font-style:normal;color:var(--ink2);margin-inline-start:6px}.divisorias .i{width:17px;height:17px}
 .espera{min-height:100vh;display:grid;align-items:center}.espera h1{margin-bottom:12px}
 .hoje .dentro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(28px,4vw,60px);align-items:center;min-height:min(430px,56vh)}
 .fala{display:grid;gap:14px;justify-items:start}.fala h1{font-size:clamp(34px,4.8vw,52px)}.fala p{font-size:17px;max-width:46ch}.fala .data::first-letter{text-transform:uppercase}.fala form{display:flex;gap:10px;width:min(460px,100%)}.fala form input{min-height:52px;border-color:transparent}.fala .acoes{margin-top:6px}
@@ -78,6 +78,11 @@ textarea{resize:vertical;line-height:1.5}select{cursor:pointer}input[type=checkb
 .aula .pilha .t1 .aba{right:33%}.aula .pilha .tras .aba{max-width:33%}a.pilha:hover .frente{transform:rotate(-2.6deg) translateY(-7px)}
 .linhas{position:absolute;inset:0;padding:13px 24px 0;font-size:clamp(17px,1.7vw,20px);line-height:34px;overflow:hidden;border-radius:inherit;background:linear-gradient(var(--margem),var(--margem)) 0 48px/100% 2px no-repeat,repeating-linear-gradient(transparent 0 33px,var(--linha) 33px 34px) 0 50px;padding-top:54px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.gira,#passos i{animation-duration:4s!important}}
+
+/* a planilha de Hoje */
+.pl>header h2{overflow-wrap:anywhere;line-height:1.2}.pl>header>span{display:flex;flex:none;margin-inline-end:-10px}.pl-abas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.pl-abas button{min-height:40px;padding:5px 13px;border-radius:10px;background:var(--suave);color:var(--ink);font-weight:600;font-size:15px}.pl-abas button[aria-pressed=true]{background:var(--marca)}
+.pl-cx{position:relative;overflow:auto;overscroll-behavior-x:contain;max-height:min(440px,62vh);border:1px solid var(--linha2);border-radius:4px 14px 14px 14px;isolation:isolate}.pl-cx table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}.pl-cx :is(td,th){padding:7px 8px;text-align:start;vertical-align:top;white-space:pre-line;overflow-wrap:break-word;hyphens:auto;border-bottom:1px solid var(--linha)}.pl-cx tr>:last-child{border-inline-end:0}.pl-cx tbody tr:last-child td{border-bottom:0}.pl-cx thead{position:sticky;top:0;z-index:1}.pl-cx th{background:var(--suave);font-weight:650;border-bottom:1px solid var(--linha2)}.pl-cx .n{text-align:end}.pl-cx td.b{font-weight:650}.pl-cx .ti td{font-weight:650;background:var(--suave);padding-block:8px}.pl-cx .hj td{background:color-mix(in srgb,var(--marca) 34%,transparent)}.pl-cx .ti.hj td{background:var(--marca)}.pl-cx .vz td{padding:5px}.pl-cx tr>*>div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.pl-cx tbody tr[data-l]{cursor:pointer}.pl-cx tbody tr[data-l]:hover td{background:var(--suave)}.pl-cx tbody tr.hj:hover td{background:color-mix(in srgb,var(--marca) 50%,transparent)}#pl-linha dl{margin:0;padding:18px 22px 24px;display:grid;gap:14px}#pl-linha dt{font-size:14px;color:var(--ink2)}#pl-linha dt:empty{display:none}#pl-linha dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}.pl-cx .ajuda{padding:10px 12px}
+dialog.pl-tela[open]{display:grid;grid-template-rows:auto minmax(0,1fr);width:min(1200px,calc(100vw - 24px));overflow:hidden}.pl-dentro.cheia{display:flex;flex-direction:column;min-height:0;padding:14px clamp(10px,2vw,22px) 18px}.cheia .pl-cx{max-height:none;flex:0 1 auto;min-height:0}
 
 /* folha pautada */
 .pauta{position:relative;border-top:1px solid var(--linha2)}.pauta::before{content:"";position:absolute;inset-block:0;left:148px;width:2px;background:var(--margem)}
@@ -160,7 +165,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;c
 #passos{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:18px;font-weight:600}#passos li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;align-items:start;color:color-mix(in srgb,var(--ink) 62%,transparent)}#passos small{display:block;color:var(--ink);font-weight:400}#passos i{width:22px;height:22px;margin-top:3px;border-radius:7px;border:2.5px solid currentColor}#passos .agora,#passos .feito{color:var(--ink)}#passos .agora i{border-radius:50%;border-color:var(--tinta);border-top-color:transparent;animation:gira 1s linear infinite}#passos .feito i{background:var(--tinta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13 5 5 9-11'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--tinta)}
 .aula:not(.hoje) .dentro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(28px,4vw,60px);align-items:center}.aula.pronta .dentro{grid-template-columns:minmax(0,1fr)}.aula .fala h1{overflow-wrap:anywhere}#vivo{border-top:2px solid var(--margem);padding-top:20px}.pronta+.pag .ajuda{margin-bottom:14px}
 .soltar #main{outline:4px dashed var(--tinta);outline-offset:-12px}
-.drv{padding:18px 22px 22px;display:grid;gap:12px}#gd-l{min-height:240px}#gd-l .mini button{width:100%;min-height:32px!important}
+.drv{padding:18px 22px 22px;display:grid;gap:12px}:is(#gd-l,#pl-l){min-height:240px}:is(#gd-l,#pl-l) .mini button{width:100%;min-height:32px!important}#pl-l .mini small{display:block}
 /* conhecimento */
 .saber .dentro{padding-bottom:0;display:grid;gap:10px}.saber p{font-size:17px;max-width:52ch}.fichario{display:flex;gap:4px;overflow-x:auto;margin-top:22px;scrollbar-width:none}.fichario a{display:flex;align-items:center;gap:9px;flex:none;max-width:260px;min-height:46px;padding:8px 18px;border-radius:12px 12px 0 0;background:var(--campo2);color:var(--ink);font-weight:600;text-decoration:none}.fichario a:hover{background:color-mix(in srgb,var(--campo2) 50%,var(--bg))}.fichario [aria-current]{background:var(--bg)!important;font-weight:700}.fichario .ponto{margin:0}#f-aula :is(input,select,textarea){font-weight:400}.leitor mark{background:var(--marca);color:inherit;border-radius:3px}.fichario span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fichario em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink2)}.fichario :focus-visible{outline-offset:-3px}
 .estante{margin-top:10px}.estante li{grid-template-columns:10px minmax(0,1fr) auto}.estante .nada{padding:18px 0}.lombada{align-self:stretch;margin-block:3px;border-radius:3px;background:var(--linha2)}.lombada.livro{background:var(--tinta)}.lombada.questoes{background:var(--margem)}.lombada.resumo{background:var(--m1)}.lombada.modelo{background:var(--marca)}.estante .so{grid-column:3}.estante .tx{grid-column:2}.estante .tx .bt{margin-top:8px}.estante+.acoes{margin-top:14px}.estante .lendo small::before{content:"";display:inline-block;width:11px;height:11px;margin-inline-end:7px;vertical-align:-1px;border-radius:50%;border:2px solid var(--tinta);border-top-color:transparent;animation:gira 1s linear infinite}
@@ -181,7 +186,7 @@ dialog.busca-d{margin-top:9vh;width:min(600px,calc(100vw - 24px))}.busca-topo{di
 #dica{position:fixed;z-index:25;background:var(--ink);color:var(--bg);font-size:13.5px;padding:5px 11px;border-radius:8px;pointer-events:none;white-space:nowrap}
 
 .agd .dentro{display:grid;gap:20px;padding-block:clamp(28px,3.6vw,46px) clamp(22px,2.6vw,32px)}.agd header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}.agd header .lida{font-size:15px;color:var(--ink2)}.agd header p{font-size:17px;margin-top:8px;max-width:56ch;overflow-wrap:anywhere}.sem-topo{display:flex;align-items:center;justify-content:space-between;min-height:44px}.sem-topo .so{color:var(--ink)}.sem-topo .so:hover:not(:disabled){background:var(--campo2)}.vira .i{transform:scaleX(-1)}
-.semana{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.semana li{display:grid;align-content:start;gap:8px;min-height:158px;padding:10px 8px 8px;background:var(--bg);border-radius:4px 14px 14px 14px}.dia{display:flex;align-items:center;gap:7px;padding-inline:4px;min-height:32px}.dia b{font:700 20px/1 var(--tit)}.hj .dia b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tinta);color:var(--no-tinta);font-size:17px}.pts{display:none}.chs{display:grid;gap:5px}.chs button{display:grid;gap:1px;width:100%;min-height:44px;padding:6px 8px;text-align:start;border-radius:3px 9px 9px 9px;background:color-mix(in srgb,var(--c) 15%,var(--bg));font-weight:600;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}.chs button:hover{background:color-mix(in srgb,var(--c) 26%,var(--bg))}.chs small{color:inherit;font-weight:500}.chs .falta{background:var(--bg);box-shadow:inset 0 0 0 2px var(--c)}.chs .feita{background:none;color:var(--ink2)}.chs .prova{background:var(--marca)}.chs .ponto{width:9px;height:9px;border-radius:3px;margin-inline-end:5px;vertical-align:0}
+.semana{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.semana li{display:grid;align-content:start;gap:8px;min-height:158px;padding:10px 8px 8px;background:var(--bg);border-radius:4px 14px 14px 14px}.dia{display:flex;align-items:center;gap:7px;padding-inline:4px;min-height:32px}.dia b{font:700 20px/1 var(--tit)}.hj .dia b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tinta);color:var(--no-tinta);font-size:17px}.pts{display:none}.chs{display:grid;gap:5px}.chs button{display:grid;gap:1px;width:100%;min-height:44px;padding:6px 8px;text-align:start;border-radius:3px 9px 9px 9px;background:color-mix(in srgb,var(--c) 15%,var(--bg));font-weight:600;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}.chs button:hover{background:color-mix(in srgb,var(--c) 26%,var(--bg))}.chs small{color:inherit;font-weight:500}.chs .feita{background:none;color:var(--ink2)}.chs .prova{background:var(--marca)}.chs .ponto{width:9px;height:9px;border-radius:3px;margin-inline-end:5px;vertical-align:0}
 .pag>div>details{margin-bottom:26px}summary>span{color:var(--ink2);margin-inline-start:8px;font-variant-numeric:tabular-nums}.ops{border:0;margin:0;padding:0;display:grid;gap:2px}.ops legend{font-weight:600;padding:0;margin-bottom:4px}.ops .ck{min-height:44px}.umaula{gap:14px}.so-cel,.abre-dia{display:none}
 .convite{display:grid;gap:12px;padding:16px 18px;margin-bottom:14px;background:var(--marca);border-radius:4px 14px 14px 14px}.convite .leve{background:none;color:var(--ink)}.ops .ck small{display:block}.duas{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:18px;max-height:52vh;overflow-y:auto}.duas .ck{align-items:start;padding:8px 0}.duas .ck input{margin-top:3px}
 #aj-espaco,#aj-drive,#aj-app,#aj-per,#aj-net{display:grid;gap:10px}.som{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)!important}.grav{color:var(--ink2);font-size:15px}#au-som{margin:14px 0 0}#au-gd{display:grid;gap:6px}#au-gd p{font-size:16px}.dir :is(button,a){display:grid!important;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:48px;padding:5px 0;text-align:start}.dir .i{color:var(--tinta)}.dir b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.dir small{display:block}#per-n{margin-top:6px}#aj-per .ln small{display:block}.medida{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-weight:600;font-variant-numeric:tabular-nums}.medida span+span{font-weight:500;color:var(--ink2)}.medida .barra{grid-column:1/-1;background:var(--suave);border:1px solid var(--linha)}#aj-drive>.barra{background:var(--suave);border:1px solid var(--linha);flex:none}#aj-drive summary{min-height:36px;align-content:center;cursor:pointer;font-weight:600}.app{display:flex;gap:16px;align-items:center}.app img{border-radius:15px;flex:none}
@@ -189,7 +194,7 @@ dialog.busca-d{margin-top:9vh;width:min(600px,calc(100vw - 24px))}.busca-topo{di
 @media(max-width:980px){
 body{grid-template-columns:108px minmax(0,1fr)}.divisorias{display:flex}#lateral{padding:14px 7px;align-items:stretch}.marca{justify-content:center;padding:0}.marca span,.busca span,.busca kbd,#lista-materias h2,#lista-materias p,#estado:not(.erro){display:none}
 #lateral a:not(.marca),.busca,#b-ajustes{flex-direction:column;justify-content:center;gap:2px;font-size:13px;min-height:52px;padding:4px 2px;position:relative;text-align:center}#b-ajustes{width:100%}#lateral a span{flex:none;max-width:100%}#abas em{position:absolute;top:1px;right:3px;padding:0 6px;font-size:13px}#lista-materias a span,#lista-materias em{display:none}#lista-materias{display:none}#estado{padding:0;font-size:13px}}
-@media(max-width:860px){.semana{gap:4px}.semana li{min-height:92px;padding:8px 2px;justify-items:center;gap:6px;border-radius:3px 10px 10px 10px}.dia{display:grid;justify-items:center;gap:3px;padding:0}.dia small{line-height:1}.dia b{display:grid;place-items:center;height:30px}.hj .dia b{width:30px;height:30px}.semana li{position:relative}.abre-dia{display:block;position:absolute;inset:0;width:100%;border-radius:inherit}.abre-dia:hover{background:color-mix(in srgb,var(--tinta) 8%,transparent)}.chs{display:none}.pts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:36px}.pts i{width:10px;height:10px;border-radius:4px;background:var(--c)}.pts .falta{background:none;border:2.5px solid var(--c)}.pts .feita{opacity:.4}.pts .prova{border-radius:50%;box-shadow:0 0 0 2px var(--marca)}
+@media(max-width:860px){.semana{gap:4px}.semana li{min-height:92px;padding:8px 2px;justify-items:center;gap:6px;border-radius:3px 10px 10px 10px}.dia{display:grid;justify-items:center;gap:3px;padding:0}.dia small{line-height:1}.dia b{display:grid;place-items:center;height:30px}.hj .dia b{width:30px;height:30px}.semana li{position:relative}.abre-dia{display:block;position:absolute;inset:0;width:100%;border-radius:inherit}.abre-dia:hover{background:color-mix(in srgb,var(--tinta) 8%,transparent)}.chs{display:none}.pts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:36px}.pts i{width:10px;height:10px;border-radius:4px;background:var(--c)}.pts .feita{opacity:.4}.pts .prova{border-radius:50%;box-shadow:0 0 0 2px var(--marca)}
 .vagas{grid-template-columns:minmax(0,1fr);gap:44px}.vaga{min-height:0;gap:8px}.rotina>li{grid-template-columns:32px minmax(0,1fr)}.rotina>li>div{grid-column:2}.aula:not(.hoje) .dentro{grid-template-columns:minmax(0,1fr)}.colunas,.colunas.iguais{grid-template-columns:minmax(0,1fr)}.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
 .so-cel{display:inline-flex}.preparo li{grid-template-columns:28px minmax(0,1fr)}.preparo li>.bt{grid-column:2;justify-self:start;margin-top:4px}
@@ -201,6 +206,8 @@ body{display:block;padding-bottom:66px}#lateral{position:fixed;inset:auto 0 0;he
 .filtros{flex-wrap:wrap}.filtros input{flex:1 1 100%}.baralhos li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.baralhos b{grid-column:1/-1}.baralhos span{grid-column:1/-1}.dois{grid-template-columns:minmax(0,1fr)}
 .fontes li{grid-template-columns:minmax(0,1fr) 44px}.fontes .tx{grid-column:1}.fontes .so{grid-column:2}.estante li{grid-template-columns:10px minmax(0,1fr) 44px}.estante .tx{grid-column:2}.estante .so{grid-column:3}.modelo-b{padding-inline:16px}#abas a:is([href="#conhecimento"],[href="#mapa"]){display:none}.fontes :is(select,input){grid-column:1/-1;grid-row:auto}.mapa{height:calc(100dvh - 122px)}#aviso{bottom:78px;width:calc(100vw - 24px);justify-content:space-between}.notas-bt{gap:7px}.notas-bt b{font-size:16.5px}.atalhos{display:none}.estudo{padding-inline:12px}.calor{grid-auto-columns:15px}}
 [data-tela=estudo] #aviso,[data-tela=treino] #aviso{bottom:auto;top:72px}
+@media(max-width:640px){.divisorias{justify-content:center;gap:8px;padding-inline:16px}.divisorias :is(a,button){flex:0 0 calc((100% - 16px)/3);min-width:0;min-height:52px;justify-content:center;gap:3px 5px;padding:7px 8px;font-size:15px;line-height:1.2;text-align:center}.divisorias.duas :is(a,button){flex-basis:calc((100% - 8px)/2)}.divisorias span{min-width:0;overflow-wrap:break-word;text-wrap:balance}.divisorias .ponto{margin-inline-end:5px}.divisorias em{margin:0;font-size:14px}.pl-cx{max-height:min(430px,64vh)}.pl-cx table{font-size:13.5px}dialog.pl-tela{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}}
+@media(max-width:350px){.divisorias:not(.duas) :is(a,button){flex-basis:calc((100% - 8px)/2)}}
 @media(max-width:400px){.medida{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:359px){dialog .seg :is(label,button){padding-inline:9px}#abas a{font-size:11px!important}#topo .marca span{display:none}}
 @media(max-height:640px) and (min-width:641px){#b-guia{display:none!important}#lateral{gap:8px}}
@@ -608,7 +615,7 @@ const MD = (() => {
 </script>
 <script>
 /* Dados. Cada pessoa tem o próprio espaço em data/users/<id>/app/<coleção>/<item>: materias, agenda, dias, conf, fontes, saber, copias, notas-0..5 e cartoes-0..11.
-   aulas e conf/agenda são da Agenda (formato no começo de agenda.js); copias e conf/drive, da cópia no Google Drive (copia.js).
+   aulas e conf/agenda são da Agenda (formato no começo de agenda.js); conf/planilha, da planilha de Hoje (planilha.js); copias e conf/drive, da cópia no Google Drive (copia.js).
    nota = {titulo, corpo, mat, criado, mod, fontes}; o formato do cartão está no começo de cartoes.js; fontes guarda o texto dos arquivos de cada aula e só é lido quando alguém abre; saber é o Conhecimento (formato no começo de conhecimento.js).
    Sem internet (window.Local, em local/local.js) tudo fica no aparelho, no mesmo formato. No claude.ai, o que não chegou ao banco quando a página fechou espera no navegador e vai na próxima abertura.
    macos guarda as notas e os cartões de períodos encerrados, vários por item: {v: 1, I: [{t: tipo, o: objeto}]}. Só carregam quando alguém abre o período (periodos.js), e conf/per-<id> diz quais são. Se algo está solto e também em um maço, vale o solto.
@@ -806,6 +813,7 @@ const TRACOS = {
   mapa: '<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8.4 7.4l7.1 1.2M7 9.3l2.2 6.3M16.5 11l-4.9 5.2"/>',
   progresso: '<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',
   busca: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', mais: '<path d="M12 5v14M5 12h14"/>',
+  tela: '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
   ajustes: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
   pino: '<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>', lixo: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
   volta: '<path d="m14 6-6 6 6 6"/>', fecha: '<path d="m6 6 12 12M18 6 6 18"/>', lapis: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>', livro: '<path d="M12 6c-2-1.6-5-2-8-1.6V19c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.400c-3-.4-6 0-8 1.600zM12 6v14.500"/>',
@@ -912,22 +920,22 @@ const ocupado = () => { const a = document.activeElement; return $('#main').cont
 function redesenhar() {
   if (['nota', 'estudo', 'treino'].includes(rota.nome)) { Telas[rota.nome].atualizar?.(); return lateral(); }
   if (ocupado()) { adiado = true; return lateral(); }
-  // O que estava aberto ou rolado de lado continua como estava
-  adiado = false; const ab = $$('#main details').map(d => d.open), dv = $('.divisorias')?.scrollLeft;
-  Telas[rota.nome](rota.arg); lateral(); const N = $$('#main details'); if (N.length === ab.length) N.forEach((d, i) => { if (d.open !== ab[i]) d.open = ab[i]; }); if (dv) { const d = $('.divisorias'); if (d) d.scrollLeft = dv; }
+  // O que estava aberto continua como estava
+  adiado = false; const ab = $$('#main details').map(d => d.open);
+  Telas[rota.nome](rota.arg); lateral(); const N = $$('#main details'); if (N.length === ab.length) N.forEach((d, i) => { if (d.open !== ab[i]) d.open = ab[i]; });
 }
 // Se a tela se redesenha com a janela de escolher arquivo aberta, o campo sai da página e a escolha se perderia: aqui ele volta por um instante só para avisar
 let campoArq;
 document.addEventListener('click', e => {
-  const c = e.target; if (c.type !== 'file' || !c.matches('#au-arq, #n-arq, [data-para], [data-saber]')) return; campoArq = c; if (c.vigia) return; c.vigia = true;
+  const c = e.target; if (c.type !== 'file' || !c.matches('#au-arq, #n-arq, #pl-arq, [data-para], [data-saber]')) return; campoArq = c; if (c.vigia) return; c.vigia = true;
   c.addEventListener('change', () => { if (c.isConnected) return; c.hidden = true; document.body.append(c); c.dispatchEvent(new Event('change', { bubbles: true })); c.remove(); });
 }, true);
 $('#main').addEventListener('focusout', () => setTimeout(() => { if (adiado && !ocupado()) redesenhar(); }, 120));
 
 function lateral() {
-  const f = Fila.contar(), pd = Aulas.viva && Aulas.cf ? Aulas.pend().length : 0, abas = [['hoje', 'Hoje'], ['agenda', 'Agenda'], ['aula', 'Aula'], ['conhecimento', 'Conhecimento'], ['notas', 'Notas'], ['cartoes', 'Cartões'], ['mapa', 'Mapa'], ['progresso', 'Progresso']];
+  const f = Fila.contar(), abas = [['hoje', 'Hoje'], ['agenda', 'Agenda'], ['aula', 'Aula'], ['conhecimento', 'Conhecimento'], ['notas', 'Notas'], ['cartoes', 'Cartões'], ['mapa', 'Mapa'], ['progresso', 'Progresso']];
   const aqui = { nota: 'notas', materia: '', periodo: '', estudo: 'cartoes', treino: 'cartoes' }[rota.nome] ?? rota.nome;
-  $('#abas').innerHTML = abas.map(([k, n]) => `<a href="#${k}"${aqui === k ? ' aria-current="page"' : ''}>${ico(k === 'conhecimento' ? 'livro' : k)}<span>${n}</span>${k === 'aula' && Aula.fase === 'rodando' ? '<em class="gira" role="img" aria-label="Montando a nota"></em>' : ''}${k === 'agenda' && pd ? `<em aria-label="${pd} a fazer">${pd}</em>` : ''}${k === 'cartoes' && f.total ? `<em aria-label="${f.total} para revisar">${f.total}</em>` : ''}</a>`).join('');
+  $('#abas').innerHTML = abas.map(([k, n]) => `<a href="#${k}"${aqui === k ? ' aria-current="page"' : ''}>${ico(k === 'conhecimento' ? 'livro' : k)}<span>${n}</span>${k === 'aula' && Aula.fase === 'rodando' ? '<em class="gira" role="img" aria-label="Montando a nota"></em>' : ''}${k === 'cartoes' && f.total ? `<em aria-label="${f.total} para revisar">${f.total}</em>` : ''}</a>`).join('');
   $('#lista-materias').innerHTML = `<h2>Matérias<button data-a="materia-nova" aria-label="Nova matéria">${ico('mais')}</button></h2>` + (materias().map(m =>
     `<a href="#materia-${esc(m.id)}"${rota.nome === 'materia' && rota.arg === m.id ? ' aria-current="page"' : ''}>${ponto(m.id)}<span>${esc(m.nome)}</span>${f.mat[m.id] ? `<em>${f.mat[m.id]}</em>` : ''}</a>`).join('') || '<p>Nenhuma ainda.</p>') + Periodos.lateral(); rota.nome === 'como-usar' ? $('#b-guia').setAttribute('aria-current', 'page') : $('#b-guia').removeAttribute('aria-current');
 }
@@ -1772,7 +1780,7 @@ const Ler = (() => {
     for (const x of s.split(/[,;]/)) { const m = /^\s*(\d+)\s*(?:(?:-|–|a|até)\s*(\d+))?\s*$/.exec(x); if (!m) return null; for (let i = +m[1]; i <= Math.min(total, +(m[2] || m[1])); i++) if (i) S.add(i); }
     return S.size ? [...S].sort((a, b) => a - b) : null;
   }
-  return { arquivo, encolher, livro, emPedacos, abrirAosPedacos, abrirPdf, desenhar, fatias, paginas, semLetra };
+  return { arquivo, zip: descompactar, encolher, livro, emPedacos, abrirAosPedacos, abrirPdf, desenhar, fatias, paginas, semLetra };
 })();
 
 </script>
@@ -2216,8 +2224,8 @@ const Drive = {
   async chama(tool, input) { const r = await this.m.callTool('Google Drive', tool, input, { cache: false }); return { p: typeof r.payload === 'string' ? JSON.parse(r.payload) : r.payload || {}, bruto: r }; },
   msg: e => e?.nosso ? e.message : ({ server_not_connected: 'O Google Drive não está ligado. Ligue em claude.ai, Configurações, Conectores.', needs_reauth: 'O acesso ao Google Drive venceu. Ligue de novo em claude.ai, Configurações, Conectores.', selection_required: 'Você tem mais de um Google Drive ligado. Escolha qual usar quando o Claude perguntar.', not_in_manifest: 'Esta página não foi autorizada a ler seu Google Drive. Recarregue para autorizar.', approval_required: 'A leitura do Drive precisa da sua autorização.', blocked_by_policy: 'Esta leitura do Google Drive não está disponível para páginas.', response_too_large: 'Este arquivo é grande demais para vir do Drive. Baixe e anexe aqui.', tool_error: 'O Google Drive não deixou ler este arquivo.' })[e?.code] || 'O Google Drive não respondeu. Tente de novo.',
   async procurar(q, modo) {
-    const tipos = modo === 'nota' ? [GDOC, OFF + 'wordprocessingml.document', 'text/plain', 'text/markdown'] : [GDOC, GSLIDE, 'application/pdf', OFF + 'wordprocessingml.document', OFF + 'presentationml.presentation', 'text/plain', 'text/markdown', 'image/jpeg', 'image/png'], s = q.trim().replace(/[\\']/g, '\\$&');
-    const { p } = await this.chama('search_files', { query: `(${tipos.map(t => `mimeType = '${t}'`).join(' or ')})${s ? ` and (title contains '${s}' or fullText contains '${s}')` : ''}`, pageSize: 25, excludeContentSnippets: true, orderBy: 'modifiedTime desc' }); return Array.isArray(p.files) ? p.files.filter(f => f?.id) : [];
+    const tipos = modo === 'planilha' ? [GSHEET, XLSX, 'text/csv'] : modo === 'nota' ? [GDOC, OFF + 'wordprocessingml.document', 'text/plain', 'text/markdown'] : [GDOC, GSLIDE, 'application/pdf', OFF + 'wordprocessingml.document', OFF + 'presentationml.presentation', 'text/plain', 'text/markdown', 'image/jpeg', 'image/png'], s = q.trim().replace(/[\\']/g, '\\$&');
+    const { p } = await this.chama('search_files', { query: `(${tipos.map(t => `mimeType = '${t}'`).join(' or ')})${s ? ` and (title contains '${s}'${modo === 'planilha' ? '' : ` or fullText contains '${s}'`})` : ''}`, pageSize: 25, excludeContentSnippets: true, orderBy: 'modifiedTime desc' }); return Array.isArray(p.files) ? p.files.filter(f => f?.id) : [];
   },
   async baixar(id, mime) {
     const { p, bruto } = await this.chama('download_file_content', { fileId: id, ...(mime && { exportMimeType: mime }) }), b64 = bruto.content?.find?.(b => b?.resource?.blob)?.resource.blob || p.content; // Procura uma letra que não serve: conferir o texto inteiro de uma vez trava com arquivos de vários MB
@@ -2426,7 +2434,7 @@ A['agenda-excluir'] = el => { const x = Loja.get('agenda', el.dataset.id); Dlg.f
 // ---- Hoje ----
 let rascunhoRapido = '', chips = [];
 Telas.hoje = () => {
-  const vazio = !Loja.D.materias.size && !Loja.D.notas.size && !Loja.D.cartoes.size, data = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const vazio = !Loja.D.materias.size && !Loja.D.notas.size && !Loja.D.cartoes.size && !Planilha.p, data = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
   if (vazio) return comeco();
   const f = Fila.contar(), dia = diaHoje(), mats = Object.keys(f.mat), x = Fila.proximo(null), feitas = dia.n || 0;
   const recentes = Loja.lista('notas').filter(n => !fechada(n.mat)).sort(porData).slice(0, 6), pilha = [...new Set([x?.c.mat || '', ...mats])].slice(0, 4), vazias = f.total > 1 ? Math.max(0, Math.min(f.total, 3) - pilha.length) : 0;
@@ -2436,9 +2444,9 @@ Telas.hoje = () => {
     <p class="acoes">${f.total ? `<a class="bt grande" href="#estudo-tudo">Começar revisão</a>` : f.guardados ? `<button class="bt grande" data-a="mais-novos">Ver ${Math.min(10, f.guardados)} novos</button>` : ''}<button class="bt grande ${f.total || f.guardados ? 'claro' : ''}" data-a="nota-nova">Nova nota</button><a class="bt grande claro" href="#aula">Anexar aula</a></p></div>
     <a class="pilha" ${x ? 'href="#estudo-tudo"' : 'href="#cartoes"'} aria-label="${x ? 'Começar pela primeira ficha' : 'Ver cartões'}">${Array.from({ length: vazias }, (_, i) => `<span class="ficha tras t${pilha.length + vazias - 1 - i}"></span>`).join('')}${pilha.slice(1).reverse().map((m, i, a) => `<span class="ficha tras t${a.length - i}" style="--c:${cor(m)}"><span class="aba">${esc(nomeMat(m))}</span></span>`).join('')}
       <span class="ficha frente" style="--c:${cor(x?.c.mat)}"><span class="aba">${esc(x ? nomeMat(x.c.mat) : 'Caderno')}</span><span class="linhas">${x ? esc((x.c.tipo === 'lac' ? MD.limpo(x.c.txt.replace(/\{\{(c\d+)::([\s\S]+?)(::[^}]*)?\}\}/g, (m, k, t) => k === x.k ? '\uE000' : t)).replace(/\uE000/g, '_____') : x.k === 'r' ? MD.limpo(x.c.a) : rosto(x.c)).slice(0, 130)) : 'Nada pendente. Os próximos cartões voltam no dia certo.'}</span></span></a></div></section>
-  <nav class="divisorias" aria-label="Matérias">${materias().map(m => `<a href="#materia-${esc(m.id)}">${ponto(m.id)}${esc(m.nome)}${f.mat[m.id] ? `<em>${f.mat[m.id]}</em>` : ''}</a>`).join('')}<button data-a="materia-nova">${ico('mais')}Matéria</button></nav>
-  <div class="pag colunas"><div><section class="bloco"><header><h2>Notas recentes</h2><a href="#notas">Ver todas</a></header>${recentes.length ? linhasNotas(recentes) : '<p class="nada">Nenhuma nota ainda. <a href="#como-usar">Veja como usar o caderno</a></p>'}</section></div>
-    <div>${window.Local ? Local.bloco() : ''}${Pedidos.bloco()}${PedMesa.bloco()}${blocoAulas()}${blocoAgenda()}<section class="bloco"><header><h2>Anotar rápido</h2></header><form id="f-rapido"><textarea id="rapido" rows="3" aria-label="Anotação rápida" placeholder="Uma ideia, uma dúvida para a próxima aula…">${esc(rascunhoRapido)}</textarea><button class="bt leve">Guardar</button></form></section></div></div>`;
+  <nav class="divisorias${materias().some(m => m.nome.length > 24 || m.nome.split(/[\s-]+/).some(p => p.length > 12)) ? ' duas' : ''}" aria-label="Matérias">${materias().map(m => `<a href="#materia-${esc(m.id)}"><span>${ponto(m.id)}${esc(m.nome)}</span>${f.mat[m.id] ? `<em aria-label="${f.mat[m.id]} para revisar">${f.mat[m.id]}</em>` : ''}</a>`).join('')}<button data-a="materia-nova">${ico('mais')}<span>Matéria</span></button></nav>
+  <div class="pag colunas"><div><section class="bloco"><header><h2>Notas recentes</h2><a href="#notas">Ver todas</a></header>${recentes.length ? linhasNotas(recentes) : '<p class="nada">Nenhuma nota ainda. <a href="#como-usar">Veja como usar o caderno</a></p>'}</section><div id="pl-larga"></div></div>
+    <div>${window.Local ? Local.bloco() : ''}${Pedidos.bloco()}${PedMesa.bloco()}${blocoAulas()}<div id="pl-estreita"></div>${blocoAgenda()}<section class="bloco"><header><h2>Anotar rápido</h2></header><form id="f-rapido"><textarea id="rapido" rows="3" aria-label="Anotação rápida" placeholder="Uma ideia, uma dúvida para a próxima aula…">${esc(rascunhoRapido)}</textarea><button class="bt leve">Guardar</button></form></section></div></div>`; Planilha.poe();
 };
 document.addEventListener('input', e => { if (e.target.id === 'rapido') rascunhoRapido = e.target.value; });
 document.addEventListener('submit', e => {
@@ -2462,7 +2470,7 @@ Telas.materia = id => {
   const ns = Loja.lista('notas').filter(n => n.mat === id).sort(porData), f = Fila.montar(id), cs = Loja.lista('cartoes').filter(c => c.mat === id), tot = cs.reduce((s, c) => s + chaves(c).length, 0);
   $('#main').innerHTML = `<section class="faixa" style="--c:${cor(id)}"><div><h1>${esc(m.nome)}</h1>${m.detalhe ? `<p>${esc(m.detalhe)}</p>` : ''}</div><div class="acoes">${f.total ? `<a class="bt" href="#estudo-${esc(id)}">Revisar ${f.total}</a>` : ''}${tot ? `<a class="bt ${f.total ? 'claro' : ''}" href="#treino-${esc(id)}">Treinar tudo</a>` : ''}${Copia.ligada && ns.length ? `<button class="bt claro" data-a="apostila" data-mat="${esc(id)}">Montar apostila</button>` : ''}<button class="bt claro" data-a="materia-editar" data-id="${esc(id)}">Editar</button></div></section>
   <div class="pag colunas"><div><section class="bloco"><header><h2>Notas</h2><div class="acoes"><button class="bt leve" data-a="aula-nova" data-mat="${esc(id)}">${ico('aula')}Aula</button><button class="bt leve" data-a="nota-nova">${ico('mais')}Nota</button></div></header>${ns.length ? linhasNotas(ns.slice(0, 200), false) : '<p class="nada">Nenhuma nota desta matéria ainda.</p>'}</section></div>
-    <div>${blocoPendentes(id)}${Pastas.bloco(id)}${blocoAgenda(id)}<section class="bloco"><header><h2>Cartões</h2><button class="bt leve" data-a="cartao-novo" data-mat="${esc(id)}">${ico('mais')}Cartão</button></header>${tot ? `<p>${plural(tot, 'cartão', 'cartões')}, ${f.total ? f.total + ' para hoje' : 'nenhum para hoje'}. <button class="elo" data-a="ver-cartoes" data-mat="${esc(id)}">Ver todos</button></p>` : '<p class="nada">Nenhum cartão ainda.</p>'}</section>
+    <div>${blocoProximas(id)}${Pastas.bloco(id)}${blocoAgenda(id)}<section class="bloco"><header><h2>Cartões</h2><button class="bt leve" data-a="cartao-novo" data-mat="${esc(id)}">${ico('mais')}Cartão</button></header>${tot ? `<p>${plural(tot, 'cartão', 'cartões')}, ${f.total ? f.total + ' para hoje' : 'nenhum para hoje'}. <button class="elo" data-a="ver-cartoes" data-mat="${esc(id)}">Ver todos</button></p>` : '<p class="nada">Nenhum cartão ainda.</p>'}</section>
     <section class="bloco"><header><h2>Conhecimento</h2><a class="bt leve" href="#conhecimento-${esc(id)}">${ico('livro')}Abrir</a></header><p${Saber.refs(id).length ? '' : ' class="nada"'}>${Saber.conta(id) || 'Livros, questões de provas e resumos de veteranos que o Claude consulta nesta matéria.'}</p></section></div></div>`; Pastas.enche(id);
 };
 A['ver-cartoes'] = el => { filtroC = { q: '', mat: el.dataset.mat, ver: 'todos', n: 60 }; ir('cartoes'); };
@@ -2791,9 +2799,10 @@ function recorte(t, B) { const l = t.replace(/\s+/g, ' '); let i = 0; for (const
 
 </script>
 <script>
-/* Agenda: as aulas que estão no Google Agenda e quais ainda não viraram nota. Só lê; nada é alterado no Google.
+/* Agenda: as próximas aulas e provas que estão no Google Agenda. Só lê; nada é alterado no Google.
+   Aula que passou sem material não é cobrada em lugar nenhum: some das listas e continua na semana, onde o toque abre para anexar.
    conf/agenda = {cals: [{id, nome}], tudo, desde, matOk, regras: [{k, m}]}: m é o id da matéria ou 'nao' (não é aula) e vale para todo evento com aquele nome.
-   aulas/<id> = {estado: 'feita' | 'pulada', nota, titulo, mat, ini, em}. Aula sem registro, já terminada, está a fazer. */
+   aulas/<id> = {estado: 'feita' | 'pulada', nota, titulo, mat, ini, em}. 'feita' tem nota; 'pulada' a pessoa escondeu. */
 const GCAL = 'Google Calendar', H1 = 36e5, ESTUDO = /\b(estud\p{L}*|revis\p{L}*|anki|flashcards?|exercicios?|questoes|resumos?|leitura|cronograma)\b/u;
 const Aulas = {
   _E: [], _o: null,
@@ -2804,7 +2813,7 @@ const Aulas = {
   },
   set E(v) { this._E = v; },
   get viva() { return !!(Drive.m || (window.Local && Ponte.cabe)); },
-  fase: 'parada', erro: '', parte: '', tentou: 0, sig: '', de: 0, ate: 0, sem: 0, n: 20, esq: {},
+  fase: 'parada', erro: '', parte: '', tentou: 0, sig: '', de: 0, ate: 0, sem: 0, n: 12, esq: {},
   get cf() { return Loja.get('conf', 'agenda') || null; },
   guardar(o) { Loja.por('conf', { tudo: false, regras: [], ...this.cf, ...o, id: 'agenda' }, true); },
   msg: e => e?.nosso ? e.message : ({ server_not_connected: 'O Google Agenda não está ligado na sua conta do Claude. Em claude.ai, abra Configurações, Conectores, ligue o “Google Calendar” e volte aqui.', needs_reauth: 'O acesso ao Google Agenda venceu. Ligue o “Google Calendar” de novo em claude.ai, Configurações, Conectores.', not_in_manifest: 'Esta página não foi autorizada a ler seu Google Agenda. Recarregue para autorizar.', consent_required: 'Esta página ainda não foi autorizada a ler seu Google Agenda.', approval_required: 'Ler o Google Agenda precisa da sua autorização.', selection_required: 'Você tem mais de um Google Calendar ligado. Escolha qual usar quando o Claude perguntar.', blocked_by_policy: 'A leitura do Google Agenda não está disponível para páginas.' })[e?.code] || 'O Google Agenda não respondeu. Tente de novo.',
@@ -2890,6 +2899,7 @@ const Aulas = {
   nomeDe(t) { t = t.replace(/\s+/g, ' ').trim().slice(0, 80); if (/\p{Ll}/u.test(t) || (!/ /.test(t) && t.length < 6)) return t; return t.toLowerCase().replace(/\p{L}/u, x => x.toUpperCase()).replace(/ (i{1,3}|iv|vi{0,3}|ix)(?= |$)/g, x => x.toUpperCase()); },
   estado(id) { const s = Loja.get('aulas', id); return s && (!s.nota || Loja.get('notas', s.nota)) ? s.estado : ''; },
   todas() { return this.E.map(e => ({ ...e, ...this.tipo(e), est: this.estado(e.id) })); },
+  // Já terminadas e sem nota, da mais nova para a mais antiga: só para sugerir a aula de um material novo
   pend(mat, T = this.todas()) { const t = Date.now(), d = this.cf ? +dataLocal(this.cf.desde) : 0; return T.filter(e => e.k === 'aula' && !e.est && e.fim <= t && e.ini >= d && (!mat || e.mat === mat)).reverse(); },
   prox(mat, T = this.todas()) { const t = Date.now(); return T.filter(e => e.k !== 'outro' && !e.est && e.fim > t && (!mat || e.mat === mat)); },
   marcar(id, estado, nota = '') { const e = this.E.find(e => e.id === id), a = Loja.get('aulas', id); if (!e && !a) return; Loja.por('aulas', { id, titulo: e?.titulo || a.titulo, ini: e?.ini || a.ini, mat: e ? this.tipo(e).mat : a.mat, estado, nota, em: Date.now() }); return () => a ? Loja.por('aulas', a) : Loja.tirar('aulas', id); },
@@ -2917,12 +2927,12 @@ const avisoAgenda = () => Aulas.fase === 'erro' ? `<p class="erro">${esc(Aulas.e
 
 // ---- blocos em outras telas ----
 function blocoAulas() {
-  if (!Aulas.viva || (window.Local && !Aulas.cf)) return ''; const cab = t => `<section class="bloco"><header><h2>Aulas</h2>${t}</header>`;
-  if (!Aulas.cf) return cab('') + `<p class="nada">Veja as próximas aulas do Google Agenda e quais ainda não viraram nota.</p><p class="acoes"><button class="bt leve" data-a="agenda-ligar">Ligar Google Agenda</button></p></section>`;
-  const T = Aulas.todas(), P = Aulas.pend('', T), X = Aulas.prox('', T).filter(e => faltam(isoDe(e.ini)) <= 1).slice(0, 3), L = [...X, ...P.slice(0, 3)], av = avisoAgenda();
-  return cab('<a href="#agenda">Ver agenda</a>') + (av || Aulas.falta() || (L.length ? `<ul class="agenda">${L.map(linhaAula).join('')}</ul>${P.length > 3 ? `<p class="ajuda">e mais ${P.length - 3} a fazer</p>` : ''}` : '<p class="nada">Nenhuma aula hoje ou amanhã, e nada a fazer.</p>')) + '</section>';
+  if (!Aulas.viva || (window.Local && !Aulas.cf)) return ''; const cab = t => `<section class="bloco"><header><h2>Próximas aulas</h2>${t}</header>`;
+  if (!Aulas.cf) return cab('') + `<p class="nada">Veja aqui as próximas aulas do seu Google Agenda.</p><p class="acoes"><button class="bt leve" data-a="agenda-ligar">Ligar Google Agenda</button></p></section>`;
+  const X = Aulas.prox(), av = avisoAgenda();
+  return cab('<a href="#agenda">Ver agenda</a>') + (av || Aulas.falta() || (X.length ? `<ul class="agenda">${X.slice(0, 5).map(linhaAula).join('')}</ul>` : '<p class="nada">Nada marcado nas próximas semanas.</p>')) + '</section>';
 }
-const blocoPendentes = mat => { const L = Aulas.viva && Aulas.cf ? Aulas.pend(mat) : []; return L.length ? `<section class="bloco"><header><h2>Aulas a fazer</h2><a href="#agenda">Ver agenda</a></header><ul class="agenda">${L.slice(0, 5).map(linhaAula).join('')}</ul>${L.length > 5 ? `<p class="ajuda">e mais ${L.length - 5}</p>` : ''}</section>` : ''; };
+const blocoProximas = mat => { const L = Aulas.viva && Aulas.cf ? Aulas.prox(mat) : []; return L.length ? `<section class="bloco"><header><h2>Próximas aulas</h2><a href="#agenda">Ver agenda</a></header><ul class="agenda">${L.slice(0, 3).map(linhaAula).join('')}</ul></section>` : ''; };
 // Na aba Aula: a qual aula da agenda o material pertence
 const campoAula = () => {
   const a = Aula; if (!Aulas.cf || !Aulas.E.length) return ''; if (!a.evQuis) a.ev = Aulas.sugere(a.mat); const T = Aulas.todas(), t = Date.now(), L = T.filter(e => e.k === 'aula' && !e.est && e.ini <= t && e.ini >= +dataLocal(Aulas.cf.desde) && (!a.mat || !e.mat || e.mat === a.mat) || e.id === a.ev).reverse().slice(0, 60);
@@ -2936,25 +2946,24 @@ document.addEventListener('change', e => {
 
 // ---- tela ----
 function tiraSemana(T) {
-  const seg = Aulas.semana(Aulas.sem), D = Array.from({ length: 7 }, (_, i) => { const d = new Date(seg); d.setDate(d.getDate() + i); return d; }), dom = D[6], mes = d => d.toLocaleDateString('pt-BR', { month: 'long' }), prim = new Date(seg), t = Date.now();
+  const seg = Aulas.semana(Aulas.sem), D = Array.from({ length: 7 }, (_, i) => { const d = new Date(seg); d.setDate(d.getDate() + i); return d; }), dom = D[6], mes = d => d.toLocaleDateString('pt-BR', { month: 'long' }), prim = new Date(seg);
   const prev = Aulas.semana(Aulas.sem - 1) + 7 * 24 * H1 > Aulas.de, depois = Aulas.semana(Aulas.sem + 1) < Aulas.ate;
   return `<div class="sem-topo"><h2>${prim.getDate()}${prim.getMonth() !== dom.getMonth() ? ' de ' + mes(prim) : ''} a ${dom.getDate()} de ${mes(dom)}</h2><span><button class="so" data-a="semana" data-n="-1" aria-label="Semana anterior"${prev ? '' : ' disabled'}>${ico('volta')}</button><button class="so vira" data-a="semana" data-n="1" aria-label="Próxima semana"${depois ? '' : ' disabled'}>${ico('volta')}</button></span></div>
-  <ol class="semana">${D.map(d => { const k = isoDe(d), L = [...T.filter(e => e.k !== 'outro' && isoDe(e.ini) === k).map(e => ({ ...e, h: e.dia ? '' : hora(e.ini), s: e.est || (e.k === 'prova' ? 'prova' : e.fim <= t && e.ini >= +dataLocal(Aulas.cf.desde) ? 'falta' : ''), a: 'aula-abrir', n: e.mat ? nomeMat(e.mat) : e.titulo })), ...Loja.lista('agenda').filter(x => x.data === k && !x.feito).map(x => ({ id: x.id, mat: x.mat, h: TIPOS_AG[x.tipo], s: 'prova', a: 'agenda-editar', n: x.titulo, titulo: x.titulo }))];
-    return `<li${k === hojeISO() ? ' class="hj" aria-current="date"' : ''}><span class="dia"><small>${diaDaSemana(d, 'short')}</small><b>${d.getDate()}</b></span><span class="pts" aria-hidden="true">${L.slice(0, 5).map(e => `<i class="${e.s}" style="--c:${cor(e.mat)}"></i>`).join('')}</span><span class="chs">${L.map(e => `<button class="${e.s}" style="--c:${cor(e.mat)}" data-a="${e.a}" data-id="${esc(e.id)}" title="${esc(e.titulo)}"><small>${esc(e.h)}${e.s === 'feita' ? ' feita' : e.s === 'falta' ? ' a fazer' : ''}</small><span>${ponto(e.mat)}${esc(e.n)}</span></button>`).join('')}</span><button class="abre-dia" data-a="agenda-dia" data-d="${k}" aria-label="Ver ${esc(porExtenso(+d))}, ${plural(L.length, 'item', 'itens')}"></button></li>`; }).join('')}</ol>`;
+  <ol class="semana">${D.map(d => { const k = isoDe(d), L = [...T.filter(e => e.k !== 'outro' && isoDe(e.ini) === k).map(e => ({ ...e, h: e.dia ? '' : hora(e.ini), s: e.est || (e.k === 'prova' ? 'prova' : ''), a: 'aula-abrir', n: e.mat ? nomeMat(e.mat) : e.titulo })), ...Loja.lista('agenda').filter(x => x.data === k && !x.feito).map(x => ({ id: x.id, mat: x.mat, h: TIPOS_AG[x.tipo], s: 'prova', a: 'agenda-editar', n: x.titulo, titulo: x.titulo }))];
+    return `<li${k === hojeISO() ? ' class="hj" aria-current="date"' : ''}><span class="dia"><small>${diaDaSemana(d, 'short')}</small><b>${d.getDate()}</b></span><span class="pts" aria-hidden="true">${L.slice(0, 5).map(e => `<i class="${e.s}" style="--c:${cor(e.mat)}"></i>`).join('')}</span><span class="chs">${L.map(e => `<button class="${e.s}" style="--c:${cor(e.mat)}" data-a="${e.a}" data-id="${esc(e.id)}" title="${esc(e.titulo)}"><small>${esc(e.h)}${e.s === 'feita' ? ' feita' : ''}</small><span>${ponto(e.mat)}${esc(e.n)}</span></button>`).join('')}</span><button class="abre-dia" data-a="agenda-dia" data-d="${k}" aria-label="Ver ${esc(porExtenso(+d))}, ${plural(L.length, 'item', 'itens')}"></button></li>`; }).join('')}</ol>`;
 }
 Telas.agenda = () => {
   const M = $('#main'), cf = Aulas.cf;
-  if (!cf) { M.innerHTML = `<section class="campo hoje aula"><div class="dentro"><div class="fala"><h1>Suas aulas do Google Agenda</h1><p>Veja a semana, as próximas aulas e quais já aconteceram e ainda não viraram nota. O caderno só lê: nada muda no seu Google Agenda.</p>${window.Local ? Local.pedeAgenda() : Drive.m ? '<p class="acoes"><button class="bt grande" data-a="agenda-ligar">Ligar Google Agenda</button></p>' : '<p class="ajuda">Para ligar, abra este caderno no claude.ai com a sua conta.</p>'}</div>
-    <div class="pilha" aria-hidden="true">${[['Qui', 1], ['Ter', 2], ['Seg', 0]].map(([d, c], i) => `<span class="ficha ${i < 2 ? 'tras t' + (2 - i) : 'frente'}" style="--c:var(--m${c})"><span class="aba">${d}</span>${i < 2 ? '' : '<span class="linhas">A aula aconteceu? Ela fica na lista até você anexar o material e a nota sair.</span>'}</span>`).join('')}</div></div></section><div class="pag">${blocoAgenda()}</div>`; return; }
-  const T = Aulas.todas(), P = Aulas.pend('', T), X = Aulas.prox('', T), px = X.find(e => e.k === 'aula' && e.ini > Date.now()), tem = T.some(e => e.k === 'aula'), av = Aulas.viva ? avisoAgenda() || Aulas.falta() : '<p class="nada">Abrindo a ligação com o Google Agenda…</p>';
-  const F = Loja.lista('aulas').filter(a => Aulas.estado(a.id)).sort((a, b) => b.ini - a.ini), vis = new Set(), O = T.filter(e => e.k === 'outro').sort((a, b) => Math.abs(a.ini - Date.now()) - Math.abs(b.ini - Date.now())).filter(e => { const k = Aulas.chave(e.titulo); return !vis.has(k) && vis.add(k); }), aberto = Object.fromEntries($$('details[id]', M).map(d => [d.id, d.open]));
+  if (!cf) { M.innerHTML = `<section class="campo hoje aula"><div class="dentro"><div class="fala"><h1>Suas aulas do Google Agenda</h1><p>Veja a semana e as próximas aulas. O caderno só lê: nada muda no seu Google Agenda.</p>${window.Local ? Local.pedeAgenda() : Drive.m ? '<p class="acoes"><button class="bt grande" data-a="agenda-ligar">Ligar Google Agenda</button></p>' : '<p class="ajuda">Para ligar, abra este caderno no claude.ai com a sua conta.</p>'}</div>
+    <div class="pilha" aria-hidden="true">${[['Qui', 1], ['Ter', 2], ['Seg', 0]].map(([d, c], i) => `<span class="ficha ${i < 2 ? 'tras t' + (2 - i) : 'frente'}" style="--c:var(--m${c})"><span class="aba">${d}</span>${i < 2 ? '' : '<span class="linhas">A próxima aula aparece aqui, com a hora e a sala.</span>'}</span>`).join('')}</div></div></section><div class="pag">${blocoAgenda()}</div>`; return; }
+  const T = Aulas.todas(), X = Aulas.prox('', T), px = X.find(e => e.k === 'aula' && e.ini > Date.now()), tem = T.some(e => e.k === 'aula'), av = Aulas.viva ? avisoAgenda() || Aulas.falta() : '<p class="nada">Abrindo a ligação com o Google Agenda…</p>';
+  const vis = new Set(), O = T.filter(e => e.k === 'outro').sort((a, b) => Math.abs(a.ini - Date.now()) - Math.abs(b.ini - Date.now())).filter(e => { const k = Aulas.chave(e.titulo); return !vis.has(k) && vis.add(k); }), aberto = Object.fromEntries($$('details[id]', M).map(d => [d.id, d.open]));
   const cand = av ? [] : Aulas.candidatas(), convite = cand.length && !cf.matOk ? `<div class="convite"><p><b>${plural(cand.length, 'evento se repete e pode ser matéria', 'eventos se repetem e podem ser matérias')}.</b> Marque quais são da faculdade e o caderno cria todas de uma vez.</p><p class="acoes"><button class="bt" data-a="agenda-materias">Escolher matérias</button><button class="bt leve" data-a="agenda-mat-nao">Agora não</button></p></div>` : '';
-  const h1 = av ? 'Agenda' : P.length ? `${plural(P.length, 'aula', 'aulas')} a fazer` : tem ? 'Aulas em dia' : 'Nenhuma aula encontrada';
+  const h1 = av || tem ? 'Agenda' : 'Nenhuma aula encontrada';
   const sub = av ? '' : !tem ? (T.length ? 'Li sua agenda, mas nenhum evento tem o nome de uma matéria. Em “Outros eventos”, diga quais são aulas.' : 'Não há eventos nas agendas escolhidas neste período.') : px ? `Próxima: ${esc(px.mat ? nomeMat(px.mat) : px.titulo)}, ${quandoAula(px)} às ${hora(px.ini)}${px.onde ? ', ' + esc(px.onde.slice(0, 60)) : ''}.` : 'Nenhuma aula marcada nas próximas semanas.';
   M.innerHTML = `<section class="campo agd"><div class="dentro"><header><div><h1>${h1}</h1>${sub ? `<p>${sub}</p>` : ''}${window.Local && !av ? `<p class="lida">${Aulas.lida()}</p>` : ''}</div><div class="acoes">${window.Local ? Local.online('agenda', 'Abrir online', 'bt claro') : `<button class="bt claro" data-a="agenda-ler"${Aulas.fase === 'lendo' ? ' disabled' : ''}>${Aulas.fase === 'lendo' ? 'Lendo…' : 'Atualizar'}</button><button class="bt claro" data-a="agenda-ligar">Ajustar</button>`}</div></header>${tiraSemana(T)}</div></section>
-  <div class="pag colunas"><div><section class="bloco"><header><h2>A fazer</h2></header>${convite}${av || (P.length ? `<ul class="agenda">${P.slice(0, Aulas.n).map(linhaAula).join('')}</ul>${P.length > Aulas.n ? `<button class="bt leve" data-a="agenda-mais">Mostrar mais ${Math.min(20, P.length - Aulas.n)}</button>` : ''}` : '<p class="nada">Quando uma aula termina, ela aparece aqui até virar nota.</p>')}${Aulas.parte ? `<p class="erro">${esc(Aulas.parte)}</p>` : ''}</section>
-    ${F.length ? `<details id="d-feitas"${aberto['d-feitas'] ? ' open' : ''}><summary>Feitas <span>${F.length}</span></summary><ul class="agenda">${F.slice(0, 60).map(a => `<li><button class="quando" data-a="aula-abrir" data-id="${esc(a.id)}" aria-label="Abrir ${esc(a.titulo)}"><b>${new Date(a.ini).getDate()}</b><small>${new Date(a.ini).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</small></button><div><b>${esc(a.titulo)}</b><small>${ponto(a.mat)}${a.estado === 'pulada' ? 'Deixada de lado' : esc(nomeMat(a.mat))}</small></div>${a.nota ? `<a class="bt leve" href="#nota-${esc(a.nota)}">Nota</a>` : ''}</li>`).join('')}</ul></details>` : ''}</div>
-    <div><section class="bloco"><header><h2>Próximas</h2></header>${X.length ? `<ul class="agenda">${X.slice(0, 8).map(linhaAula).join('')}</ul>${X.length > 8 ? `<p class="ajuda">e mais ${X.length - 8} depois dessas</p>` : ''}` : '<p class="nada">Nada marcado nas próximas semanas.</p>'}</section>${blocoAgenda()}
+  <div class="pag colunas"><div><section class="bloco"><header><h2>Próximas aulas</h2></header>${convite}${av || (X.length ? `<ul class="agenda">${X.slice(0, Aulas.n).map(linhaAula).join('')}</ul>${X.length > Aulas.n ? `<button class="bt leve" data-a="agenda-mais">Mostrar mais ${Math.min(12, X.length - Aulas.n)}</button>` : ''}` : '<p class="nada">Nada marcado nas próximas semanas.</p>')}${Aulas.parte ? `<p class="erro">${esc(Aulas.parte)}</p>` : ''}</section></div>
+    <div>${blocoAgenda()}
     ${O.length ? `<details id="d-outros"${aberto['d-outros'] ?? !tem ? ' open' : ''}><summary>Outros eventos <span>${O.length}</span></summary><p class="ajuda">Se algum for aula, diga a matéria. Vale para todos com o mesmo nome.</p>${cand.length ? '<p class="acoes"><button class="bt leve" data-a="agenda-materias">Criar matérias da agenda</button></p>' : ''}<ul class="agenda">${O.slice(0, 40).map(e => `<li><button class="quando" data-a="aula-abrir" data-id="${esc(e.id)}" aria-label="Abrir ${esc(e.titulo)}"><b>${new Date(e.ini).getDate()}</b><small>${new Date(e.ini).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</small></button><div><b>${esc(e.titulo)}</b><small>${diaDaSemana(e.ini)}, ${horario(e)}</small></div><button class="bt leve" data-a="aula-abrir" data-id="${esc(e.id)}" aria-label="Dizer que ${esc(e.titulo)} é aula">É aula</button></li>`).join('')}</ul></details>` : ''}</div></div>`;
 };
 // Link do aplicativo instalado: abre a aba Aula já com esta aula escolhida
@@ -2965,7 +2974,7 @@ A['agenda-dia'] = el => {
   Dlg.abrir(`${topoDlg(esc(d[0].toUpperCase() + d.slice(1)))}<div class="aj">${T.length + G.length ? `<ul class="agenda">${T.map(linhaAula).join('')}${G.map(linhaAgenda).join('')}</ul>` : '<p class="nada">Nada marcado neste dia.</p>'}</div>`);
 };
 A['semana'] = el => { Aulas.sem += +el.dataset.n; const n = el.dataset.n; Telas.agenda(); $(`[data-a=semana][data-n="${n}"]:not(:disabled)`)?.focus(); };
-A['agenda-mais'] = () => { Aulas.n += 20; Telas.agenda(); };
+A['agenda-mais'] = () => { Aulas.n += 12; Telas.agenda(); };
 A['agenda-ler'] = () => Aulas.carregar(true);
 
 // ---- ligar e ajustar ----
@@ -2975,7 +2984,7 @@ A['agenda-ligar'] = async () => {
   const x = $('#ga'); if (!x) return; const tem = cf?.cals ? new Set(cf.cals.map(c => c.id)) : new Set(L.filter((c, i) => c.pri || /facul|aula|univers|curso|semestre|turma|periodo/.test(semAcento(c.nome))).map(c => c.id)); if (!tem.size) tem.add(L[0].id);
   x.innerHTML = `<form id="f-ga"><fieldset class="ops"><legend>Agendas com as suas aulas</legend>${L.map((c, i) => `<label class="ck"><input type="checkbox" name="cal" value="${i}"${tem.has(c.id) ? ' checked' : ''}><span>${esc(c.nome)}</span></label>`).join('')}</fieldset>
     <fieldset class="ops"><legend>O que conta como aula</legend><label class="ck"><input type="radio" name="tudo" value=""${cf?.tudo ? '' : ' checked'}><span>Eventos com o nome de uma matéria ou a palavra “aula”</span></label><label class="ck"><input type="radio" name="tudo" value="1"${cf?.tudo ? ' checked' : ''}><span>Tudo nas agendas marcadas</span></label></fieldset>
-    <label>Contar aulas desde<input type="date" id="ga-desde" required max="${hojeISO()}" value="${esc(cf?.desde || hojeISO(-7))}"></label><p class="ajuda">As aulas a partir desse dia entram na lista “A fazer”.</p><p class="erro" id="ga-erro" role="alert"></p>
+    <label>Ler aulas desde<input type="date" id="ga-desde" required max="${hojeISO()}" value="${esc(cf?.desde || hojeISO(-7))}"></label><p class="ajuda">As aulas a partir desse dia aparecem na semana e podem ser ligadas a uma nota.</p><p class="erro" id="ga-erro" role="alert"></p>
     <footer>${cf ? '<button type="button" class="bt risco" data-a="agenda-desligar">Desligar</button>' : ''}<button class="bt">Salvar</button></footer></form>`;
   $('#f-ga').onsubmit = e => { e.preventDefault(); const cals = $$('[name=cal]:checked', e.target).map(i => L[+i.value]).map(({ id, nome }) => ({ id, nome })); if (!cals.length) { $('#ga-erro').textContent = 'Marque pelo menos uma agenda.'; return; } Aulas.guardar({ cals, tudo: !!e.target.elements.tudo.value, desde: $('#ga-desde').value }); Dlg.fechar(); Aulas.sem = 0; if (rota.nome !== 'agenda') ir('agenda'); Aulas.carregar(true); };
 };
@@ -3004,15 +3013,217 @@ A['aula-abrir'] = el => {
   const id = el.dataset.id, g = Loja.get('aulas', id), v = Aulas.todas().find(e => e.id === id), e = v || (g && { ...g, k: 'aula', est: Aulas.estado(id), fim: g.ini, velha: true }); if (!e) return; const outro = e.k === 'outro', N = Loja.lista('notas').filter(n => !e.mat || n.mat === e.mat).sort((a, b) => b.mod - a.mod).slice(0, 60), nota = g?.nota && Loja.get('notas', g.nota);
   Dlg.abrir(`${topoDlg(esc(e.titulo))}<div class="aj umaula"><p>${esc(porExtenso(e.ini))}${e.velha ? '' : ', ' + horario(e)}${e.onde ? `. ${esc(e.onde)}` : ''}.${e.url ? ` <a href="${esc(e.url)}" target="_blank" rel="noopener">Ver no Google Agenda</a>` : ''}</p>
     ${e.velha ? '' : `<label>${outro ? 'É aula de qual matéria?' : 'Matéria'}<select id="ev-mat">${opcoesMat(e.mat, 'Escolha a matéria')}</select></label><p class="ajuda">Vale para todos os eventos com esse nome.</p>`}
-    ${e.est ? `<p>${e.est === 'feita' ? 'Está marcada como feita.' : 'Você deixou esta aula de lado.'}</p><p class="acoes">${nota ? `<a class="bt" href="#nota-${esc(nota.id)}" data-fecha>Abrir nota</a>` : ''}<button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="">Voltar para a fazer</button></p>`
-    : outro || e.k === 'prova' ? (e.k === 'prova' ? `<p class="acoes"><button class="bt leve" data-a="aula-nao" data-id="${esc(id)}">Não é da faculdade</button></p>` : '') : `<p class="acoes">${e.ini <= Date.now() ? anexarAula(e, 'bt', 'Anexar material') : ''}<button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="feita">Já está feita</button><button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="pulada">Deixar de lado</button><button class="bt leve" data-a="aula-nao" data-id="${esc(id)}">Não é aula</button></p>
+    ${e.est ? `<p>${e.est === 'feita' ? 'Está marcada como feita.' : 'Você escondeu esta aula da lista.'}</p><p class="acoes">${nota ? `<a class="bt" href="#nota-${esc(nota.id)}" data-fecha>Abrir nota</a>` : ''}<button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="">${e.est === 'feita' ? 'Desmarcar' : 'Voltar a mostrar'}</button></p>`
+    : outro || e.k === 'prova' ? (e.k === 'prova' ? `<p class="acoes"><button class="bt leve" data-a="aula-nao" data-id="${esc(id)}">Não é da faculdade</button></p>` : '') : `<p class="acoes">${e.ini <= Date.now() ? anexarAula(e, 'bt', 'Anexar material') : ''}${e.fim <= Date.now() ? `<button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="feita">Já está feita</button>` : `<button class="bt leve" data-a="aula-estado" data-id="${esc(id)}" data-e="pulada">Esconder da lista</button>`}<button class="bt leve" data-a="aula-nao" data-id="${esc(id)}">Não é aula</button></p>
       ${N.length && e.ini <= Date.now() ? `<label>Já tem uma nota desta aula?<select id="ev-nota"><option value="">Escolha a nota</option>${N.map(n => `<option value="${esc(n.id)}">${esc((n.titulo || 'Sem título').slice(0, 80))}</option>`).join('')}</select></label>` : ''}`}</div>`);
   const m = $('#ev-mat'), s = $('#ev-nota'), f = $('#dlg [data-fecha]'); if (f) f.onclick = () => Dlg.fechar();
   if (m) m.onchange = () => { const volta = Aulas.regra(e.titulo, m.value), nm = m.value; Dlg.fechar(); aviso(nm ? `“${e.titulo.slice(0, 40)}” agora é de ${nomeMat(nm)}.` : 'Matéria tirada.', 'Desfazer', volta); };
   if (s) s.onchange = () => { if (!s.value) return; const volta = Aulas.marcar(id, 'feita', s.value); Dlg.fechar(); aviso('Aula ligada à nota.', 'Desfazer', volta); };
 };
-A['aula-estado'] = el => { const { id, e } = el.dataset, a = Loja.get('aulas', id); Dlg.fechar(); if (!e) { Loja.tirar('aulas', id); aviso('A aula voltou para a fazer.', 'Desfazer', () => Loja.por('aulas', a)); return; } const volta = Aulas.marcar(id, e); aviso(e === 'feita' ? 'Aula feita.' : 'Aula deixada de lado.', 'Desfazer', volta); };
+A['aula-estado'] = el => { const { id, e } = el.dataset, a = Loja.get('aulas', id); Dlg.fechar(); if (!e) { Loja.tirar('aulas', id); aviso(a?.estado === 'pulada' ? 'A aula voltou para a lista.' : 'Marca tirada.', 'Desfazer', () => Loja.por('aulas', a)); return; } const volta = Aulas.marcar(id, e); aviso(e === 'feita' ? 'Aula feita.' : 'Aula escondida da lista.', 'Desfazer', volta); };
 A['aula-nao'] = el => { const e = Aulas.E.find(e => e.id === el.dataset.id); Dlg.fechar(); if (!e) return; const volta = Aulas.regra(e.titulo, 'nao'); aviso(`“${e.titulo.slice(0, 40)}” saiu das aulas.`, 'Desfazer', volta); };
+
+</script>
+<script>
+/* A planilha que fica à vista em Hoje. Só mostra: quem muda a planilha é o Google Planilhas ou o Excel.
+   conf/planilha = {p: {nome, id, mime, url, mod, em, z}}. id existe quando ela veio do Google Drive, e aí o caderno online a lê de novo sozinho; mod é a data de lá.
+   z = as abas em JSON, comprimidas e em base64: [{n: nome, h: linhas de cabeçalho, L: [linhas], corta}]. Tudo fica em um campo só (p), para dois aparelhos nunca juntarem metade de uma com metade de outra.
+   Uma linha é uma lista de células: '' vazia, 'texto', ou ['texto', {n: número, b: negrito, d: 'aaaa-mm-dd', s: colunas mescladas}]. */
+const GSHEET = 'application/vnd.google-apps.spreadsheet', XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const Planilha = {
+  TETO: 120000, aba: '', z: '', abas: null, el: null, fase: '', quer: false, visto: 0, erro: '',
+  falha: m => Object.assign(new Error(m), { nosso: true }),
+  get p() { const p = Loja.get('conf', 'planilha')?.p; return p && typeof p.z === 'string' && typeof p.nome === 'string' ? p : null; },
+
+  // ---- ler o arquivo ----
+  async ler(b, nome) {
+    if (b[0] === 0xd0 && b[1] === 0xcf) throw this.falha('Este é um arquivo .xls antigo ou com senha. Salve como .xlsx e tente de novo.');
+    let A; if (b[0] === 0x50 && b[1] === 0x4b) A = await this.xlsx(b); else if (/\.(csv|tsv|txt)$/i.test(nome)) A = [this.csv(b)]; else throw this.falha('Escolha uma planilha .xlsx ou .csv.');
+    A = A.map(a => this.aparar(a)).filter(a => a.L.length); if (!A.length) throw this.falha('Esta planilha está vazia.'); return A;
+  },
+  coluna: s => { let n = 0; for (const c of s) { const k = c.charCodeAt(0); if (k < 65 || k > 90) break; n = n * 26 + k - 64; } return n - 1; },
+  async xlsx(b) {
+    const z = await Ler.zip(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)), T = (e, n) => [...(e?.getElementsByTagNameNS('*', n) || [])], wb = await z.xml('xl/workbook.xml'); if (!wb) throw this.falha('Este arquivo não é uma planilha.');
+    const rid = e => [...e.attributes].find(a => a.localName === 'id' && a.name !== 'id')?.value, rel = new Map(T(await z.xml('xl/_rels/workbook.xml.rels'), 'Relationship').map(r => [r.getAttribute('Id'), (r.getAttribute('Target') || '').replace(/^\/?(xl\/)?/, '')]));
+    const junta = e => T(e, 't').filter(t => t.parentElement.localName !== 'rPh').map(t => t.textContent).join(''), S = T(await z.xml('xl/sharedStrings.xml'), 'si').map(junta), est = await z.xml('xl/styles.xml');
+    const cod = new Map(T(est, 'numFmt').map(f => [f.getAttribute('numFmtId'), f.getAttribute('formatCode') || ''])), neg = T(T(est, 'fonts')[0], 'font').map(f => T(f, 'b').some(x => x.getAttribute('val') !== '0'));
+    const F = T(T(est, 'cellXfs')[0], 'xf').map(x => { const n = x.getAttribute('numFmtId') || '0'; return { f: cod.get(n) ?? this.PRONTOS[n] ?? '', b: !!neg[+x.getAttribute('fontId')] }; }), d1904 = /^(1|true)$/.test(T(wb, 'workbookPr')[0]?.getAttribute('date1904') || ''), R = [];
+    for (const s of T(wb, 'sheet')) {
+      if (/hidden/i.test(s.getAttribute('state') || '')) continue; const alvo = rel.get(rid(s)), x = alvo && await z.xml('xl/' + alvo); if (!x) continue;
+      const fora = new Set(); for (const c of T(x, 'col')) if (c.getAttribute('hidden') === '1') for (let i = +c.getAttribute('min') - 1; i < Math.min(+c.getAttribute('max'), 200); i++) fora.add(i);
+      const une = new Map(); for (const m of T(x, 'mergeCell')) { const [a, f] = (m.getAttribute('ref') || '').split(':'); if (f) { const c = this.coluna(a), q = this.coluna(f); let n = 0; for (let i = c; i <= q; i++) if (!fora.has(i)) n++; if (n > 1) une.set(a, n); } }
+      const L = [], h = Math.round(+T(x, 'pane').find(p => /frozen/i.test(p.getAttribute('state') || ''))?.getAttribute('ySplit') || 0); let antes = 0, cab = 0;
+      for (const r of T(x, 'row')) {
+        const n = +r.getAttribute('r') || antes + 1; if (n > 20000) break; if (r.getAttribute('hidden') === '1') { antes = n; continue; } while (++antes < n) L.push([]); antes = n; const lin = []; let k = -1;
+        for (const c of T(r, 'c')) {
+          const onde = c.getAttribute('r') || ''; k = onde ? this.coluna(onde) : k + 1; if (k > 199 || fora.has(k)) continue; const e = F[+c.getAttribute('s') || 0] || { f: '' }, t = c.getAttribute('t'), v = T(c, 'v')[0]?.textContent; let txt = '', o = {};
+          if (t === 's') txt = S[+v] ?? ''; else if (t === 'inlineStr') txt = junta(c); else if (t === 'str') txt = v || ''; else if (t === 'b') txt = v === '1' ? 'Sim' : 'Não'; else if (t === 'e') txt = v || ''; else if (v) { const N = +v + (d1904 && this.ehData(e.f) ? 1462 : 0); txt = this.escreve(N, e.f); if (this.ehData(e.f)) { if (N > 20000 && N < 80000) o.d = this.iso(N); } else o.n = 1; }
+          txt = String(txt).replace(/\r/g, '').trim().slice(0, 3000); if (!txt) continue; if (e.b) o.b = 1; if (une.has(onde)) o.s = une.get(onde); let p = 0; for (const f of fora) if (f < k) p++; while (lin.length < k - p) lin.push(''); lin[k - p] = Object.keys(o).length ? [txt, o] : txt;
+        }
+        L.push(lin); if (n <= h) cab = L.length;
+      }
+      R.push({ n: String(s.getAttribute('name') || 'Aba').slice(0, 80), h: cab, L });
+    }
+    return R;
+  },
+  csv(b) {
+    let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { t = new TextDecoder('windows-1252').decode(b); } t = t.replace(/^\uFEFF/, '');
+    const l1 = t.slice(0, (t + '\n').indexOf('\n')), sep = ['\t', ';', ','].map(s => [s, l1.split(s).length]).sort((a, b) => b[1] - a[1])[0][0], L = [[]]; let c = '', asp = false; const poe = () => { c = c.trim().slice(0, 3000); const d = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(c) || null; L.at(-1).push(d ? [c, { d: `${d[3]}-${d[2].padStart(2, '0')}-${d[1].padStart(2, '0')}` }] : /^-?(R\$ ?)?\d[\d.]*(,\d+)?%?$/.test(c) ? [c, { n: 1 }] : c); c = ''; };
+    for (let i = 0; i < t.length; i++) { const x = t[i]; if (asp) { if (x === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else asp = false; } else c += x; } else if (x === '"' && !c.trim()) { asp = true; c = ''; } else if (x === sep) poe(); else if (x === '\n') { poe(); L.push([]); } else if (x !== '\r') c += x; }
+    if (c || L.at(-1).length) poe(); return { n: 'Planilha', h: 1, L };
+  },
+  txt: c => Array.isArray(c) ? c[0] : c || '',
+  // Tira linhas e colunas vazias que sobram, e mais de uma linha vazia seguida
+  aparar(a) {
+    const cheia = l => l.some(c => this.txt(c)); let L = a.L.slice(0, 20000), h = a.h, R = []; L.forEach((l, i) => { if (cheia(l) || (R.length && R.at(-1).length)) R.push(cheia(l) ? l : []); else if (i < a.h) h--; }); while (R.length && !R.at(-1).length) R.pop();
+    const usa = new Set(); R.forEach(l => l.forEach((c, i) => { if (this.txt(c)) for (let k = 0; k < (c[1]?.s || 1); k++) usa.add(i + k); })); const C = [...usa].filter(i => R.some(l => this.txt(l[i]))).sort((x, y) => x - y).slice(0, 60);
+    R = R.map(l => { const n = C.map(i => { const c = l[i] || ''; if (!c[1]?.s) return c; const s = C.filter(k => k >= i && k < i + c[1].s).length, { s: _, ...o } = c[1]; return [c[0], s > 1 ? { ...o, s } : o]; }); while (n.length && !n.at(-1)) n.pop(); return n; });
+    // Sem linha congelada, a primeira vale como cabeçalho quando é toda de texto
+    if (!h && R.length > 2 && R[0].length > 1 && R[0].filter(c => this.txt(c)).length >= R[1].length - 1 && R[0].every(c => !c[1]?.n && !c[1]?.d && !c[1]?.s)) h = 1; return { n: a.n, h: Math.min(h, R.length), L: R };
+  },
+
+  // ---- números e datas como a planilha mostra ----
+  PRONTOS: { 1: '0', 2: '0.00', 3: '#,##0', 4: '#,##0.00', 5: '"R$" #,##0', 6: '"R$" #,##0', 7: '"R$" #,##0.00', 8: '"R$" #,##0.00', 9: '0%', 10: '0.00%', 14: 'dd/mm/yyyy', 15: 'd-mmm-yy', 16: 'd-mmm', 17: 'mmm-yy', 18: 'h:mm', 19: 'h:mm:ss', 20: 'h:mm', 21: 'h:mm:ss', 22: 'dd/mm/yyyy h:mm', 37: '#,##0', 38: '#,##0', 39: '#,##0.00', 40: '#,##0.00', 42: '"R$" #,##0', 44: '"R$" #,##0.00', 45: 'mm:ss', 46: '[h]:mm:ss', 47: 'mm:ss' },
+  limpo: f => f.split(';')[0].replace(/\[\$([^\]-]*)[^\]]*\]/g, '"$1"').replace(/\[(?!h+\]|m+\]|s+\])[^\]]*\]/gi, '').replace(/[_*]./g, ''),
+  ehData(f) { return !!f && /[dyhs]|m{2,}|\bm\b/i.test(this.limpo(f).replace(/"[^"]*"|\\./g, '').replace(/general/gi, '')); },
+  iso: n => new Date(Math.round((Math.floor(n) - 25569) * 864e5)).toISOString().slice(0, 10),
+  escreve(v, f) {
+    if (!Number.isFinite(v)) return ''; const br = (x, o) => x.toLocaleString('pt-BR', { useGrouping: false, ...o }); if (!f || /^(general|@)$/i.test(f)) return br(v, { maximumFractionDigits: 2 }); const g = this.limpo(f);
+    if (this.ehData(f)) {
+      const d = new Date(Math.round((v - 25569) * 86400) * 1000), nome = o => d.toLocaleDateString('pt-BR', { timeZone: 'UTC', ...o }).replace('.', ''), dd = (n, k) => String(n).padStart(k > 1 ? 2 : 1, '0'), X = g.match(/"[^"]*"|\\.|\[h+\]|AM\/PM|A\/P|y+|m+|d+|h+|s+|[^]/gi) || [], pm = X.some(x => /^a(m\/pm|\/p)$/i.test(x));
+      return X.map((x, i) => {
+        const k = x.length, l = x[0].toLowerCase(); if (x[0] === '"') return x.slice(1, -1); if (x[0] === '\\') return x[1]; if (/^\[h/i.test(x)) return String(Math.floor(v * 24 + 1e-9)); if (/^a(m\/pm|\/p)$/i.test(x)) return d.getUTCHours() < 12 ? 'AM' : 'PM'; if (!/[ymdhs]/i.test(l)) return x;
+        if (l === 'y') return k > 2 ? String(d.getUTCFullYear()) : dd(d.getUTCFullYear() % 100, 2); if (l === 'd') return k > 2 ? nome({ weekday: k > 3 ? 'long' : 'short' }) : dd(d.getUTCDate(), k); if (l === 'h') return dd(pm ? d.getUTCHours() % 12 || 12 : d.getUTCHours(), k); if (l === 's') return dd(d.getUTCSeconds(), k);
+        const ant = X.slice(0, i).reverse().find(y => /^\[?[ymdhs]/i.test(y)) || '', dep = X.slice(i + 1).find(y => /^[ymdhs]/i.test(y)) || ''; return k < 3 && (/^\[?h/i.test(ant) || /^s/i.test(dep)) ? dd(d.getUTCMinutes(), k) : k > 2 ? nome({ month: k > 3 ? 'long' : 'short' }) : dd(d.getUTCMonth() + 1, k);
+      }).join('').trim();
+    }
+    const fx = g.replace(/"[^"]*"|\\./g, ''), m = /[0#?][0#?,]*(?:\.([0#?]+))?/.exec(fx); if (!m) return br(v, { maximumFractionDigits: 2 }); const pc = fx.includes('%'), casas = m[1] || '', num = br(Math.abs(pc ? v * 100 : v), { useGrouping: /[0#],[0#]/.test(m[0]), minimumFractionDigits: casas.replace(/[^0]/g, '').length, maximumFractionDigits: casas.length }), lit = s => s.replace(/"([^"]*)"/g, '$1').replace(/\\(.)/g, '$1').replace(/[()#?0]/g, ''), i = g.search(/[0#?]/), j = g.search(/[0#?][^0#?]*$/) + 1;
+    return ((v < 0 && /[1-9]/.test(num) ? '-' : '') + lit(g.slice(0, i)) + num + lit(g.slice(j))).replace(/\s+/g, ' ').trim();
+  },
+
+  // ---- guardar ----
+  async passa(b, F) { if (!('DecompressionStream' in window)) throw this.falha('Este navegador é antigo demais para abrir planilhas. Atualize o Chrome.'); return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new F('deflate-raw'))).arrayBuffer()); },
+  async fecha(A) { const u = await this.passa(new TextEncoder().encode(JSON.stringify(A)), CompressionStream); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); },
+  async abre(z) { const A = JSON.parse(new TextDecoder().decode(await this.passa(Uint8Array.from(atob(z), c => c.charCodeAt(0)), DecompressionStream))); return (Array.isArray(A) ? A : []).filter(a => a && typeof a.n === 'string' && Array.isArray(a.L)); },
+  // Grande demais para caber no caderno: a aba mais comprida perde o fim, e a tela avisa
+  async cabe(A) { for (;;) { const z = await this.fecha(A); if (z.length <= this.TETO) return z; const m = A.reduce((x, a) => a.L.length > x.L.length ? a : x); if (m.L.length < 8) throw this.falha('Esta planilha é grande demais para ficar no caderno.'); A = A.map(a => a === m ? { ...a, L: a.L.slice(0, Math.ceil(a.L.length * .6)), corta: 1 } : a); } },
+  async guarda(b, nome, o = {}) {
+    const z = await this.cabe(await this.ler(b, nome)), p = this.p, n = { nome: nome.replace(/\.(xlsx|csv|tsv|txt)$/i, '').slice(0, 120), id: '', mime: '', url: '', mod: 0, ...o, em: Date.now(), z };
+    if (p && p.id === n.id && p.z === z && p.nome === n.nome && p.mod === n.mod && isoDe(p.em) === hojeISO()) return false; Loja.por('conf', { id: 'planilha', p: n }); return true;
+  },
+  async doArquivo(f) { if (f.size > 25e6) throw this.falha('Este arquivo é grande demais. O limite é 25 MB.'); return this.guarda(new Uint8Array(await f.arrayBuffer()), f.name); },
+  async doDrive(f) { const g = f.mimeType === GSHEET, b = await Drive.baixar(f.id, g && XLSX), nome = String(f.title || 'Planilha'); return this.guarda(b, g || f.mimeType === XLSX ? nome.replace(/\.xlsx$/i, '') + '.xlsx' : /\.(csv|tsv|txt)$/i.test(nome) ? nome : nome + '.csv', { id: f.id, mime: f.mimeType, url: linkSeguro(f.viewUrl), mod: Date.parse(f.modifiedTime) || 0 }); },
+  // O caderno online confere a planilha do Drive ao abrir e de tempos em tempos. Contas com a data de hoje mudam sem ninguém mexer nela, então uma vez por dia ela é lida de qualquer jeito
+  async anda(forca) {
+    const p = this.p; if (!p?.id || !Drive.m || this.fase || (!forca && Date.now() - this.visto < 6e5)) return; this.visto = Date.now(); this.fase = 'lendo'; this.erro = '';
+    try { const { p: m } = await Drive.chama('get_file_metadata', { fileId: p.id }), mod = Date.parse(m.modifiedTime) || 0; if (forca || !mod || mod !== p.mod || isoDe(p.em) !== hojeISO()) { const novo = await this.doDrive({ id: p.id, mimeType: m.mimeType || p.mime, title: m.title || p.nome, viewUrl: m.viewUrl || p.url, modifiedTime: m.modifiedTime }); if (forca) aviso(novo ? 'Planilha atualizada.' : 'A planilha já está igual à do Google.'); } }
+    catch (e) { this.erro = Drive.msg(e); if (forca) aviso(this.erro); } finally { this.fase = ''; }
+  },
+
+  // ---- mostrar ----
+  dataDe(l) {
+    for (const c of l.slice(0, 6)) { if (c?.[1]?.d) return c[1].d; const m = Array.isArray(c) || typeof c === 'string' ? /(?:^|[^\d/])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d/])/.exec(this.txt(c).slice(0, 60)) : null; if (!m || +m[2] < 1 || +m[2] > 12 || +m[1] < 1 || +m[1] > 31) continue; const h = dataLocal(hojeISO()), faz = a => new Date(a, +m[2] - 1, +m[1]); if (m[3]) return isoDe(+faz(+m[3] < 100 ? 2000 + +m[3] : +m[3])); return isoDe(+[-1, 0, 1].map(k => faz(h.getFullYear() + k)).sort((a, b) => Math.abs(a - h) - Math.abs(b - h))[0]); }
+    return '';
+  },
+  // Um cronograma tem datas em ordem, uma linha depois da outra. Devolve a data de cada linha, ou nada
+  dias(a) {
+    const D = a.L.map((l, i) => i < a.h ? '' : this.dataDe(l)), V = D.filter(Boolean); if (V.length < 3 || new Set(V).size < 2 || V.filter((d, i) => !i || d >= V[i - 1]).length < V.length * .9) return null; let u = ''; return D.map((d, i) => i < a.h ? '' : u = d || (a.L[i].length ? u : ''));
+  },
+  alvo(D) { const h = hojeISO(); let i = D.indexOf(h); if (i < 0) i = D.findIndex(d => d > h); if (i < 0) { const u = D.filter(Boolean).at(-1); i = D.indexOf(u); } return i; },
+  // Linha que é só o título do dia: uma célula sozinha, ou a data e o título. Devolve o texto dela
+  titulo(a, l, i, n) {
+    if (i < a.h) return ''; const C = l.filter(c => this.txt(c)), so = C.length === 1 && C[0], par = C.length === 2 && C.some(c => c[1]?.d) && C.find(c => !c[1]?.d && !c[1]?.n && /\d{1,2}\/\d{1,2}/.test(this.txt(c)));
+    // Título do dia com alguma marca ao lado, como “Feito”: a marca vai junto
+    const sem = C.length < 4 && C.find(c => /^\s*(segunda|terca|quarta|quinta|sexta|sabado|domingo)\b.*\d{1,2}\/\d{1,2}/.test(semAcento(this.txt(c)))); if (sem) return [this.txt(sem), ...C.filter(c => c !== sem && !c[1]?.d).map(c => this.txt(c))].join(' · ');
+    return par ? this.txt(par) : so && (so[1]?.s > 2 || so[1]?.b || (n > 3 && !so[1]?.n)) ? this.txt(so) : '';
+  },
+  // Colunas que só repetem a data ou o dia da semana que já está no título: no quadro pequeno elas não aparecem
+  repetem(a, D, T) {
+    const R = new Set(); if (!D || T.filter(Boolean).length < 3) return R; const n = Math.max(...a.L.map(l => l.length)); let t = ''; const V = Array.from({ length: n }, () => [0, 0]);
+    for (const [i, l] of a.L.entries()) { if (T[i]) { t = semAcento(T[i]); continue; } if (i < a.h || !t) continue; if (l.some(c => c[1]?.s)) return R; l.forEach((c, k) => { const x = semAcento(this.txt(c)); if (!x) return; V[k][0]++; if (c[1]?.d ? c[1].d === D[i] : /^(seg|ter|qua|qui|sex|sab|dom)/.test(x) && t.startsWith(x.slice(0, 3)) && x.length < 14) V[k][1]++; }); }
+    V.forEach(([q, r], k) => { if (q > 2 && r >= q * .95) R.add(k); }); return R;
+  },
+  tabela(a, nome, cheia) {
+    const D = this.dias(a), h = hojeISO(), todas = Math.max(1, ...a.L.map(l => l.reduce((s, c) => s + (c[1]?.s || 1), 0))), T = a.L.map((l, i) => this.titulo(a, l, i, todas)), fora = cheia ? new Set() : this.repetem(a, D, T), C = Array.from({ length: todas }, (_, i) => i).filter(i => !fora.has(i)), n = C.length, fixo = a.h && a.h < 3 ? a.h : 0, cx = document.createElement('div');
+    // Os textos mais compridos e as palavras mais compridas de cada coluna, para medir
+    const M = C.map(() => []), P = C.map(() => []), poe = (L, t) => { if (L.length < 6) L.push(t); else { const i = L.reduce((m, x, i) => x.length < L[m].length ? i : m, 0); if (t.length > L[i].length) L[i] = t; } };
+    a.L.forEach((l, i) => { if (T[i]) return; C.forEach((k, j) => { const c = l[k], t = this.txt(c); if (!t || c[1]?.s) return; t.split('\n').forEach(x => poe(M[j], x.slice(0, i < a.h ? 18 : 60))); (c[1]?.d || c[1]?.n ? [t] : t.split(/\s+/)).forEach(x => poe(P[j], x.slice(0, 18))); }); });
+    const lin = (l, i, tg) => {
+      if (!l.length) return `<tr class="vz"><td colspan="${n}"></td></tr>`; if (T[i]) return `<tr class="ti${D?.[i] === h ? ' hj' : ''}"><td colspan="${n}">${esc(T[i])}</td></tr>`; const H = [];
+      for (let j = 0; j < n;) { const c = l[C[j]] ?? '', o = Array.isArray(c) ? c[1] : {}, s = Math.min(o.s || 1, n - j), t = this.txt(c); H.push(`<${tg}${s > 1 ? ` colspan="${s}"` : ''}${o.n || o.b ? ` class="${o.n ? 'n' : ''}${o.b ? ' b' : ''}"` : ''}${tg === 'th' ? ' scope="col"' : ''}>${t.length > 20 ? `<div>${esc(t)}</div>` : esc(t)}</${tg}>`); j += s; }
+      return `<tr data-l="${i}"${D?.[i] === h ? ' class="hj"' : ''}>${H.join('')}</tr>`;
+    };
+    cx.className = 'pl-cx'; cx.tabIndex = 0; cx.setAttribute('role', 'region'); cx.setAttribute('aria-label', `${nome}, aba ${a.n}`);
+    cx.innerHTML = `<table><colgroup>${'<col>'.repeat(n)}</colgroup>${fixo ? `<thead>${a.L.slice(0, fixo).map((l, i) => lin(l, i, 'th')).join('')}</thead>` : ''}<tbody>${a.L.slice(fixo).map((l, i) => lin(l, i + fixo, 'td')).join('')}</tbody></table>${a.corta ? '<p class="ajuda">A planilha continua. Aqui fica só o começo, para caber no caderno.</p>' : ''}`;
+    // Largura de cada coluna: o que está escrito; se não couber, os textos compridos quebram a linha; se sobrar, o maior texto cresce
+    const col = $$('col', cx), tab = $('table', cx); let larg = 0;
+    const mede = () => {
+      const w = cx.clientWidth; if (!w || w === larg) return; larg = w; const e = getComputedStyle(tab), g = document.createElement('canvas').getContext('2d'); g.font = `650 ${e.fontSize} ${e.fontFamily}`; const px = L => Math.max(18, ...L.map(t => g.measureText(t.replace(/\d/g, '0')).width)) + 19;
+      const W = M.map(px), min = P.map((L, i) => Math.min(W[i], Math.max(px(L), Math.min(W[i], 142)))), maior = W.indexOf(Math.max(...W)); let s = W.reduce((x, y) => x + y, 0); const folga = W.reduce((x, y, i) => x + y - min[i], 0);
+      if (s > w && folga > 0) { const f = Math.min(1, (s - w) / folga); W.forEach((x, i) => W[i] = x - (x - min[i]) * f); } else if (s < w) W[maior] += w - s; s = 0; W.forEach((x, i) => { const v = s > w ? Math.ceil(x) : Math.floor(x); col[i].style.width = v + 'px'; s += v; }); if (s < w) { col[maior].style.width = parseInt(col[maior].style.width) + w - s + 'px'; s = w; } tab.style.width = s + 'px';
+    };
+    const corpo = $('tbody', cx).rows, i = D ? this.alvo(D) - fixo : -1; let topo = i > 0 ? null : 0, foi = 0;
+    cx.poe = () => { mede(); if (!cx.clientHeight) return; if (topo === null) topo = corpo[i].offsetTop - ($('thead', cx)?.offsetHeight || 0); cx.scrollTop = topo; cx.scrollLeft = foi; }; cx.addEventListener('scroll', () => { if (cx.isConnected && cx.clientHeight && topo !== null) { topo = cx.scrollTop; foi = cx.scrollLeft; } }, { passive: true });
+    // A linha mostra até três linhas de texto por célula; o toque abre tudo
+    $('tbody', cx).onclick = e => { const r = e.target.closest('tr[data-l]'); if (r && !String(getSelection())) this.linha(a, +r.dataset.l, D); };
+    new ResizeObserver(() => { const l = larg; mede(); if (l && l !== larg && topo !== null && i > 0) { const r = [...corpo].findIndex(x => x.offsetTop + x.offsetHeight > cx.scrollTop + ($('thead', cx)?.offsetHeight || 0)); if (r >= 0) cx.scrollTop = corpo[r].offsetTop - ($('thead', cx)?.offsetHeight || 0); } }).observe(cx); return cx;
+  },
+  linha(a, i, D) {
+    const cab = a.h ? a.L[a.h - 1] : [], l = a.L[i], q = D?.[i], F = l.map((c, k) => [this.txt(cab[k]), this.txt(c)]).filter(x => x[1]); if (!F.length) return; let d = $('#pl-linha'); if (!d) { d = document.createElement('dialog'); d.id = 'pl-linha'; document.body.append(d); d.onclick = e => { if (e.target === d || e.target.closest('.so')) d.close(); }; d.onclose = () => d.replaceChildren(); }
+    const t = q ? porExtenso(+dataLocal(q)) : a.n; d.innerHTML = `<header class="dtopo"><h2>${esc(t[0].toUpperCase() + t.slice(1))}</h2><button type="button" class="so" aria-label="Fechar">${ico('fecha')}</button></header><dl>${F.map(([n, v]) => `<div><dt>${esc(n)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`; d.showModal(); d.scrollTop = 0;
+  },
+  // A aba que a pessoa escolheu neste aparelho; senão, a primeira que tem o dia de hoje; senão, a primeira
+  qual(A) { const n = this.aba || lembra.ler('pl-aba', ''); return A.find(a => a.n === n) || A.find(a => this.dias(a)?.includes(hojeISO())) || A[0]; },
+  monta(A, p, classe = '') {
+    const e = document.createElement('div'), a = this.qual(A); e.className = 'pl-dentro ' + classe; if (A.length > 1) { const b = document.createElement('div'); b.className = 'pl-abas'; b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Abas da planilha'); b.innerHTML = A.map((x, i) => `<button data-a="planilha-aba" data-i="${i}" aria-pressed="${x === a}">${esc(x.n)}</button>`).join(''); e.append(b); }
+    const t = this.tabela(a, p.nome, !!classe); e.append(t); e.poe = () => t.poe(); return e;
+  },
+  escolher: (c = 'leve') => `${window.Local ? Local.online('planilha', 'Escolher do Google Drive', 'bt ' + c) : Drive.m ? `<button class="bt ${c}" data-a="planilha-drive">Escolher do Google Drive</button>` : ''}<label class="bt leve arq">Arquivo do aparelho<input type="file" id="pl-arq" accept=".xlsx,.csv,.tsv,${XLSX},text/csv"></label>`,
+  // O quadro em Hoje: em tela estreita vem logo depois das próximas aulas; em tela larga, na coluna maior. O que já estava montado é reaproveitado, com a rolagem onde estava
+  poe() {
+    if (rota.nome !== 'hoje') return; const larga = matchMedia('(min-width: 861px)').matches, v = $(larga ? '#pl-larga' : '#pl-estreita'); if (!v) return; const p = this.p; $$('#pl-larga, #pl-estreita').forEach(x => { if (x !== v) x.replaceChildren(); });
+    if (!p) { this.el = null; v.innerHTML = `<section class="bloco"><header><h2>Planilha</h2></header><p class="nada">Escolha uma planilha e ela fica aberta aqui, no dia de hoje.</p><p class="acoes">${this.escolher()}</p></section>`; return; }
+    const k = [p.nome, this.aba, hojeISO()].join('|'); if (this.z === p.z && this.abas && (this.el?.k !== k || this.el.z !== p.z)) this.el = Object.assign(this.monta(this.abas, p), { k, z: p.z });
+    v.innerHTML = `<section class="bloco pl"><header><h2>${esc(p.nome)}</h2><span><button class="so" data-a="planilha-ver" aria-label="Ver a planilha em tela cheia">${ico('tela')}</button><button class="so" data-a="planilha-opcoes" aria-label="Opções da planilha">${ico('ajustes')}</button></span></header><div class="pl-v"></div></section>`;
+    if (this.z === p.z && this.abas) { $('.pl-v', v).replaceWith(this.el); this.el.poe(); return; }
+    // Enquanto a versão nova abre, a anterior continua à vista
+    if (this.el) { $('.pl-v', v).replaceWith(this.el); this.el.poe(); } else $('.pl-v', v).innerHTML = '<p class="nada">Abrindo a planilha…</p>'; const z = p.z; if (this.abrindo === z) return; this.abrindo = z;
+    this.abre(z).then(A => { if (!A.length) throw 0; this.abas = A; this.z = z; }).catch(e => { this.el = null; const x = $('.pl-v, .pl .pl-dentro', v); if (x) x.innerHTML = `<p class="erro">${esc(e?.nosso ? e.message : 'Não consegui abrir a planilha. Toque nas opções e escolha de novo.')}</p>`; return 'ruim'; }).then(r => { this.abrindo = ''; if (r !== 'ruim') this.poe(); });
+  },
+  atende() { if (!this.quer || !Drive.m) return; this.quer = false; A['planilha-drive'](); }
+};
+matchMedia('(min-width: 861px)').addEventListener('change', () => Planilha.poe());
+// Link do aplicativo instalado: abre o caderno online já escolhendo
+Telas.planilha = () => { Planilha.quer = true; history.replaceState(null, '', '#hoje'); navegar(); Planilha.atende(); };
+A['planilha-aba'] = el => {
+  const a = Planilha.abas?.[+el.dataset.i], p = Planilha.p; if (!a || !p) return; Planilha.aba = a.n; lembra.por('pl-aba', a.n); const d = el.closest('#dlg .pl-dentro'); if (d) { const n = Planilha.monta(Planilha.abas, p, 'cheia'); d.replaceWith(n); n.poe(); $(`[data-i="${el.dataset.i}"]`, n).focus(); }
+  Planilha.poe(); if (!d) $(`#main [data-a=planilha-aba][data-i="${el.dataset.i}"]`)?.focus();
+};
+A['planilha-ver'] = () => { const p = Planilha.p; if (!p || !Planilha.abas) return; Dlg.abrir(topoDlg(esc(p.nome)), { classe: 'leitura pl-tela' }); const e = Planilha.monta(Planilha.abas, p, 'cheia'); $('#dlg').append(e); e.poe(); $('.pl-cx', e).focus({ preventScroll: true }); };
+A['planilha-opcoes'] = () => {
+  const p = Planilha.p; if (!p) return; const d = curta(p.em);
+  Dlg.abrir(`${topoDlg('Planilha')}<div class="aj"><p><b>${esc(p.nome)}</b></p><p class="ajuda">Lida ${/^\d/.test(d) ? 'em ' : ''}${esc(d)}, às ${hora(p.em)}. ${p.id ? 'Quando ela muda no Google, o caderno online lê de novo sozinho.' : 'Ela veio de um arquivo. Se mudar, escolha o arquivo de novo.'}</p>${Planilha.erro ? `<p class="erro">${esc(Planilha.erro)}</p>` : ''}
+    <p class="acoes">${p.id && !window.Local && Drive.m ? '<button class="bt" data-a="planilha-ler">Atualizar agora</button>' : ''}${p.url ? `<a class="bt leve" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Abrir no Google para editar</a>` : ''}</p>
+    <h3>Trocar por outra</h3><p class="acoes">${Planilha.escolher()}</p><p class="acoes"><button class="bt risco" data-a="planilha-tirar">Tirar de Hoje</button></p></div>`);
+};
+A['planilha-ler'] = async el => { el.disabled = true; el.textContent = 'Lendo…'; await Planilha.anda(true); Dlg.fechar(); };
+A['planilha-tirar'] = () => { const a = Loja.get('conf', 'planilha'); Dlg.fechar(); if (!a) return; Loja.tirar('conf', 'planilha'); aviso('A planilha saiu de Hoje. O arquivo original continua onde está.', 'Desfazer', () => Loja.por('conf', a)); };
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'pl-arq') return; const f = e.target.files[0], l = e.target.closest('label'), t = l?.firstChild; if (!f) return; if (t?.nodeType === 3) t.data = 'Lendo…';
+  try { await Planilha.doArquivo(f); Planilha.aba = ''; lembra.por('pl-aba', ''); Dlg.fechar(); aviso('Planilha guardada em Hoje.'); } catch (x) { aviso(x?.nosso ? x.message : 'Não consegui ler esta planilha. Baixe o arquivo de novo e tente outra vez.'); } if (t?.nodeType === 3) t.data = 'Arquivo do aparelho'; e.target.value = '';
+});
+A['planilha-drive'] = () => {
+  let F = [], t; Dlg.abrir(`${topoDlg('Planilha do Google Drive')}<div class="drv"><input type="search" id="pl-q" placeholder="Procurar pelo nome" aria-label="Procurar planilha no Google Drive"><p class="ajuda">Ela fica aberta em Hoje e se atualiza quando você muda a original.</p><div id="pl-l"><p class="nada">Procurando…</p></div></div>`, { classe: 'largo' });
+  const busca = async () => {
+    const v = ++Drive.vez, L = $('#pl-l'); if (!L) return; try { F = await Drive.procurar($('#pl-q').value, 'planilha'); if (v !== Drive.vez || !L.isConnected) return; L.innerHTML = F.length ? `<ul class="mini">${F.map((f, i) => `<li><button data-i="${i}"><b>${esc(f.title || 'Sem título')}</b><small>${f.mimeType === GSHEET ? 'Google Planilhas' : f.mimeType === XLSX ? 'Excel' : 'CSV'}${Date.parse(f.modifiedTime) ? ', ' + curta(Date.parse(f.modifiedTime)) : ''}</small></button></li>`).join('')}</ul>` : '<p class="nada">Nenhuma planilha com esse nome.</p>'; }
+    catch (e) { if (v === Drive.vez && L.isConnected) { L.innerHTML = '<p class="erro"></p>'; $('p', L).textContent = Drive.msg(e); } }
+  };
+  $('#pl-q').oninput = () => { clearTimeout(t); t = setTimeout(busca, 450); }; busca();
+  $('#pl-l').onclick = async e => {
+    const b = e.target.closest('button[data-i]'), f = b && F[b.dataset.i]; if (!f) return; $('small', b).textContent = 'Abrindo…'; $$('#pl-l button').forEach(x => x.disabled = true); $('#pl-q').disabled = true;
+    try { await Planilha.doDrive(f); if (!$('#pl-l')) return; Planilha.aba = ''; lembra.por('pl-aba', ''); Planilha.visto = Date.now(); Dlg.fechar(); aviso('Planilha guardada em Hoje.'); if (rota.nome !== 'hoje') ir('hoje'); } catch (x) { const L = $('#pl-l'); if (L) { $('#pl-q').disabled = false; L.innerHTML = '<p class="erro"></p>'; $('p', L).textContent = Drive.msg(x); } }
+  };
+};
 
 </script>
 <script>
@@ -3750,7 +3961,7 @@ const Guia = {
     const M = materias(), sem = M.filter(m => !Saber.refs(m.id).length), nuvem = Loja.modo === 'nuvem' && Drive.m;
     return [
       { ok: !!Copia.ligada, t: 'Guardar as aulas no Drive', d: Copia.ligada ? `Ligado em “${esc(Copia.cf.nome || 'Caderno da faculdade')}”.` : 'Escolha a pasta do período. O caderno cria dentro dela uma pasta por matéria e uma por aula.', b: nuvem && !Copia.ligada && '<button class="bt leve" data-a="drive-la">Ligar</button>' },
-      { ok: !!Aulas.cf, t: 'Ligar o Google Agenda', d: Aulas.cf ? 'Ligado. As aulas que já aconteceram aparecem em “A fazer”.' : 'O caderno mostra quais aulas já aconteceram e ainda não viraram nota.', b: nuvem && !Aulas.cf && '<button class="bt leve" data-a="agenda-ligar">Ligar</button>' },
+      { ok: !!Aulas.cf, t: 'Ligar o Google Agenda', d: Aulas.cf ? 'Ligado. As próximas aulas aparecem em Hoje e em Agenda.' : 'O caderno mostra as próximas aulas e deixa ligar cada nota à aula dela.', b: nuvem && !Aulas.cf && '<button class="bt leve" data-a="agenda-ligar">Ligar</button>' },
       { ok: !!M.length, t: 'Criar as matérias', d: M.length ? `Você tem ${esc(M.slice(0, 4).map(m => m.nome).join(', '))}${M.length > 4 ? ` e mais ${M.length - 4}` : ''}. Confira se falta alguma.` : 'Uma para cada disciplina. Com a agenda ligada, o caderno sugere as que se repetem toda semana.', b: '<button class="bt leve" data-a="materia-nova">Adicionar</button>' },
       { ok: !!Saber.modelos().length, t: 'Anexar seu modelo de nota', d: 'Vale para todas as matérias. Pode ser uma nota sua que ficou boa ou as instruções que você já usa.', b: '<a class="bt leve" href="#conhecimento">Abrir</a>' },
       { ok: M.length > 0 && !sem.length, t: 'Juntar as referências de cada matéria', d: sem.length ? `Livros, questões de provas e resumos de veteranos. Falta em ${esc(sem.slice(0, 3).map(m => m.nome).join(', '))}${sem.length > 3 ? ` e mais ${sem.length - 3}` : ''}.` : 'Livros, questões de provas e resumos de veteranos, cada um na sua matéria.', b: `<a class="bt leve" href="#conhecimento${sem[0] ? '-' + esc(sem[0].id) : ''}">Abrir</a>` },
@@ -3762,7 +3973,7 @@ const Guia = {
     ['Depois da aula, no mesmo dia', () => `<ol><li>Transcreva a gravação no Gemini ou no NotebookLM e salve o texto.</li><li>No Samsung Notes, toque em Compartilhar e escolha PDF.</li><li>Na aba Aula, ponha a transcrição, os slides e as anotações, cada um no seu espaço. Se quiser guardar o áudio, ponha em “Outros”.</li><li>Escolha a matéria e a aula da agenda, e toque em “Criar nota e cartões”. Pode levar alguns minutos, e a página precisa ficar aberta.</li></ol><p>${Copia.ligada ? 'Não precisa mandar nada para o Drive: nessa hora o caderno já cria a pasta da aula e guarda os arquivos nela, e a nota final entra quando fica pronta.' : ''}</p>`, '<a class="bt leve" href="#aula">Abrir Aula</a>'],
     ['Quando a nota ficar pronta', 'Leia inteira uma vez, já corrigindo. Se houver uma parte “Conferir” no fim, resolva cada dúvida. Depois exclua os cartões que não ajudam: menos cartões e melhores rendem mais.', ''],
     ['Todo dia', 'Abra Hoje e toque em “Começar revisão” antes de estudar coisa nova. Seja sincero ao responder: se errou, marque Errei, e o cartão volta logo. Pular um dia não estraga nada, só junta mais para o seguinte.', '<a class="bt leve" href="#hoje">Abrir Hoje</a>'],
-    ['Uma vez por semana', 'Em Agenda, veja o que sobrou em “A fazer” e monte as notas que faltam. Aproveite para ligar assuntos parecidos: dentro de uma nota, digite [[ e escolha a outra.', '<a class="bt leve" href="#agenda">Abrir Agenda</a>'],
+    ['Uma vez por semana', 'Em Agenda, olhe a semana que passou: a aula que já tem nota aparece como “feita”. Se faltar alguma, toque nela para anexar o material. Aproveite para ligar assuntos parecidos: dentro de uma nota, digite [[ e escolha a outra.', '<a class="bt leve" href="#agenda">Abrir Agenda</a>'],
     ['Quando marcarem uma prova', 'Ponha a data em “Provas e entregas”, na página da matéria. Na última semana, use “Treinar tudo” para passar por todos os cartões dela. O treino não atrapalha a revisão de cada dia.', ''],
     ['Quando for ficar sem internet', () => Ponte.cabe ? 'Use o Caderno instalado no tablet ou no celular. Ele abre pelo ícone, com ou sem internet, com todas as notas, os cartões e as aulas da agenda. O que você fizer lá aparece aqui sozinho quando a internet voltar, e os cartões que você pedir ao Claude são criados quando este caderno for aberto.' : '<ol><li>Antes, em Ajustes, use “Baixar para usar sem internet” e abra o arquivo no Chrome ou no Edge do computador.</li><li>Leia, escreva e revise nele. Cada mudança fica guardada no computador.</li><li>Na volta, toque em “Salvar mudanças” lá e em “Trazer mudanças” aqui, em Ajustes.</li></ol>', '<button class="bt leve" data-a="ajustes">Abrir Ajustes</button>'],
     ['No fim do período', 'Em cada matéria, “Montar apostila” junta todas as notas em um Google Docs. Depois, em Ajustes, use “Encerrar este período”: as notas ficam guardadas, e o caderno recomeça leve na pasta seguinte.', '<button class="bt leve" data-a="ajustes">Abrir Ajustes</button>']
@@ -3776,7 +3987,7 @@ Telas['como-usar'] = () => {
   <section class="bloco"><header><h2>A rotina, na ordem</h2></header><ol class="rotina">${Guia.ROTINA.map(([t, d, b]) => [t, typeof d === 'function' ? d() : d, b]).map(([t, d, b]) => `<li><h3>${t}</h3><div>${d.startsWith('<') ? d : `<p>${d}</p>`}${b ? `<p class="acoes">${b}</p>` : ''}</div></li>`).join('')}</ol></section>
   <section class="bloco"><header><h2>Onde fica cada coisa</h2></header><div class="colunas iguais"><div><h3>No Google Drive</h3><p>Os arquivos. O caderno cria as pastas e põe tudo no lugar.</p>
       <ul class="arv"><li>${ico('pasta')}<span>${per}</span><ul><li>${ico('pasta')}<span>${mat}</span><ul><li>${ico('pasta')}<span>Aula 01 - Título da nota</span><ul><li>${ico('notas')}<span>Nota final, com os cartões</span></li><li>${ico('notas')}<span>Transcrição, slides e anotações</span></li><li>${ico('notas')}<span>Gravação${Copia.cf?.som === -1 ? '' : ', apagada uns dias depois da nota'}</span></li></ul></li><li>${ico('pasta')}<span>Aula 02 - Título da nota</span></li></ul></li></ul></li></ul></div>
-    <div><h3>No caderno</h3><p>O que você usa para estudar.</p><dl class="onde"><dt>Matéria</dt><dd>As notas, os cartões e as provas de uma disciplina.</dd><dt>Conhecimento</dt><dd>Livros, questões e resumos que o Claude consulta ao escrever.</dd><dt>Agenda</dt><dd>As aulas da semana e as que ainda não viraram nota.</dd><dt>Mapa</dt><dd>As notas ligadas umas às outras.</dd><dt>Progresso</dt><dd>Quanto você lembra e quanto vem por aí.</dd></dl></div></div></section>
+    <div><h3>No caderno</h3><p>O que você usa para estudar.</p><dl class="onde"><dt>Matéria</dt><dd>As notas, os cartões e as provas de uma disciplina.</dd><dt>Conhecimento</dt><dd>Livros, questões e resumos que o Claude consulta ao escrever.</dd><dt>Agenda</dt><dd>A semana, as próximas aulas e as provas.</dd><dt>Planilha</dt><dd>Uma planilha sua aberta em Hoje, no dia certo.</dd><dt>Mapa</dt><dd>As notas ligadas umas às outras.</dd><dt>Progresso</dt><dd>Quanto você lembra e quanto vem por aí.</dd></dl></div></div></section>
   <section class="bloco"><header><h2>Para não virar bagunça</h2></header><ul class="regras"><li><b>Uma aula, uma nota.</b> Se o assunto continuar na outra semana, faça outra nota e ligue as duas.</li><li><b>Edite sempre aqui.</b> O que você muda na cópia do Drive não volta para o caderno.</li><li><b>Ponha o número no título</b>, como “Aula 3: Sinapses”. A pasta no Drive usa o mesmo número.</li><li><b>Espere “Tudo em…” aparecer</b> antes de fechar a página. É o sinal de que os arquivos chegaram ao Drive.</li></ul></section></div>`;
 };
 A['ponte-la'] = () => { A.ajustes(); $('#aj-net')?.scrollIntoView({ block: 'center' }); };
@@ -3818,12 +4029,13 @@ A['app-icone'] = async () => { try { await Arquivo.d.save({ filename: 'icone-cad
    Ida   = {app, versao: 2, tipo: 'levar', id, feito, dados: {tipo: [objetos]}, per: [períodos encerrados], imgs: {id: data:}, sem: conf/sem-net}.
    Volta = {app, versao: 2, tipo: 'mudancas', ap, n, feito, itens: [{t, id, o, b, a}], imgs}. o = como está lá, b = como saiu daqui, a = [[n, resumo]] do que já foi salvo antes (em dias, o próprio objeto).
    conf/online = {url, E: [eventos], de, ate, em}: o que o aplicativo instalado precisa saber do caderno online. Só o online escreve (Aulas.leva) e só viaja pela sincronização.
+   conf/planilha: a planilha de Hoje (formato em planilha.js).
    conf/sem-net = {ap: {<aparelho>: último n que entrou}, trocas: {<imagem criada lá>: <a mesma aqui>}}.
    O que é só da versão sem internet (guardar no aparelho, telas, instalar) está em local/local.js. */
 const Sinc = {
   TIPOS: ['materias', 'notas', 'cartoes', 'agenda', 'aulas', 'dias', 'conf'],
-  SCRIPTS: ['srs', 'md', 'loja', 'base', 'cartoes', 'notas', 'leitura', 'som', 'aula', 'docs', 'telas', 'conhecimento', 'agenda', 'mapa', 'arquivo', 'copia', 'pastas', 'periodos', 'guia', 'aparelho', 'sinc', 'ponte', 'elo'],
-  viaja: (t, id) => Sinc.TIPOS.includes(t) && (t !== 'conf' || ['geral', 'agenda', 'online'].includes(id)),
+  SCRIPTS: ['srs', 'md', 'loja', 'base', 'cartoes', 'notas', 'leitura', 'som', 'aula', 'docs', 'telas', 'conhecimento', 'agenda', 'planilha', 'mapa', 'arquivo', 'copia', 'pastas', 'periodos', 'guia', 'aparelho', 'sinc', 'ponte', 'elo'],
+  viaja: (t, id) => Sinc.TIPOS.includes(t) && (t !== 'conf' || ['geral', 'agenda', 'online', 'planilha'].includes(id)),
   bom: (t, o) => o && typeof o === 'object' && /^[\w.-]{1,60}$/.test(o.id || '') && Sinc.viaja(t, o.id),
   sinal: o => o ? Docs.resumo(Loja.canon(o)) : '',
   erro: m => Object.assign(new Error(m), { nosso: true }),
@@ -4300,7 +4512,7 @@ window.Local = (() => {
         navigator.storage?.persist?.().catch(() => {}); try { canal = new BroadcastChannel('caderno-local'); canal.onmessage = e => e.data === 'tudo' ? location.reload() : L.deFora(e.data); } catch (e) {}
       }
       // Versões antigas deste aplicativo recebiam estes itens sem saber mostrar: eles ficaram só na cópia de comparação, e sem isto pareceriam apagados aqui
-      if (meta.sabe < 2) { const X = []; for (const [k, v] of base) { const [t, id] = parte(k); if ((t === 'aulas' || k === 'conf/agenda' || k === 'conf/online') && !Loja.D[t].has(id)) { Loja.D[t].set(id, v); X.push(['itens', k, limpo(v)]); } } meta.sabe = 2; await poe([...X, ...metas()]); }
+      if (!(meta.sabe >= 3)) { const X = []; for (const [k, v] of base) { const [t, id] = parte(k); if ((t === 'aulas' || k === 'conf/agenda' || k === 'conf/online' || k === 'conf/planilha') && !Loja.D[t].has(id)) { Loja.D[t].set(id, v); X.push(['itens', k, limpo(v)]); } } meta.sabe = 3; await poe([...X, ...metas()]); }
       document.body.classList.toggle('ponte', Ponte.cabe);
       if (!meta.ap) { meta.ap = Loja.novoId(); await poe(metas()); }
       const s = document.getElementById('levar')?.textContent.trim(); if (s) try { novidade = await L.receber(JSON.parse(s), true) || ''; } catch (e) { novidade = 'Não consegui ler as notas que vieram no arquivo. Baixe de novo do caderno online.'; }
@@ -4442,7 +4654,7 @@ A['convite-nao'] = () => { try { localStorage.setItem('caderno-convite', Date.no
 A['local-instalar'] = async () => { const i = Local.instala; Dlg.fechar(); try { await i.prompt(); } catch (e) { aviso('Use “Adicionar à tela inicial”, no menu do navegador.'); } };
 // O que depende do Claude ou do Google não existe aqui
 for (const t of ['aula', 'agenda', 'conhecimento']) {
-  const tela = { agenda: Telas.agenda, aula: () => Local.la('Anexar aula', 'Junte a transcrição, os slides e as anotações no caderno online. O Claude escreve a nota e os cartões, e eles aparecem aqui sozinhos. A pasta da aula no Google Drive também se cria sozinha, com os slides e a nota.', 'aula', blocoPendentes()), conhecimento: a => Local.la('Conhecimento', 'Os livros, as questões de provas e os resumos ficam no caderno online, onde o Claude consulta.', 'conhecimento' + (a ? '-' + a : '')) }[t];
+  const tela = { agenda: Telas.agenda, aula: () => Local.la('Anexar aula', 'Junte a transcrição, os slides e as anotações no caderno online. O Claude escreve a nota e os cartões, e eles aparecem aqui sozinhos. A pasta da aula no Google Drive também se cria sozinha, com os slides e a nota.', 'aula'), conhecimento: a => Local.la('Conhecimento', 'Os livros, as questões de provas e os resumos ficam no caderno online, onde o Claude consulta.', 'conhecimento' + (a ? '-' + a : '')) }[t];
   Telas[t] = a => { if (Ponte.cabe) return tela(a); history.replaceState(null, '', '#hoje'); navegar(); };
 }
 // Atalho do ícone: já abre escrevendo
@@ -4490,7 +4702,7 @@ Telas['como-usar'] = () => {
     if (window.Local) { Local.depois(); Elo.comecar(); return Ponte.comecar(); } if (!window.claude?.use) return;
     claude.use('assets').then(a => { Img.a = a; if (a && rota.nome === 'nota' && !$('.ferr [data-k=imagem]') && !Nota.sujo) { const id = Nota.id; Nota.id = null; Telas.nota(id); } else if (a && rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); }).catch(() => {});
     IA.pronta = claude.use('sample').then(async f => { IA.f = f; if (f) IA.lim = await f.limits().catch(() => null); if (f && rota.nome === 'nota') Nota.lado(); if (f) setTimeout(() => Pedidos.anda(), 1500); return f; }).catch(() => null);
-    claude.use('mcp').then(m => { Drive.m = m; if (m) { Aulas.carregar(); setTimeout(() => Copia.anda(), 6000); if (Loja.modo === 'nuvem') Ponte.comecar(); } if (!m || ocupado()) return; if (['hoje', 'agenda'].includes(rota.nome)) Telas[rota.nome](); else if (rota.nome === 'notas') Telas.notas(); else if (rota.nome === 'aula' && Aula.fase === 'form') Telas.aula(); else if (rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); else if (rota.nome === 'nota') Nota.lado(); else if (rota.nome === 'materia') Telas.materia(rota.arg); }).catch(() => {});
+    claude.use('mcp').then(m => { Drive.m = m; if (m) { Aulas.carregar(); Planilha.atende(); setTimeout(() => Planilha.anda(), 2500); setTimeout(() => Copia.anda(), 6000); if (Loja.modo === 'nuvem') Ponte.comecar(); } if (!m || ocupado()) return; if (['hoje', 'agenda'].includes(rota.nome)) Telas[rota.nome](); else if (rota.nome === 'notas') Telas.notas(); else if (rota.nome === 'aula' && Aula.fase === 'form') Telas.aula(); else if (rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); else if (rota.nome === 'nota') Nota.lado(); else if (rota.nome === 'materia') Telas.materia(rota.arg); }).catch(() => {});
     Aparelho.vestir(); if (Loja.modo === 'nuvem') setTimeout(() => Periodos.retomar(), 3000);
     claude.use('downloads').then(x => Arquivo.d = x).catch(() => {});
   };
@@ -4499,10 +4711,10 @@ Telas['como-usar'] = () => {
   hot?.ready ? hot.ready(comecar) : comecar(hot?.data);
 
   const guardar = () => { if (Nota.sujo) Nota.salvar(); Loja.fechando(); };
-  addEventListener('pagehide', guardar); document.addEventListener('visibilitychange', () => { if (document.hidden) return guardar(); if (document.body.classList.contains('abrindo')) return; Aulas.carregar(); emDia(); });
+  addEventListener('pagehide', guardar); document.addEventListener('visibilitychange', () => { if (document.hidden) return guardar(); if (document.body.classList.contains('abrindo')) return; Aulas.carregar(); Planilha.anda(); emDia(); });
   // Vira o dia ou vence um cartão em aprendizado: atualiza as contagens
   const emDia = () => { if (['hoje', 'cartoes', 'agenda'].includes(rota.nome) && !$('#dlg').open) redesenhar(); };
-  setInterval(() => { if (document.hidden || document.body.classList.contains('abrindo')) return; Loja.retomar(); Aulas.carregar(); Copia.anda(); emDia(); }, 60000);
+  setInterval(() => { if (document.hidden || document.body.classList.contains('abrindo')) return; Loja.retomar(); Aulas.carregar(); Planilha.anda(); Copia.anda(); emDia(); }, 60000);
   addEventListener('claude:export', e => {
     if ($('#fn-lista ul')) e.detail.setRows('#fn-lista ul', listarNotas().map(n => ({ Título: n.titulo, Matéria: nomeMat(n.mat), Texto: n.corpo, Modificada: curta(n.mod) })));
     if ($('#fc-lista ul')) e.detail.setRows('#fc-lista ul', listarCartoes().map(c => ({ Frente: c.q || c.txt || rosto(c), Verso: c.a || '', Matéria: nomeMat(c.mat), Situação: quando(c) })));
