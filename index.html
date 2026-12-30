@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="versao" content="30/12/2026 às 12:13">
+<meta name="versao" content="30/12/2026 às 12:51">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#ffc9b5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2730" media="(prefers-color-scheme: dark)">
@@ -55,6 +55,7 @@ textarea{resize:vertical;line-height:1.5}select{cursor:pointer}input[type=checkb
 #lateral a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}#lateral em{font-style:normal;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}#abas em{background:var(--tinta);color:var(--no-tinta);border-radius:9px;padding:1px 8px}
 .busca{background:color-mix(in srgb,var(--bg) 55%,transparent)}.busca span{flex:1;text-align:start}.busca kbd{background:none;color:var(--ink);font-family:inherit;opacity:.75}
 #lista-materias{flex:1}#lista-materias h2{font-size:15px;display:flex;align-items:center;justify-content:space-between;padding-inline-start:11px}#lista-materias h2 button{width:40px;height:40px;display:grid;place-items:center;border-radius:10px}#lista-materias h2 button:hover{background:var(--campo2)}#lista-materias p{padding:0 11px;font-size:14.5px}#lista-materias h2:not(:first-child){min-height:40px;margin-top:10px}#lista-materias .ponto{margin-inline-end:0}
+.volta-mesa{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 13px 0 7px;border-radius:11px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--bg) 55%,transparent);flex:none}#lateral .volta-mesa{align-self:flex-start}
 .pe{display:flex;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;z-index:1;margin-top:auto;background:var(--campo);box-shadow:0 -8px 10px var(--campo),0 14px 0 var(--campo)}#b-ajustes{width:auto}#estado{font-size:13.5px;padding:0 10px}#estado button{color:var(--alerta);text-decoration:underline;min-height:40px;text-align:start}
 
 .pag{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,40px) clamp(16px,3.4vw,48px) 72px}
@@ -193,7 +194,7 @@ body{grid-template-columns:108px minmax(0,1fr)}.divisorias{display:flex}#lateral
 @media(max-width:640px){
 .so-cel{display:inline-flex}.preparo li{grid-template-columns:28px minmax(0,1fr)}.preparo li>.bt{grid-column:2;justify-self:start;margin-top:4px}
 .sem-guarda .faixa-l{grid-column:auto}#topo{display:flex;align-items:center;gap:2px;background:var(--campo);padding:6px 10px 6px 16px}#topo .marca{display:flex;justify-content:flex-start;flex:1;min-width:0;min-height:44px;font-size:20px}#topo .marca svg{width:26px;height:26px}#topo .marca span{display:inline}#topo .so{color:var(--ink)}.aj-b{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px 0 10px;margin-inline-start:4px;border-radius:11px;background:color-mix(in srgb,var(--bg) 55%,transparent);color:var(--ink);font-weight:650}
-body{display:block;padding-bottom:66px}#lateral{position:fixed;inset:auto 0 0;height:66px;flex-direction:row;padding:5px 4px;z-index:10;overflow:visible;gap:0}#lateral .marca,.busca,.pe{display:none}#abas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:1px}#abas a{font-size:12.5px!important;letter-spacing:-.01em}
+body{display:block;padding-bottom:66px}#lateral{position:fixed;inset:auto 0 0;height:66px;flex-direction:row;padding:5px 4px;z-index:10;overflow:visible;gap:0}#lateral :is(.marca,.volta-mesa),.busca,.pe{display:none}.na-mesa #topo{padding-inline-start:10px}.na-mesa #topo .marca{justify-content:center}.na-mesa #topo .marca span{display:none}#abas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:1px}#abas a{font-size:12.5px!important;letter-spacing:-.01em}
 [data-tela=estudo],[data-tela=treino]{padding-bottom:0}:is([data-tela=estudo],[data-tela=treino]) #topo{display:none}.hoje .dentro{grid-template-columns:minmax(0,1fr);padding-block:26px 34px;gap:22px;min-height:0}.pilha{width:86%;margin-top:30px;aspect-ratio:1.6}.aula .pilha .t1 .aba{right:23%;max-width:42%}.aula .pilha.com{display:none}.passos{grid-template-columns:minmax(0,1fr)}
 .pauta::before{left:0}.pauta li,.pauta.c li{grid-template-columns:minmax(0,1fr) auto;padding:10px 0 10px 14px;gap:0 8px}.pauta .mg{grid-column:1/-1}.pauta .tx,.pauta.c .tx{padding:3px 0;grid-column:1/-1}.pauta .qd{font-size:13.5px;grid-column:1}.pauta.c li{grid-template-columns:minmax(0,1fr) 44px 44px}
 .nbar{flex-wrap:wrap}.nbar select{flex:1;max-width:none}.nbar .modo{order:5;width:100%;margin:0}.nbar .modo button{flex:1;justify-content:center}.md .qa{grid-template-columns:minmax(0,1fr)}.md .qa span{border:0;padding-top:0}
@@ -904,7 +905,7 @@ function navegar() {
   }
   rota = r; document.body.dataset.tela = r.nome; $('#auto').hidden = true; $('#dica').hidden = true;
   Telas[r.nome](r.arg); lateral();
-  if (troca) { scrollTo(0, y); if (!$('#main').contains(document.activeElement)) $('#main').focus({ preventScroll: true }); }
+  if (troca) { scrollTo(0, y); if (!Elo.oculto && !$('#main').contains(document.activeElement)) $('#main').focus({ preventScroll: true }); }
 }
 let adiado = false;
 const ocupado = () => { const a = document.activeElement; return $('#main').contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !['checkbox', 'button', 'file'].includes(a.type); };
@@ -3780,7 +3781,7 @@ A['app-icone'] = async () => { try { await Arquivo.d.save({ filename: 'icone-cad
    O que é só da versão sem internet (guardar no aparelho, telas, instalar) está em local/local.js. */
 const Sinc = {
   TIPOS: ['materias', 'notas', 'cartoes', 'agenda', 'aulas', 'dias', 'conf'],
-  SCRIPTS: ['srs', 'md', 'loja', 'base', 'cartoes', 'notas', 'leitura', 'som', 'aula', 'docs', 'telas', 'conhecimento', 'agenda', 'mapa', 'arquivo', 'copia', 'pastas', 'periodos', 'guia', 'aparelho', 'sinc', 'ponte'],
+  SCRIPTS: ['srs', 'md', 'loja', 'base', 'cartoes', 'notas', 'leitura', 'som', 'aula', 'docs', 'telas', 'conhecimento', 'agenda', 'mapa', 'arquivo', 'copia', 'pastas', 'periodos', 'guia', 'aparelho', 'sinc', 'ponte', 'elo'],
   viaja: (t, id) => Sinc.TIPOS.includes(t) && (t !== 'conf' || ['geral', 'agenda', 'online'].includes(id)),
   bom: (t, o) => o && typeof o === 'object' && /^[\w.-]{1,60}$/.test(o.id || '') && Sinc.viaja(t, o.id),
   sinal: o => o ? Docs.resumo(Loja.canon(o)) : '',
@@ -4163,6 +4164,58 @@ A['ponte-copiar'] = async el => { const t = $(el.dataset.de || '#pt-meu'), nome 
 
 </script>
 <script>
+/* Elo com a Mesa, o app de organização que mora no mesmo endereço, na pasta ao lado. Só vale na versão do aparelho.
+   Dentro dela o Caderno abre em uma moldura: some o convite de instalar e aparece o botão "Mesa", que volta.
+   Para ela mostrar revisões, provas e aulas e achar notas, o Caderno deixa um resumo no IndexedDB "elo" (versão 1, lojas caderno, notas e mesa):
+   caderno/resumo = {v: 1, em, dia, total, min, mat: {id: n}, feitos, novos, semVer: {id: n}, venc: {dia: {id: n}}, mats: [{id, nome, cor}], datas: [{id, titulo, tipo, mat, data}], aulas: [{id, titulo, k, mat, ini, fim, dia, onde}], pend, notas, ligado}
+   notas/<id> = {id, t, mat, mod, txt}. A Mesa só lê isso e escreve apenas na loja "mesa"; nunca no banco do Caderno. Sem mesa/viva, ela não está neste navegador e nada é deixado.
+   Recados entre as janelas: daqui saem {elo: 'pronto'}, {elo: 'voltar'} e {elo: 'copia', n, zip, faltou}; de lá chega {elo: 'copia', n}. No canal "elo" passam 'mudou' (daqui) e 'viva' (de lá). */
+const Elo = {
+  dentro: (() => { try { return parent !== window && parent.location.origin === location.origin && 'mesa' in parent.document.documentElement.dataset; } catch (e) { return false; } })(),
+  // Carregado por trás, sem aparecer: não pode tomar o teclado de quem está escrevendo na Mesa
+  get oculto() { return this.dentro && !!frameElement?.closest('[inert]'); },
+  bd: null, canal: null, t: 0, viva: false, dia: '', roda: null,
+  async comecar() {
+    if (!window.Local?.ok || !/^https?:$/.test(location.protocol)) return;
+    if (this.dentro) {
+      document.body.classList.add('na-mesa'); const b = `<button class="volta-mesa" data-a="mesa">${ico('volta')}Mesa</button>`; $('#topo').insertAdjacentHTML('afterbegin', b); $('#lateral').insertAdjacentHTML('afterbegin', b);
+      addEventListener('message', e => { if (e.source === parent && e.origin === location.origin && e.data?.elo === 'copia') this.copia(e.data.n); }); this.diz({ elo: 'pronto' });
+    }
+    try { this.canal = new BroadcastChannel('elo'); this.canal.onmessage = e => { if (e.data === 'viva') { this.viva = true; this.publica(); } }; } catch (e) {}
+    try {
+      const r = indexedDB.open('elo', 1); r.onupgradeneeded = () => { for (const l of ['caderno', 'notas', 'mesa']) r.result.createObjectStore(l); }; this.bd = await this.pede(r); this.bd.onversionchange = () => { this.bd.close(); this.bd = null; };
+      this.viva ||= this.dentro || !!await this.pede(this.bd.transaction('mesa').objectStore('mesa').get('viva'));
+    } catch (e) { this.bd = null; }
+    await this.publica(); setInterval(() => { if (this.dia && this.dia !== SRS.chaveDia()) this.publica(); }, 60000); document.addEventListener('visibilitychange', () => { if (document.hidden && this.t) this.publica(); });
+  },
+  pede: r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }),
+  diz: o => parent.postMessage(o, location.origin),
+  mudou() { if (!this.bd || !this.viva) return; clearTimeout(this.t); this.t = setTimeout(() => this.publica(), 900); },
+  resumo() {
+    const f = Fila.contar(), dia = SRS.chaveDia(), t = Date.now(), venc = {}, semVer = {};
+    // Em que dia cada cartão volta, para a Mesa saber a conta de amanhã mesmo sem o Caderno abrir
+    for (const c of Loja.D.cartoes.values()) {
+      if (!ativo(c)) continue; const E = chaves(c).map(k => est(c, k)), V = E.filter(e => e.st).map(e => e.due), m = c.mat || '';
+      if (V.length) { const d = SRS.chaveDia(Math.max(t, Math.min(...V))); venc[d] ||= {}; venc[d][m] = (venc[d][m] || 0) + 1; } else if (E.length) semVer[m] = (semVer[m] || 0) + 1;
+    }
+    const T = Aulas.viva && Aulas.cf ? Aulas.todas() : [];
+    return { v: 1, em: t, dia, total: f.total, min: f.total ? Fila.minutos(f.total) : 0, mat: f.mat, feitos: diaHoje().n || 0, novos: cfg().novos, semVer, venc, mats: materias().map(m => ({ id: m.id, nome: m.nome, cor: m.cor % 8 })),
+      datas: agenda().map(({ id, titulo, tipo, mat, data }) => ({ id, titulo, tipo, mat: mat || '', data })), aulas: T.filter(e => e.fim > t - 864e5 && e.ini < t + 35 * 864e5).map(({ id, titulo, k, mat, ini, fim, dia, onde }) => ({ id, titulo, k, mat, ini, fim, dia, onde })),
+      pend: T.length ? Aulas.pend('', T).length : 0, notas: Loja.D.notas.size, ligado: !!Ponte.ligada };
+  },
+  // Um de cada vez; se algo mudar no meio, roda de novo no fim
+  publica() { clearTimeout(this.t); this.t = 0; if (!this.bd || !this.viva) return; if (this.roda) { this.outra = true; return this.roda; } return this.roda = this.grava().catch(() => {}).finally(() => { this.roda = null; if (this.outra) { this.outra = false; this.mudou(); } }); },
+  async grava() {
+    const r = this.resumo(), ve = n => [n.mod, n.mat || '', n.titulo].join('|'), t = this.bd.transaction(['caderno', 'notas'], 'readwrite'), c = t.objectStore('caderno'), o = t.objectStore('notas'), fim = new Promise((ok, no) => { t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error); });
+    const ja = await this.pede(c.get('indice')) || {}, novo = {}; for (const n of Loja.D.notas.values()) { novo[n.id] = ve(n); if (ja[n.id] !== novo[n.id]) o.put({ id: n.id, t: n.titulo, mat: n.mat || '', mod: n.mod, txt: MD.limpo(n.corpo).replace(/\s+/g, ' ').slice(0, 30000) }, n.id); }
+    for (const id in ja) if (!(id in novo)) o.delete(id); c.put(novo, 'indice'); c.put(JSON.parse(JSON.stringify(r)), 'resumo'); await fim; this.dia = r.dia; this.canal?.postMessage('mudou');
+  },
+  async copia(n) { try { if (Nota.sujo) Nota.salvar(); const { zip, faltou } = await Arquivo.montar(); this.diz({ elo: 'copia', n, zip, faltou }); } catch (e) { this.diz({ elo: 'copia', n, zip: null, faltou: 0 }); } }
+};
+A['mesa'] = () => Elo.diz({ elo: 'voltar' });
+
+</script>
+<script>
 /* Só na versão sem internet: entra no lugar do claude.ai e guarda tudo neste aparelho, no IndexedDB "caderno-local".
    itens = o caderno como está agora; base = como ele saiu do online; env = o que já foi salvo para levar de volta; img = imagens; meta = {ap, n, feito, ida, salvou}.
    Quem monta a página é Sinc.pagina (js/sinc.js), que explica também os dois arquivos de ida e volta. */
@@ -4280,7 +4333,7 @@ window.Local = (() => {
     // Aberto numa aba do navegador, oferece virar aplicativo: ícone próprio, tela inteira, sem barra de endereço
     convite(feito) {
       const v = document.querySelector('.instale'), tira = () => { v?.remove(); document.body.classList.remove('sem-guarda'); }; let nao = 0; try { nao = +localStorage.getItem('caderno-convite') || 0; } catch (e) {}
-      if (!/^https?:$/.test(location.protocol) || !bd || matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches || (!feito && Date.now() - nao < 7 * 864e5)) return tira();
+      if (Elo.dentro || !/^https?:$/.test(location.protocol) || !bd || matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches || (!feito && Date.now() - nao < 7 * 864e5)) return tira();
       const f = v || document.createElement('div'); f.className = 'faixa-l instale'; f.setAttribute('role', 'status');
       f.innerHTML = feito ? '<p>Instalado. Feche esta página e abra o Caderno pelo ícone dele.</p>' : `<p>${instala ? 'Instale o Caderno: ele abre pelo próprio ícone, em tela inteira, sem o navegador.' : 'Já instalou? Abra pelo ícone do Caderno. Se não, abra o menu do navegador, toque em “Adicionar à tela inicial” e depois em “Instalar”.'}</p><span>${instala ? '<button class="bt" data-a="local-instalar">Instalar</button>' : ''}<button class="bt claro" data-a="convite-nao">Agora não</button></span>`;
       if (!v) { document.body.prepend(f); document.body.classList.add('sem-guarda'); }
@@ -4362,7 +4415,7 @@ Telas['como-usar'] = () => {
 {
   let tMud = 0, tipos = new Set();
   const mudou = (tipo, deFora) => {
-    if (tipo === 'notas') achaNota.limpar(); tipos.add(tipo); if (deFora) tipos.add('*');
+    if (tipo === 'notas') achaNota.limpar(); tipos.add(tipo); if (deFora) tipos.add('*'); Elo.mudou();
     cancelAnimationFrame(tMud); tMud = requestAnimationFrame(() => { const t = tipos; tipos = new Set(); if (document.body.classList.contains('abrindo')) return; if (rota.nome === 'mapa' && !t.has('notas') && !t.has('materias')) return lateral(); redesenhar(); });
   };
   const ROT = { salvando: 'Salvando…', salvo: '', erro: 'Não salvou' };
@@ -4384,7 +4437,7 @@ Telas['como-usar'] = () => {
     if (volta?.aula) Object.assign(Aula, volta.aula);
     navegar();
     Dlg.reabrir(volta?.dlg);
-    if (window.Local) { Local.depois(); return Ponte.comecar(); } if (!window.claude?.use) return;
+    if (window.Local) { Local.depois(); Elo.comecar(); return Ponte.comecar(); } if (!window.claude?.use) return;
     claude.use('assets').then(a => { Img.a = a; if (a && rota.nome === 'nota' && !$('.ferr [data-k=imagem]') && !Nota.sujo) { const id = Nota.id; Nota.id = null; Telas.nota(id); } else if (a && rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); }).catch(() => {});
     IA.pronta = claude.use('sample').then(async f => { IA.f = f; if (f) IA.lim = await f.limits().catch(() => null); if (f && rota.nome === 'nota') Nota.lado(); if (f) setTimeout(() => Pedidos.anda(), 1500); return f; }).catch(() => null);
     claude.use('mcp').then(m => { Drive.m = m; if (m) { Aulas.carregar(); setTimeout(() => Copia.anda(), 6000); if (Loja.modo === 'nuvem') Ponte.comecar(); } if (!m || ocupado()) return; if (['hoje', 'agenda'].includes(rota.nome)) Telas[rota.nome](); else if (rota.nome === 'notas') Telas.notas(); else if (rota.nome === 'aula' && Aula.fase === 'form') Telas.aula(); else if (rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); else if (rota.nome === 'nota') Nota.lado(); else if (rota.nome === 'materia') Telas.materia(rota.arg); }).catch(() => {});
