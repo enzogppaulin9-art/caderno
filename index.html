@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="versao" content="30/12/2026 às 17:30">
+<meta name="versao" content="30/12/2026 às 18:10">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#ffc9b5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2730" media="(prefers-color-scheme: dark)">
@@ -4208,7 +4208,7 @@ A['ponte-copiar'] = async el => { const t = $(el.dataset.de || '#pt-meu'), nome 
 /* Elo com a Mesa, o app de organização que mora no mesmo endereço, na pasta ao lado. Só vale na versão do aparelho.
    Dentro dela o Caderno abre em uma moldura: some o convite de instalar e aparece o botão "Mesa", que volta.
    Para ela mostrar revisões, provas e aulas e achar notas, o Caderno deixa um resumo no IndexedDB "elo" (versão 1, lojas caderno, notas e mesa):
-   caderno/resumo = {v: 1, em, dia, total, min, mat: {id: n}, feitos, novos, semVer: {id: n}, venc: {dia: {id: n}}, mats: [{id, nome, cor}], datas: [{id, titulo, tipo, mat, data}], aulas: [{id, titulo, k, mat, ini, fim, dia, onde}], pend, notas, ligado, estudo: {dia: [respostas, minutos]}}
+   caderno/resumo = {v: 1, em, dia, total, min, mat: {id: n}, feitos, novos, semVer: {id: n}, venc: {dia: {id: n}}, mats: [{id, nome, cor}], datas: [{id, titulo, tipo, mat, data}], aulas: [{id, titulo, k, mat, ini, fim, dia, onde}], agenda: {em, de, ate}, pend, notas, ligado, estudo: {dia: [respostas, minutos]}}
    caderno/ponte = {ref, chave, entra, seg, url}, só com a sincronização ligada: a Mesa usa o mesmo servidor, com uma chave dela (seg), tirada da chave do Caderno por um resumo que não volta atrás; entra só serve para provar ao servidor que este aparelho já está ligado.
    notas/<id> = {id, t, mat, mod, txt}. A Mesa só lê isso e escreve apenas na loja "mesa"; nunca no banco do Caderno. Sem mesa/viva, ela não está neste navegador e nada é deixado.
    Recados entre as janelas: daqui saem {elo: 'pronto'}, {elo: 'voltar'} e {elo: 'copia', n, zip, faltou}; de lá chega {elo: 'copia', n}. No canal "elo" passam 'mudou' (daqui) e 'viva' (de lá). */
@@ -4244,7 +4244,9 @@ const Elo = {
     // Quanto se estudou em cada dia do último ano, para os hábitos, as metas e a revisão da semana de lá
     const estudo = {}, corte = SRS.chaveDia(t - 400 * 864e5); for (const [d, x] of Loja.D.dias) { const n = (x.n || 0) + (x.tr || 0); if (n && d >= corte) estudo[d] = [n, Math.round((x.ms || 0) / 6e4)]; }
     return { v: 1, em: t, dia, total: f.total, min: f.total ? Fila.minutos(f.total) : 0, mat: f.mat, feitos: diaHoje().n || 0, novos: cfg().novos, semVer, venc, mats: materias().map(m => ({ id: m.id, nome: m.nome, cor: m.cor % 8 })),
-      datas: agenda().map(({ id, titulo, tipo, mat, data }) => ({ id, titulo, tipo, mat: mat || '', data })), aulas: T.filter(e => e.fim > t - 864e5 && e.ini < t + 35 * 864e5).map(({ id, titulo, k, mat, ini, fim, dia, onde }) => ({ id, titulo, k, mat, ini, fim, dia, onde })),
+      datas: agenda().map(({ id, titulo, tipo, mat, data }) => ({ id, titulo, tipo, mat: mat || '', data })), aulas: T.filter(e => e.fim > t - 15 * 864e5 && e.ini < t + 35 * 864e5).map(({ id, titulo, k, mat, ini, fim, dia, onde }) => ({ id, titulo, k, mat, ini, fim, dia, onde })),
+      // Quando a agenda foi lida e o período dela, para a Mesa desenhar a semana e dizer até onde sabe
+      ...(T.length && { agenda: { em: (window.Local ? Loja.get('conf', 'online')?.em : t) || 0, de: Math.max(Aulas.de || 0, t - 15 * 864e5), ate: Aulas.ate || 0 } }),
       pend: T.length ? Aulas.pend('', T).length : 0, notas: Loja.D.notas.size, ligado: !!Ponte.ligada, estudo };
   },
   async ponte() {
