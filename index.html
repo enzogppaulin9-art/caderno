@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="versao" content="24/12/2026 às 23:33">
+<meta name="versao" content="30/12/2026 às 12:13">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#ffc9b5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2730" media="(prefers-color-scheme: dark)">
@@ -1442,8 +1442,8 @@ document.addEventListener('keydown', ev => {
 // ---- imagens ----
 const Img = {
   a: null, pode() { return !!this.a; },
-  async enviar(arq) {
-    if (!/^image\//.test(arq.type)) throw new Error('Escolha um arquivo de imagem.');
+  // Foto grande, ou em um formato que nem todo lugar abre, vira JPG
+  async leve(arq) {
     let blob = arq;
     if (arq.size > 9e5 || !/^image\/(png|jpeg|webp|gif)$/.test(arq.type)) {
       const b = await createImageBitmap(arq).catch(() => { throw new Error('Este formato de imagem não abre no navegador. Tente JPG ou PNG.'); });
@@ -1451,6 +1451,11 @@ const Img = {
       const g = k.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, k.width, k.height); g.drawImage(b, 0, 0, k.width, k.height);
       blob = await new Promise(r => k.toBlob(r, 'image/jpeg', .86));
     }
+    return blob;
+  },
+  async enviar(arq) {
+    if (!/^image\//.test(arq.type)) throw new Error('Escolha um arquivo de imagem.');
+    const blob = await this.leve(arq);
     try { return (await this.a.upload(blob)).id; } catch (e) { throw new Error({ too_large: 'Essa imagem passa de 32 MB.', quota_or_state: 'O espaço para imagens acabou.', rate_limited: 'Muitos envios seguidos. Espere um pouco.' }[e?.code] || 'Não consegui enviar a imagem. Tente de novo.'); }
   }
 };
@@ -1573,6 +1578,27 @@ const Ler = (() => {
       const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(k, 0, -y); L.push(await new Promise(r => c.toBlob(r, 'image/jpeg', .85)));
     }
     return L;
+  }
+  // Um PDF maior do que dá para enviar vira outro, só com a imagem de cada página, na melhor qualidade que couber no teto
+  async function encolher(buf, teto, segue = () => true) {
+    const d = await abrirPdf(buf), n = d.numPages;
+    try {
+      for (const [larg, q] of [[1900, .82], [1500, .76], [1200, .7], [950, .6], [700, .5]]) {
+        const P = []; let s = 2000;
+        for (let i = 1; i <= n; i++) {
+          if (!segue()) return null; const v = (await d.getPage(i)).getViewport({ scale: 1 }), k = await desenhar(d, i, larg), b = await new Promise(r => k.toBlob(r, 'image/jpeg', q)); P.push({ b, w: k.width, h: k.height, pw: v.width, ph: v.height }); k.width = k.height = 0;
+          s += b.size + 700; if (s > teto || (i > 7 && s / i * n > teto * 1.15)) break; if (i % 4 === 0) await new Promise(r => setTimeout(r));
+        }
+        if (P.length === n && s <= teto) return pdfDeImagens(P);
+      }
+      return null;
+    } finally { d.destroy(); }
+  }
+  function pdfDeImagens(P) {
+    const X = [], onde = [0]; let pos = 0; const poe = x => { X.push(x); pos += typeof x === 'string' ? x.length : x.size; }, obj = (i, ...L) => { onde[i] = pos; poe(i + ' 0 obj\n'); L.forEach(poe); poe('\nendobj\n'); }, z = x => +x.toFixed(2);
+    poe('%PDF-1.4\n'); obj(1, '<</Type/Catalog/Pages 2 0 R>>'); obj(2, `<</Type/Pages/Count ${P.length}/Kids[${P.map((_, i) => 3 + i * 3 + ' 0 R').join(' ')}]>>`);
+    P.forEach((p, i) => { const a = 3 + i * 3, c = `q ${z(p.pw)} 0 0 ${z(p.ph)} 0 0 cm /I Do Q`; obj(a, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${z(p.pw)} ${z(p.ph)}]/Resources<</XObject<</I ${a + 2} 0 R>>>>/Contents ${a + 1} 0 R>>`); obj(a + 1, `<</Length ${c.length}>>stream\n${c}\nendstream`); obj(a + 2, `<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.b.size}>>stream\n`, p.b, '\nendstream'); });
+    const xr = pos, n = onde.length; poe(`xref\n0 ${n}\n0000000000 65535 f \n${onde.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`); return new Blob(X, { type: 'application/pdf' });
   }
   async function foto(blob) {
     const b = await createImageBitmap(blob).catch(() => { throw erro('Este formato de imagem não abre no navegador. Salve como JPG ou PNG.'); });
@@ -1704,7 +1730,7 @@ const Ler = (() => {
     for (const x of s.split(/[,;]/)) { const m = /^\s*(\d+)\s*(?:(?:-|–|a|até)\s*(\d+))?\s*$/.exec(x); if (!m) return null; for (let i = +m[1]; i <= Math.min(total, +(m[2] || m[1])); i++) if (i) S.add(i); }
     return S.size ? [...S].sort((a, b) => a - b) : null;
   }
-  return { arquivo, livro, emPedacos, abrirAosPedacos, abrirPdf, desenhar, fatias, paginas, semLetra };
+  return { arquivo, encolher, livro, emPedacos, abrirAosPedacos, abrirPdf, desenhar, fatias, paginas, semLetra };
 })();
 
 </script>
@@ -1817,7 +1843,7 @@ const rotF = f => f.tipo === 'gravacao' ? 'Gravação' : TIPOS_F[f.tipo] || 'Tex
 const QTDS = { 0: [0, 0], 8: [6, 9], 15: [12, 16], 25: [20, 26] };
 const MAX_IMG = 40, LIMITE = 190000, TETO = 245000, tamanho = s => new Blob([s]).size;
 const Aula = {
-  fontes: [], mat: '', titulo: '', pedido: '', qtd: 15, fase: 'form', passos: [], vivo: '', nota: '', feitos: [], falta: '', erro: '', ctl: null, fora: new Set(), usou: [], nota2: '', quem: '', ev: '', evQuis: false, nota3: '', pasta: null, pastas: null,
+  fontes: [], mat: '', titulo: '', pedido: '', qtd: 15, fase: 'form', passos: [], vivo: '', nota: '', feitos: [], falta: '', erro: '', ctl: null, fora: new Set(), usou: [], nota2: '', quem: '', ev: '', evQuis: false, nota3: '', pasta: null, pastas: null, ja: null,
 
   // ---- entrada ----
   async juntar(files, tipo) {
@@ -1840,8 +1866,8 @@ const Aula = {
     f.pronta.catch(e => { if (e?.name === 'AbortError') return; f.estado = 'erro'; f.msg = `${e?.nosso ? e.message : 'Não consegui preparar esta gravação.'} Você ainda pode soltar o arquivo na pasta da aula, direto no Drive.`; this.pinta(); }); this.pinta();
   },
   dizSom(f, t) { f.diz = t; const e = $(`#fontes [data-id="${f.id}"] small`); if (e) e.textContent = t; },
-  async doDrive(f, tipo) { const x = { id: Loja.novoId(), nome: String(f.title || 'Documento'), tipo: tipo || vagaPeloNome({ name: String(f.title || ''), type: String(f.mimeType || '') }), auto: !tipo, estado: 'lendo', pag: '', url: linkSeguro(f.viewUrl), did: f.id, mime: f.mimeType }; this.fontes.push(x); this.pinta(); try { Object.assign(x, await Drive.trazer(f), { estado: 'ok' }, tipo && { tipo }); } catch (e) { x.estado = 'erro'; x.msg = Drive.msg(e); } this.pinta(); },
-  limpar() { if (this.fase === 'form') this.fontes.forEach(f => f.som && !f.guardada && f.ctl.abort()); this.fontes = []; Object.assign(this, { titulo: '', pedido: '', fase: 'form', vivo: '', nota: '', feitos: [], falta: '', erro: '', usou: [], nota2: '', quem: '', ev: '', evQuis: false, nota3: '', pasta: null, erroForm: '' }); },
+  async doDrive(f, tipo) { const x = { id: Loja.novoId(), nome: String(f.title || 'Documento'), tipo: tipo || vagaPeloNome({ name: String(f.title || ''), type: String(f.mimeType || '') }), auto: !tipo, estado: 'lendo', pag: '', url: linkSeguro(f.viewUrl), did: f.id, pai: f.parentId || '', mime: f.mimeType }; this.fontes.push(x); this.pinta(); try { Object.assign(x, await Drive.trazer(f), { estado: 'ok' }, tipo && { tipo }); } catch (e) { x.estado = 'erro'; x.msg = Drive.msg(e); } this.pinta(); },
+  limpar() { if (this.fase === 'form') this.fontes.forEach(f => f.som && !f.guardada && f.ctl.abort()); this.fontes = []; Object.assign(this, { titulo: '', pedido: '', fase: 'form', vivo: '', nota: '', feitos: [], falta: '', erro: '', usou: [], nota2: '', quem: '', ev: '', evQuis: false, nota3: '', pasta: null, ja: null, erroForm: '' }); },
   pinta() { if (rota.nome === 'aula' && !ocupado()) Telas.aula(); else this.pintaVagas(); lateral(); },
   // Redesenha os espaços sem tirar o cursor do campo de páginas; uma lista aberta espera fechar
   pintaVagas() {
@@ -1885,6 +1911,9 @@ const Aula = {
     const F = this.fontes.filter(x => x.estado === 'ok' && !x.som), sons = this.fontes.filter(x => x.som && x.estado === 'ok' && !x.guardada), ctl = this.ctl = new AbortController(), signal = ctl.signal, ver = F.filter(x => this.aVer(x).length);
     const Pv = ver.map(x => ({ t: `${x.tipo === 'manuscrito' ? 'Ler' : 'Ver as imagens de'} ${x.nome.length > 34 ? x.nome.slice(0, 33) + '…' : x.nome}`, f: x })), Pc = { t: 'Resumir o material longo', oculto: true }, modelo = Saber.modelo(), refs = this.mat ? Saber.refs(this.mat).filter(x => !this.fora.has(x.id)) : [], Pr = { t: `Consultar o conhecimento de ${nomeMat(this.mat)}`, oculto: !refs.length }, Pn = { t: 'Escrever a nota' }, Pk = { t: 'Criar os cartões', oculto: !this.qtd };
     Object.assign(this, { fase: 'rodando', nota: '', feitos: [], passos: [...Pv, Pc, Pr, Pn, Pk], vivo: '', erro: '', falta: '', usou: [], nota2: '', quem: '' }); const vai = q => { this.passos.forEach(x => { if (x.s === 'agora') x.s = 'feito'; }); if (q) { q.s = 'agora'; q.oculto = false; } this.pintaPassos(); };
+    // A pasta e os arquivos vão para o Drive enquanto o Claude escreve
+    const ja = this.ja = Copia.ligada ? { F, mat: this.mat, titulo: this.titulo.trim(), pasta: this.pasta, fase: 'pasta', feito: 0, total: 0, erro: '' } : null;
+    if (ja) ja.fim = Copia.adiantar(ja, () => { if (ja.pasta && !this.pasta && this.fontes.includes(F[0])) { this.pasta = ja.pasta; if (this.pastas?.mat === ja.mat && !this.pastas.L.some(f => f.id === ja.pasta.pasta)) this.pastas.L.push({ id: ja.pasta.pasta, title: ja.pasta.pnome }); } if (this.ja === ja) situacaoAula(); });
     Telas.aula(); lateral(); scrollTo(0, 0);
     try {
       for (const q of Pv) { vai(q); await this.verImagens(q.f, q, signal); q.d = ''; }
@@ -1898,13 +1927,13 @@ const Aula = {
       }
       vai(Pn); const ev = this.ev && Aulas.E.find(e => e.id === this.ev); IA.usado = ''; const quer = IA.escolha, bruto = await IA.escrever(this.pedidoNota(T, modelo), { signal, ...IA.opc(), onText: t => { this.vivo = t; this.pintaVivo(); } }), { titulo, corpo } = arrumarNota(Saber.citar(bruto, this.usou), this.titulo.trim(), this.mat);
       this.quem = IA.usado ? `Escrita pelo ${IA.MODELOS[quer.m][0]}, com esforço ${IA.ESFORCOS[quer.e].toLowerCase()}.` : `O ${IA.MODELOS[quer.m][0]} não estava disponível, então outro modelo do Claude escreveu.`;
-      const n = criarNota({ titulo, corpo, mat: this.mat, aula: true }); this.nota = n.id; if (this.pasta) Loja.por('copias', { ...this.pasta, id: 'n-' + n.id, pmat: this.mat }, true); this.vivo = ''; if (ev && Aulas.marcar(ev.id, 'feita', n.id)) this.nota3 = `A aula de ${porExtenso(ev.ini)} está marcada como feita.`; this.guardarFontes(F, n.id, sons);
+      const n = criarNota({ titulo, corpo, mat: this.mat, aula: true }); this.nota = n.id; this.vivo = ''; if (ev && Aulas.marcar(ev.id, 'feita', n.id)) this.nota3 = `A aula de ${porExtenso(ev.ini)} está marcada como feita.`; this.guardarFontes(F, n.id, sons, ja);
       if (this.qtd) { vai(Pk); await this.cartoes(n, signal); } vai(null); this.fase = 'pronto';
     } catch (e) {
       if (!this.nota || !Loja.get('notas', this.nota)) { if (e?.code === 'cancelled' || e?.name === 'AbortError') this.fase = 'form'; else { this.fase = 'erro'; this.erro = msgAula(e); } }
       else { this.fase = 'pronto'; this.falta = e?.code === 'cancelled' ? 'Você parou antes dos cartões.' : 'A nota saiu, mas os cartões não. ' + msgAula(e); }
     }
-    this.ctl = null; lateral();
+    this.ctl = null; lateral(); if (this.fase === 'pronto') Copia.pronta(this.nota); else if (ja) ja.para = true;
     if (rota.nome === 'aula') { Telas.aula(); scrollTo(0, 0); } else if (this.fase === 'pronto') { const id = this.nota; aviso(`Nota pronta: ${Loja.get('notas', id)?.titulo}.`, 'Abrir', () => ir('nota-' + id)); } else if (this.fase === 'erro') aviso('A nota da aula não saiu.', 'Ver', () => ir('aula'));
   },
   async cartoes(n, signal) {
@@ -1940,29 +1969,48 @@ Responda só com a nota, sem comentários antes ou depois.
 
 ${T.map(x => `<fonte tipo="${TIPOS_F[x.f.tipo]}" arquivo="${x.f.nome.replace(/["<>]/g, '')}">\n${x.texto}\n</fonte>`).join('\n\n')}${E.length ? '\n\n' + Saber.bloco(E) : ''}`;
   },
-  async guardarFontes(F, id, sons = []) {
-    if (Loja.modo !== 'nuvem') return; const M = []; let cheio = false, falhou = 0;
+  async guardarFontes(F, id, sons = [], ja = null) {
+    if (Loja.modo !== 'nuvem') return; const M = [], escolhida = this.pasta, mat = this.mat; let cheio = false, falhou = 0;
+    // O que está subindo termina antes, para a nota saber onde cada arquivo ficou. Até lá, a rodada do Drive não mexe nela
+    let pasta = null; const liga = () => {
+      pasta = ja?.pasta || escolhida; if (!pasta) { if (ja) Loja.por('copias', { id: 'n-' + id, marca: 'c-' + F[0].id }, true); return; }
+      if (Loja.get('copias', 'n-' + id)?.pasta !== pasta.pasta) Loja.por('copias', { ...pasta, id: 'n-' + id, pmat: pasta.pmat ?? mat }, true); Loja.lista('copias').filter(c => c.jp?.pasta === pasta.pasta).forEach(c => Loja.tirar('copias', c.id));
+    };
+    if (ja) { ja.nota = id; Copia.espera.add(id); } liga(); if (ja) { await Promise.race([ja.fim, new Promise(r => setTimeout(r, 3e5))]); ja.para = true; liga(); }
+    const jaFoi = f => f.la?.length && f.la.length === f.partes && f.la.every(g => g.ok || g.so);
     for (const f of F) {
       const m = { id: f.id, nome: f.nome.slice(0, 160), tipo: f.tipo, ...(f.url && { url: f.url }), ...(f.vista && { visto: true }) }, arqs = [];
+      if (jaFoi(f)) { m.gd = f.la.map(({ ok, ...g }) => g); if (f.leve) Object.assign(m, { leve: f.leve, visto: true }); if (!f.vista && !f.leve && !f.la[0].so) { m.fora = true; M.push(m); continue; } }
       // O que já está no Drive continua lá: a nota só guarda onde
-      if (f.did) { m.gd = [{ id: f.did, url: f.url, mime: f.mime, nome: m.nome, i: 0 }]; if (!f.vista) { m.fora = true; M.push(m); continue; } }
-      if (Img.a && !cheio && !f.did && (f.imgs || f.pdf)) for (const a of f.arqs || []) try { arqs.push(f.imgs ? await Img.enviar(a) : (await Img.a.upload(new Blob([f.pdf], { type: 'application/pdf' }))).id); } catch (e) { cheio = true; }
+      else if (f.did) { m.gd = [{ id: f.did, url: f.url, mime: f.mime, nome: m.nome, i: 0 }]; if (!f.vista) { m.fora = true; M.push(m); continue; } }
+      // Chegou ao Drive, mas não abriu igual de volta: o caderno guarda o original também, sem enviar outra vez
+      const veio = (k, i) => { const g = f.la?.find(g => g.i === i); if (g) Loja.por('copias', { id: k, arq: g.id, url: g.url, h: '1', em: Date.now(), nome: m.nome.slice(0, 120), fica: true }, true); };
+      if (Img.a && !cheio && !f.did && !m.gd && (f.imgs || f.pdf)) for (const [i, a] of (f.arqs || []).entries()) try { const b = f.imgs ? await Img.enviar(a) : (await Img.a.upload(new Blob([f.pdf], { type: 'application/pdf' }))).id; arqs.push(b); veio('a-' + b, i); } catch (e) { cheio = true; }
+      if (f.la?.[0]?.txt && !m.gd) veio('f-' + f.id, 0);
       if (arqs.length) Object.assign(m, { arqs, pdf: !!f.pdf });
       let t = this.textoDe(f); if (tamanho(t) > 235000) { while (tamanho(t) > 230000) t = t.slice(0, Math.floor(t.length * .95)); t += '\n\n[o resto não coube]'; }
       try { await Loja.guardarFonte({ id: f.id, nome: m.nome, tipo: f.tipo, texto: t, criado: Date.now() }); m.tam = tamanho(t); M.push(m); } catch (e) { falhou++; }
     }
     // Gravações que esperavam nesta pasta passam a ser desta nota
-    const P = this.pasta?.pasta, em = Date.now(); if (P) for (const r of Loja.lista('copias').filter(c => c.aula === P)) { M.push({ id: r.id.slice(2), nome: r.nome, tipo: 'gravacao', em, gd: [{ id: r.arq, url: r.url, mime: r.mime || 'audio/ogg', nome: r.nome, i: 0, som: true }] }); Loja.tirar('copias', r.id); }
+    const P = pasta?.pasta, em = Date.now(); if (P) for (const r of Loja.lista('copias').filter(c => c.aula === P)) { M.push({ id: r.id.slice(2), nome: r.nome, tipo: 'gravacao', em, gd: [{ id: r.arq, url: r.url, mime: r.mime || 'audio/ogg', nome: r.nome, i: 0, som: true }] }); Loja.tirar('copias', r.id); }
     for (const f of sons) M.push({ id: f.id, nome: f.nome.slice(0, 160), tipo: 'gravacao', gd: [] });
     const n = Loja.get('notas', id); if (n && M.length) Loja.por('notas', { ...n, fontes: [...(n.fontes || []), ...M] });
     if (Copia.ligada && n) {
-      for (const f of F) if (!f.did && !f.imgs && !f.pdf && f.arqs?.[0] && /\.(pptx|docx)$/i.test(f.nome)) Copia.enviarFonte(id, f, f.arqs[0]);
+      for (const f of F) if (!f.did && !jaFoi(f) && !f.imgs && !f.pdf && f.arqs?.[0] && /\.(pptx|docx)$/i.test(f.nome)) Copia.enviarFonte(id, f, f.arqs[0]);
       for (const f of sons) { Copia.prep.add(f.id); f.pronta.then(b => Copia.enviarFonte(id, f, b), e => Copia.mudaFonte(id, f.id, x => ({ ...x, naoFoi: e?.nosso ? e.message : 'Não consegui preparar esta gravação.' }))).finally(() => { Copia.prep.delete(f.id); situacaoAula(); }); }
-      setTimeout(() => Copia.anda('ja')); situacaoAula();
+      Copia.espera.delete(id); setTimeout(() => Copia.anda('ja')); situacaoAula();
     }
+    Copia.espera.delete(id);
     if (falhou) aviso('A nota está salva, mas uma das fontes não pôde ser guardada junto dela.'); else if (cheio) aviso('Guardei só o texto de uma das fontes. O arquivo original não coube.');
   },
   foto() { let s = 0; return this.fase !== 'form' ? null : { mat: this.mat, ev: this.ev, evQuis: this.evQuis, titulo: this.titulo, pedido: this.pedido, qtd: this.qtd, pasta: this.pasta, fontes: this.fontes.filter(f => f.estado === 'ok' && !f.som && !f.pdf && !f.imgs && (s += (f.texto || JSON.stringify(f.pags)).length) < 150000).map(({ arqs, ...f }) => f) }; },
+
+  // O que está indo para a pasta da aula enquanto o Claude escreve
+  dizJa() {
+    const J = this.ja; if (!J) return ''; const p = J.pasta, onde = p ? [Copia.cf?.nome, J.mat && nomeMat(J.mat), p.pnome].filter(Boolean).map(esc).join(' / ') : '', erro = J.fase === 'erro', para = this.fase === 'erro';
+    const t = erro ? `${esc(J.erro)}${para ? '' : ' O caderno tenta de novo quando a nota ficar pronta.'}` : !p ? (para ? '' : 'Criando a pasta desta aula no Drive…') : J.fase === 'pronto' ? `Os materiais já estão em ${onde}.${para ? '' : ' A nota final entra lá assim que ficar pronta.'}` : para ? `O que chegou ao Drive está em ${onde}.` : `Pasta criada: ${onde}. ${J.total ? `Guardando ${Math.min(J.feito + 1, J.total)} de ${plural(J.total, 'arquivo', 'arquivos')}…` : ''}`;
+    return t && `<p${erro ? ' class="erro"' : ' role="status"'}>${t}${linkSeguro(p?.purl) ? ` <a href="${esc(p.purl)}" target="_blank" rel="noopener noreferrer">Abrir no Drive</a>` : ''}</p>`;
+  },
 
   pintaPassos() { const u = $('#passos'); if (u) u.innerHTML = this.passos.filter(p => !p.oculto).map(p => `<li class="${p.s || ''}"><i></i><span>${esc(p.t)}${p.d && p.s === 'agora' ? `<small>${esc(p.d)}</small>` : ''}</span></li>`).join(''); },
   pintaVivo() { if (this.tv) return; this.tv = setTimeout(() => { this.tv = 0; const v = $('#vivo'); if (v && this.fase === 'rodando') { v.hidden = !this.vivo; MD.por(v, Saber.citar(this.vivo.replace(/^```\w*\n/, ''), this.usou), { achar: achaNota }); } }, 350); }
@@ -2008,7 +2056,7 @@ function consultaAula() {
 }
 // Onde a aula fica no Drive: uma pasta nova ou uma que já existe e ainda não tem nota
 function campoPasta() {
-  const a = Aula; if (!Drive.m || Loja.modo !== 'nuvem') return ''; if (!Copia.ligada) return '<div class="rot"><span>Pasta no Drive</span><p class="ajuda">Slides, transcrições e gravações podem ficar na pasta do período no seu Google Drive. <button type="button" class="elo" data-a="drive-la">Escolher a pasta</button></p></div>'; if (!a.mat) return '';
+  const a = Aula; if (!Drive.m || Loja.modo !== 'nuvem') return ''; if (!Copia.ligada) return '<div class="rot"><span>Pasta no Drive</span><p class="ajuda">Slides, transcrições e gravações podem ficar na pasta do período no seu Google Drive. <button type="button" class="elo" data-a="drive-la">Escolher a pasta</button></p></div>'; if (!a.mat) return '<p class="ajuda">Escolha a matéria para a aula ir para a pasta certa no Drive.</p>';
   const L = a.pastas?.mat === a.mat ? a.pastas.L : null, N = numAula(a.titulo) || Math.max(0, ...(L || []).map(f => numAula(f.title))) + 1, U = Copia.usadas(), livres = (L || []).filter(f => !U.has(f.id) || f.id === a.pasta?.pasta).sort((x, y) => numAula(y.title) - numAula(x.title) || x.title.localeCompare(y.title, 'pt'));
   return `<label>Pasta no Drive<select id="au-pasta"><option value="">Nova: ${esc(L ? Copia.nomeAula(a.titulo || 'título da nota', N) : 'Aula com o próximo número')}</option>${livres.map(f => `<option value="${esc(f.id)}"${f.id === a.pasta?.pasta ? ' selected' : ''}>${esc(f.title)}</option>`).join('')}</select></label>`;
 }
@@ -2027,18 +2075,28 @@ A['som-guardar'] = async () => {
 };
 // Em que pé está a pasta da aula
 function linhaDrive(n) {
-  if (!Copia.ligada) return ''; const { c, falta, mem, fora, falhou } = Copia.daNota(n), p = /^(pausa|sumiu)$/.test(Copia.fase) ? Copia.erro : falhou, onde = [Copia.cf.nome, n.mat && nomeMat(n.mat), c?.pnome].filter(Boolean).map(esc).join(' / ');
-  return `<p${p ? ' class="erro"' : ''}>${p ? esc(p) + (mem ? ' Se fechar a página agora, anexe de novo depois.' : '') : falta ? `Guardando ${plural(falta, 'arquivo', 'arquivos')} no Drive.${mem ? ' Não feche a página até terminar.' : ''}` : c?.arq ? `Tudo em ${onde}.` : 'Vai para o Drive em instantes.'}${linkSeguro(c?.purl || c?.url) ? ` <a href="${esc(c.purl || c.url)}" target="_blank" rel="noopener noreferrer">Abrir no Drive</a>` : ''}</p>${fora.map(([a, m]) => `<p class="ajuda">“${esc(a)}” ficou fora do Drive. ${esc(m)}</p>`).join('')}`;
+  if (!Copia.ligada) return ''; if (Copia.espera.has(n.id) && Aula.nota === n.id && Aula.ja) return Aula.dizJa(); const { c, falta, mem, fora, falhou } = Copia.daNota(n), p = /^(pausa|sumiu)$/.test(Copia.fase) ? Copia.erro : falhou, onde = [Copia.cf.nome, n.mat && nomeMat(n.mat), c?.pnome].filter(Boolean).map(esc).join(' / ');
+  return `<p${p ? ' class="erro"' : ''}>${p ? esc(p) + (mem ? ' Se fechar a página agora, anexe de novo depois.' : '') : falta ? `Guardando ${plural(falta, 'arquivo', 'arquivos')} no Drive.${mem ? ' Não feche a página até terminar.' : ''}` : c?.arq ? `Tudo em ${onde}.` : c?.pasta ? 'Os materiais já estão na pasta. A nota entra em instantes.' : 'Vai para o Drive em instantes.'}${linkSeguro(c?.purl || c?.url) ? ` <a href="${esc(c.purl || c.url)}" target="_blank" rel="noopener noreferrer">Abrir no Drive</a>` : ''}</p>${fora.map(([a, m]) => `<p class="ajuda">“${esc(a)}” ficou fora do Drive. ${esc(m)}</p>`).join('')}${(n.fontes || []).filter(f => f.leve).map(f => `<p class="ajuda">“${esc(f.nome)}” foi em uma versão leve, só com a imagem das páginas: o original tem ${f.leve} MB, e o limite por arquivo é 16 MB.</p>`).join('')}`;
 }
-function situacaoAula() { const e = $('#au-gd'), n = Aula.nota && Loja.get('notas', Aula.nota); if (e && n) e.innerHTML = linhaDrive(n); }
+function situacaoAula() { const e = $('#au-gd'), n = Aula.nota && Loja.get('notas', Aula.nota); if (e) e.innerHTML = n ? linhaDrive(n) : Aula.dizJa(); }
+// Uma aula que já tem pasta e arquivos, mas a página fechou ou a nota falhou antes do fim
+function semNota() {
+  const L = Copia.ligada ? Loja.lista('copias').filter(c => c.jp && c.jp.pasta !== Aula.pasta?.pasta).sort((a, b) => b.em - a.em).slice(0, 3) : [];
+  return L.map(c => `<div class="convite"><p>“${esc(c.jp.pnome)}”${c.mat && materia(c.mat) ? ` de ${esc(nomeMat(c.mat))}` : ''} ficou sem nota. Os arquivos que chegaram estão na pasta do Drive.</p><p class="acoes"><button class="bt" data-a="aula-retoma" data-id="${esc(c.id)}">Fazer a nota agora</button><button class="bt leve" data-a="aula-dispensa" data-id="${esc(c.id)}">Não mostrar mais</button></p></div>`).join('');
+}
+A['aula-dispensa'] = el => { Loja.tirar('copias', el.dataset.id); el.closest('.convite').remove(); };
+A['aula-retoma'] = async el => {
+  const r = Loja.get('copias', el.dataset.id); if (!r) return; el.disabled = true;
+  try { const f = await Copia.ver(r.jp.pasta); if (!f || f.trashed) { Loja.tirar('copias', r.id); aviso('Essa pasta não está mais no Drive.'); return Telas.aula(); } Pastas.P.set(f.id, f); Pastas.mat = r.mat || ''; Copia.F.delete(f.id); el.dataset.id = f.id; await A['pasta-fazer'](el); el.dataset.id = r.id; } catch (e) { aviso(Drive.msg(e)); el.disabled = false; }
+};
 function botaoAula() { const S = Aula.fontes.filter(f => f.som && f.estado === 'ok' && !f.guardada), g = $('#au-som'), b = $('#au-vai'), e = $('#au-erro'), le = Aula.fontes.some(f => f.estado === 'lendo' && !f.som); if (g) { g.hidden = !S.length || Aula.fontes.some(f => !f.som); } if (b) b.disabled = le || !Aula.fontes.some(f => f.estado === 'ok' && !f.som); if (e) e.textContent = Aula.erroForm || ''; const u = $('#au-junta'); if (u) u.textContent = juntas(); }
 Telas.aula = () => {
   const a = Aula, M = $('#main'), n = a.nota && Loja.get('notas', a.nota);
   if (a.fase === 'rodando') {
-    M.innerHTML = `<section class="campo aula"><div class="dentro"><div class="fala"><h1>Montando a nota</h1><p>Leva alguns minutos. Você pode usar o resto do caderno enquanto isso, só não feche a página.</p><button class="bt claro" data-a="aula-para">Parar</button></div><ol id="passos"></ol></div></section><div class="pag"><article id="vivo" class="md" hidden></article></div>`;
+    M.innerHTML = `<section class="campo aula"><div class="dentro"><div class="fala"><h1>Montando a nota</h1><p>Leva alguns minutos. Você pode usar o resto do caderno enquanto isso, só não feche a página.</p><div id="au-gd">${n ? linhaDrive(n) : a.dizJa()}</div><button class="bt claro" data-a="aula-para">Parar</button></div><ol id="passos"></ol></div></section><div class="pag"><article id="vivo" class="md" hidden></article></div>`;
     a.pintaPassos(); if (a.vivo) a.pintaVivo(); return;
   }
-  if (a.fase === 'erro') { M.innerHTML = `<section class="campo aula"><div class="dentro"><div class="fala"><h1>A nota não saiu</h1><p>${esc(a.erro)}</p><p class="acoes"><button class="bt grande" data-a="aula-vai">Tentar de novo</button><button class="bt grande claro" data-a="aula-volta">Mudar os arquivos</button></p></div></div></section>`; return; }
+  if (a.fase === 'erro') { M.innerHTML = `<section class="campo aula"><div class="dentro"><div class="fala"><h1>A nota não saiu</h1><p>${esc(a.erro)}</p><div id="au-gd">${a.dizJa()}</div><p class="acoes"><button class="bt grande" data-a="aula-vai">Tentar de novo</button><button class="bt grande claro" data-a="aula-volta">Mudar os arquivos</button></p></div></div></section>`; return; }
   if (a.fase === 'pronto' && n) {
     const C = a.feitos.map(id => Loja.get('cartoes', id)).filter(Boolean), conf = (/^## Conferir\s*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(n.corpo)?.[1].match(/^- \[ \]/gm) || []).length;
     M.innerHTML = `<section class="campo aula pronta"><div class="dentro"><div class="fala"><h1>${esc(n.titulo)}</h1><p>${C.length ? `Nota escrita e ${plural(C.length, 'cartão criado', 'cartões criados')}${n.mat ? ' em ' + esc(nomeMat(n.mat)) : ''}. Os novos entram aos poucos, até ${cfg().novos} por dia.` : 'A nota está escrita.'}${conf ? ` Há ${plural(conf, 'ponto', 'pontos')} para conferir no fim dela.` : ''}</p>${a.nota2 || a.quem || a.nota3 ? `<p>${esc([a.nota3, a.nota2, a.quem].filter(Boolean).join(' '))}</p>` : ''}${a.falta ? `<p class="erro">${esc(a.falta)}</p>` : ''}<div id="au-gd">${linhaDrive(n)}</div>
@@ -2050,7 +2108,7 @@ Telas.aula = () => {
   M.innerHTML = `<section class="campo aula junta"><div class="dentro"><div class="fala"><h1>Nova aula</h1><p>Coloque a transcrição, os slides e as anotações, cada um no seu espaço. O Claude lê tudo junto e escreve uma nota só, com os cartões.</p>
     <p class="acoes"><label class="bt grande arq">Escolher tudo de uma vez<input type="file" id="au-arq" multiple accept="${ACEITA_F}"></label>${Drive.m ? '<button class="bt grande claro" data-a="drive" data-modo="fonte">Google Drive</button>' : ''}</p><p class="ajuda">O caderno separa cada um. Para marcar vários, segure o primeiro arquivo e toque nos outros; no computador, segure Ctrl ou arraste todos para cá. Se só der para pegar um por vez, repita: eles se somam.</p></div>
     <div class="vagas" id="fontes">${vagas()}</div></div></section>
-  <div class="pag"><div class="convite" id="au-som" hidden><p>O Claude não ouve áudio. Guarde a gravação na pasta da aula, transcreva no Gemini ou no NotebookLM e anexe o texto depois.</p><p class="acoes"><button class="bt" data-a="som-guardar">Guardar a gravação no Drive</button></p></div>
+  <div class="pag">${semNota()}<div class="convite" id="au-som" hidden><p>O Claude não ouve áudio. Guarde a gravação na pasta da aula, transcreva no Gemini ou no NotebookLM e anexe o texto depois.</p><p class="acoes"><button class="bt" data-a="som-guardar">Guardar a gravação no Drive</button></p></div>
     <section class="bloco"><header><h2>Como você quer a nota</h2></header><form id="f-aula"><div class="colunas iguais"><div><label>Matéria<select id="au-mat">${opcoesMat(a.mat, 'Escolha a matéria')}</select></label><div id="au-evt">${campoAula()}</div><div id="au-pst">${campoPasta()}</div><label>Título (opcional)<input id="au-tit" maxlength="120" placeholder="O Claude escolhe pelo assunto" value="${esc(a.titulo)}"></label>
       <label>Algo para levar em conta? (opcional)<textarea id="au-ped" rows="3" maxlength="1000" placeholder="Foque no que o professor disse que cai na prova">${esc(a.pedido)}</textarea></label></div>
       <div><div class="rot"><span id="au-ql">Cartões</span><div class="seg" role="radiogroup" aria-labelledby="au-ql">${Object.keys(QTDS).map(k => `<label><input type="radio" name="qtd" value="${k}"${+k === a.qtd ? ' checked' : ''}>${+k ? 'Uns ' + k : 'Nenhum'}</label>`).join('')}</div></div>
@@ -2062,7 +2120,7 @@ Telas.aula = () => {
 };
 document.addEventListener('input', e => { const k = { 'au-tit': 'titulo', 'au-ped': 'pedido' }[e.target.id]; if (k) Aula[k] = e.target.value; if (k === 'titulo') { const o = $('#au-pasta option'); if (o && Aula.pastas?.mat === Aula.mat) o.textContent = 'Nova: ' + Copia.nomeAula(Aula.titulo || 'título da nota', numAula(Aula.titulo) || Math.max(0, ...Aula.pastas.L.map(f => numAula(f.title))) + 1); } if (e.target.dataset?.k === 'pag') { const f = Aula.fontes.find(f => f.id === e.target.dataset.fonte); if (f) f.pag = e.target.value; Aula.erroForm = ''; botaoAula(); } });
 document.addEventListener('change', e => {
-  if (e.target.id === 'au-arq') { const F = [...e.target.files]; e.target.value = ''; e.target.blur(); Aula.juntar(F); } if (e.target.dataset?.para && e.target.type === 'file') { const F = [...e.target.files], k = e.target.dataset.para; e.target.value = ''; e.target.blur(); Aula.juntar(F, k); } if (e.target.id === 'au-mat') { Aula.mat = e.target.value; Aula.pasta = null; $('#au-ref').innerHTML = consultaAula(); $('#au-pst').innerHTML = campoPasta(); campoPasta.busca(); } if (e.target.id === 'au-pasta') { const f = Aula.pastas?.L.find(f => f.id === e.target.value); Aula.pasta = f ? daPasta(f) : null; if (f && !Aula.titulo.trim() && semNum(f.title)) { Aula.titulo = semNum(f.title).slice(0, 120); $('#au-tit').value = Aula.titulo; } } if (e.target.name === 'qtd') Aula.qtd = +e.target.value;
+  if (e.target.id === 'au-arq') { const F = [...e.target.files]; e.target.value = ''; e.target.blur(); Aula.juntar(F); } if (e.target.dataset?.para && e.target.type === 'file') { const F = [...e.target.files], k = e.target.dataset.para; e.target.value = ''; e.target.blur(); Aula.juntar(F, k); } if (e.target.id === 'au-mat') { Aula.mat = e.target.value; if (!Aula.pasta?.cedo) Aula.pasta = null; $('#au-ref').innerHTML = consultaAula(); $('#au-pst').innerHTML = campoPasta(); campoPasta.busca(); } if (e.target.id === 'au-pasta') { const f = Aula.pastas?.L.find(f => f.id === e.target.value); Aula.pasta = f ? daPasta(f) : null; if (f && !Aula.titulo.trim() && semNum(f.title)) { Aula.titulo = semNum(f.title).slice(0, 120); $('#au-tit').value = Aula.titulo; } } if (e.target.name === 'qtd') Aula.qtd = +e.target.value;
   if (e.target.name === 'ia' || e.target.name === 'esforco') Loja.por('conf', { ...cfg(), id: 'geral', [e.target.name]: e.target.value }, true); if (e.target.dataset?.ref) Aula.fora[e.target.checked ? 'delete' : 'add'](e.target.dataset.ref);
   if (e.target.dataset?.k === 'tipo') { const f = Aula.fontes.find(f => f.id === e.target.dataset.fonte); if (f && e.target.value) { f.tipo = e.target.value; Aula.erroForm = ''; e.target.blur(); Aula.pinta(); } }
 });
@@ -2072,8 +2130,9 @@ document.addEventListener('dragleave', e => { if (!e.relatedTarget) { document.b
 document.addEventListener('drop', e => { document.body.classList.remove('soltar'); $$('.vaga.sobre').forEach(v => v.classList.remove('sobre')); if (rota.nome === 'aula' && Aula.fase === 'form' && e.dataTransfer?.files.length) { e.preventDefault(); Aula.juntar(e.dataTransfer.files, e.target.closest?.('[data-vaga]')?.dataset.vaga); } });
 A['aula-vai'] = () => Aula.montar(); A['aula-para'] = () => Aula.ctl?.abort(); A['aula-volta'] = () => { Aula.fase = 'form'; Telas.aula(); };
 A['aula-nova'] = el => { const m = el?.dataset?.mat; if (Aula.fase === 'pronto' || Aula.fase === 'erro') Aula.limpar(); if (m !== undefined) { Aula.mat = m; Aula.evQuis = false; } rota.nome === 'aula' ? (Telas.aula(), scrollTo(0, 0)) : ir('aula'); };
-A['aula-cartoes'] = async el => { const n = Loja.get('notas', Aula.nota); el.disabled = true; el.textContent = 'Criando…'; try { await Aula.cartoes(n, new AbortController().signal); Aula.falta = ''; } catch (e) { Aula.falta = msgAula(e); } if (rota.nome === 'aula') Telas.aula(); };
-A['fonte-tira'] = el => { Aula.fontes.find(f => f.id === el.dataset.id)?.ctl?.abort(); Aula.fontes = Aula.fontes.filter(f => f.id !== el.dataset.id); Aula.erroForm = ''; el.blur(); Aula.pinta(); };
+A['aula-cartoes'] = async el => { const n = Loja.get('notas', Aula.nota); el.disabled = true; el.textContent = 'Criando…'; try { await Aula.cartoes(n, new AbortController().signal); Aula.falta = ''; Copia.pronta(n.id); } catch (e) { Aula.falta = msgAula(e); } if (rota.nome === 'aula') Telas.aula(); };
+A['fonte-tira'] = el => {
+  const x = Aula.fontes.find(f => f.id === el.dataset.id); x?.ctl?.abort(); if (x?.la?.length) { const L = x.la.splice(0); Copia.sozinho(async () => { for (const g of L) await Copia.jogar(g.id); }).catch(() => {}); } Aula.fontes = Aula.fontes.filter(f => f.id !== el.dataset.id); Aula.erroForm = ''; el.blur(); Aula.pinta(); };
 A['colar'] = el => { const tp = el?.dataset?.tipo; Dlg.abrir(`${topoDlg('Colar texto')}<form id="f-colar" data-rascunho><label>Texto<textarea id="co-txt" rows="10" required placeholder="Cole aqui a transcrição ou suas anotações"></textarea></label><label>O que é<select id="co-tipo">${Object.entries(TIPOS_F).map(([k, n]) => `<option value="${k}"${k === tp ? ' selected' : ''}>${n}</option>`).join('')}</select></label><footer><button class="bt">Anexar</button></footer></form>`, { classe: 'largo' }); $('#co-txt').focus();
   $('#f-colar').onsubmit = e => { e.preventDefault(); const t = $('#co-txt').value.trim(), k = $('#co-tipo').value; Dlg.fechar(); if (t) { Aula.fontes.push({ id: Loja.novoId(), nome: MD.limpo(t).slice(0, 48) + (t.length > 48 ? '…' : ''), tipo: k, texto: t, estado: 'ok', pag: '' }); Aula.pinta(); } }; };
 
@@ -2119,8 +2178,9 @@ const Drive = {
     const { p } = await this.chama('search_files', { query: `(${tipos.map(t => `mimeType = '${t}'`).join(' or ')})${s ? ` and (title contains '${s}' or fullText contains '${s}')` : ''}`, pageSize: 25, excludeContentSnippets: true, orderBy: 'modifiedTime desc' }); return Array.isArray(p.files) ? p.files.filter(f => f?.id) : [];
   },
   async baixar(id, mime) {
-    const { p, bruto } = await this.chama('download_file_content', { fileId: id, ...(mime && { exportMimeType: mime }) }), b64 = bruto.content?.find?.(b => b?.resource?.blob)?.resource.blob || p.content; if (!b64 || !/^[A-Za-z0-9+/=_\s-]{4,}$/.test(b64)) throw { code: 'sem_arquivo' };
-    return Uint8Array.from(atob(b64.replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const { p, bruto } = await this.chama('download_file_content', { fileId: id, ...(mime && { exportMimeType: mime }) }), b64 = bruto.content?.find?.(b => b?.resource?.blob)?.resource.blob || p.content; // Procura uma letra que não serve: conferir o texto inteiro de uma vez trava com arquivos de vários MB
+    if (typeof b64 !== 'string' || b64.length < 4 || /[^A-Za-z0-9+/=_\s-]/.test(b64)) throw { code: 'sem_arquivo' };
+    const s = atob(b64.replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u;
   },
   // Documento do Google vem como Markdown; o resto vem como arquivo e passa pelo mesmo leitor
   async trazer(f) {
@@ -3114,13 +3174,14 @@ A['tira-exemplo'] = () => {
    copias/<chave> = {arq, url, h, mod, em, nome, vai, sai, fora, fica}. Chaves: n-<nota>, a-<arquivo guardado>, f-<texto de uma fonte>, s-<item do Conhecimento>. Em n-<nota>, {pasta, purl, pnome, pdela, pmat, num} é a pasta da aula.
    h é o resumo do que foi copiado. "vai" fica marcado enquanto o Google não confirma, e "sai" guarda a versão antiga que ainda precisa ir para a lixeira: se o caderno fechar no meio, a próxima vez procura antes de criar de novo.
    Slides, PDFs, fotos e transcrições das aulas moram no Drive: o caderno envia, baixa de volta para conferir e só então apaga o que tinha aqui. Na nota, fonte.gd = [{id, url, mime, nome, i, txt, som}] diz onde estão, e fonte.fora = o texto não está mais no banco.
+   Uma aula nova não espera a nota: adiantar() cria a pasta e manda os arquivos assim que a pessoa pede. j-<fonte> = {jp: a pasta, mat, em} lembra a que ficou sem nota, se a página fechar no meio.
    Um documento que a pessoa editou no Drive nunca é apagado. Apagar uma nota aqui não apaga nada lá. */
 const PASTA = 'application/vnd.google-apps.folder', MEGA = 1048576, MAX_ENVIO = 16 * MEGA, MAX_TEXTO = 9e5;
 const chaveNome = s => semAcento(s).replace(/[^a-z0-9]+/g, ' ').trim(), RE_AULA = /^\s*aula\s*(?:n[º°.o]*\s*)?0*(\d{1,3})(?!\d)\s*[-–—:.,]*\s*/i;
 const numAula = s => +(RE_AULA.exec(s || '')?.[1] || 0), semNum = s => String(s || '').replace(RE_AULA, '').trim(), numPer = s => +(/(\d{1,2})\s*[°ºª.oa]{0,2}\s*(?:per[ií]odo|semestre)/i.exec(String(s || '').normalize('NFC'))?.[1] || 0);
 const Copia = {
   fase: 'parada', erro: '', agora: '', feito: 0, total: 0, falhou: new Map(), editados: [], roda: false, avisou: false, volta: 0, tent: 0,
-  quem: Loja.novoId(), vivas: new Set(), visto: new Map(), textos: new WeakMap(), rota: null, diaVisto: '', limpou: false, F: new Map(), mem: new Map(), prep: new Set(), op: null,
+  quem: Loja.novoId(), vivas: new Set(), visto: new Map(), textos: new WeakMap(), rota: null, diaVisto: '', limpou: false, F: new Map(), mem: new Map(), prep: new Set(), espera: new Set(), prontas: new Set(), outra: '', op: null,
   get cf() { return Loja.get('conf', 'drive') || null; },
   get ligada() { return !!(this.cf?.ligada && Drive.m && Loja.modo === 'nuvem'); },
   guardar(o) { Loja.por('conf', { pastas: {}, backups: [], ...this.cf, ...o, id: 'drive' }, true); },
@@ -3189,7 +3250,7 @@ const Copia = {
         return r.pasta;
       }
     }
-    const x = await this.novaAula(n.titulo, pai, 'c-' + n.id); poe({ ...x, pmat: mat }); return x.pasta;
+    const x = await this.novaAula(n.titulo, pai, r.marca || 'c-' + n.id); poe({ ...x, pmat: mat }); return x.pasta;
   },
   async doItem(n) { return this.eAula(n) ? this.daAula(n) : this.daMateria(n.mat); },
   async dasImagens(n) { return this.eAula(n) ? this.daAula(n) : this.pasta('img-' + (materia(n.mat) ? n.mat : 'sem.' + await this.raiz()), 'Imagens do caderno', await this.daMateria(n.mat)); },
@@ -3200,17 +3261,17 @@ const Copia = {
     const L = [], t = Date.now(), C = new Map(), postos = new Set(), rec = k => { const r = Loja.get('copias', k); return r && !r.vai && !r.sai ? r : null; };
     for (const c of Loja.lista('cartoes')) if (c.nota) C.has(c.nota) ? C.get(c.nota).push(c) : C.set(c.nota, [c]);
     const poe = x => { const f = this.falhou.get(x.k); if (postos.has(x.k) || (f && f.h === x.h && !tudo)) return; postos.add(x.k); L.push(x); };
-    const arquivo = (id, nome, pai, o) => { const r = rec('a-' + id); if (r && (r.fora || r.fica || (r.arq && !o))) return; poe({ k: 'a-' + id, h: '1', nome, monta: () => this.original(id, nome, pai), ...o }); };
+    const arquivo = (id, nome, pai, o) => { const r = rec('a-' + id); if (r && (r.fora || r.fica || (r.arq && !o))) return; poe({ k: 'a-' + id, h: '1', nome, monta: () => this.original(id, nome, pai, o?.leve), ...o }); };
     for (const [k, m] of this.mem) poe({ k, h: '1', nome: m.nome, mem: true, monta: async () => this.pacote(m.blob, m.nome, await m.pai()), depois: a => m.feito(a) });
     for (const n of Loja.lista('notas')) {
-      if (n.ex || !(n.titulo.trim() || n.corpo.trim())) continue;
+      if (n.ex || this.espera.has(n.id) || !(n.titulo.trim() || n.corpo.trim())) continue;
       const k = 'n-' + n.id, cs = (C.get(n.id) || []).sort((a, b) => a.criado - b.criado || (a.ord || 0) - (b.ord || 0)), r = Loja.get('copias', k), nome = n.titulo.trim() || 'Sem título';
       const h = Docs.resumo([this.resumoDe(n, n => n.titulo + '\n' + n.corpo), materia(n.mat) ? n.mat : '', ...cs.map(c => this.resumoDe(c, c => [c.tipo, c.q, c.a, c.txt, c.extra].join('\n')))].join('|'));
       // Espera a nota parar de mudar por um minuto e meio, para não criar um documento a cada frase
       let v = this.visto.get(k); if (!v || v.h !== h) this.visto.set(k, v = { h, em: v ? t : Math.max(n.mod || 0, ...cs.slice(-3).map(c => c.criado || 0)) });
-      if ((r?.h !== h || r.vai || r.sai) && (tudo || t - v.em > 9e4)) poe({ k, h, nome, monta: () => this.documento(n, cs) });
+      if ((r?.h !== h || r.vai || r.sai) && (tudo || this.prontas.has(n.id) || t - v.em > 9e4)) poe({ k, h, nome, monta: () => this.documento(n, cs) });
       for (const f of n.fontes || []) {
-        (f.arqs || []).forEach((id, i, T) => arquivo(id, f.nome + (T.length > 1 ? ` (${i + 1})` : ''), () => this.daAula(n), { depois: a => this.soltarArq(n.id, f.id, id, i, a) }));
+        (f.arqs || []).forEach((id, i, T) => arquivo(id, f.nome + (T.length > 1 ? ` (${i + 1})` : ''), () => this.daAula(n), { leve: true, depois: a => this.soltarArq(n.id, f.id, id, i, a) }));
         // O texto de um PDF sai dele de novo quando alguém abre; o que o Claude leu de uma foto ou da letra à mão, não
         const kf = 'f-' + f.id, rf = rec(kf), orig = f.gd?.some(g => !g.txt && !g.so); if (f.fora || f.tipo === 'gravacao' || rf?.fica || rf?.fora || this.mem.has('o-' + f.id)) continue;
         if (f.tipo === 'manuscrito' || f.visto || !(orig || f.arqs?.length)) poe({ k: kf, h: '1', nome: f.nome, monta: async () => { const o = await Loja.lerFonte(f.id); return o?.texto ? this.texto(orig || f.arqs?.length ? f.nome.replace(/\.\w{2,4}$/, '') + ' (texto lido)' : f.nome.replace(/\.(txt|vtt|srt|md)$/i, ''), o.texto, await this.daAula(n)) : { nada: () => this.mudaFonte(n.id, f.id, x => ({ ...x, fora: true, tam: 0 })) }; }, depois: a => this.soltarTexto(n.id, f.id, a) });
@@ -3263,20 +3324,69 @@ const Copia = {
     }
   },
   // Mexer nas pastas fora da rodada, sem criar a mesma pasta duas vezes
-  async sozinho(fn) { while (this.roda) await new Promise(r => setTimeout(r, 250)); this.roda = true; try { return await fn(); } finally { this.roda = false; } },
+  async sozinho(fn) { while (this.roda) await new Promise(r => setTimeout(r, 250)); this.roda = true; try { return await fn(); } finally { this.solta(); } },
+  // Um pedido que chegou no meio de outra rodada anda logo depois dela
+  solta() { this.roda = false; const o = this.outra; if (o) { this.outra = ''; setTimeout(() => this.anda(o)); } },
+  // A nota que o Claude acabou não espera o minuto e meio de quem ainda está escrevendo
+  pronta(id) { if (this.ligada) { this.prontas.add(id); this.anda('ja'); } },
+
+  // ---- a aula que ainda está virando nota ----
+  // J = {F: fontes, mat, titulo, pasta, fase, feito, total, erro, para}. Em cada fonte, la = [{id, url, mime, nome, i, ok}] diz o que já chegou e ok, que abre de volta
+  async adiantar(J, muda) {
+    const diz = o => { Object.assign(J, o); muda(); }, marca = 'c-' + J.F[0].id;
+    await this.sozinho(async () => {
+      try {
+        if (J.para) return; J.pasta ||= Aula.fontes.includes(J.F[0]) && Aula.pasta || null; if (!J.pasta) J.pasta = { ...await this.novaAula(J.titulo, await this.daMateria(J.mat), marca), pmat: J.mat, cedo: true };
+        const P = J.pasta.pasta, L = J.F.filter(f => this.levar(f, P)); diz({ fase: 'envio', total: L.length });
+        for (const f of L) {
+          if (J.para) return; J.agora = f.nome; muda();
+          try { await this.mandar(f, P, J); } catch (e) { if (!this.soDele(e)) throw e; }
+          if (f.la?.length && !J.nota && !Loja.get('copias', 'j-' + J.F[0].id)) Loja.por('copias', { id: 'j-' + J.F[0].id, jp: J.pasta, mat: J.mat, em: Date.now() }, true);
+          diz({ feito: J.feito + 1 });
+        }
+        diz({ fase: 'pronto', faltou: L.some(f => f.la?.length !== f.partes) });
+      } catch (e) { diz({ fase: 'erro', erro: this.msg(e) }); }
+    });
+  },
+  // Do Drive, só vai uma cópia dos slides e das anotações que estão fora da pasta da aula
+  levar: (f, pasta) => f.did ? !!(f.pai && f.pai !== pasta && ['slides', 'manuscrito'].includes(f.tipo) && (f.pdf || f.imgs || f.arqs?.[0])) : !!(f.pdf || f.imgs || f.arqs?.[0] || f.texto),
+  async partes(f, J) {
+    const sem = s => String(s || '').replace(/\.(pdf|png|jpe?g|webp|gif|heic|heif|bmp)$/i, ''), ext = { 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
+    if (f.imgs) { const L = []; for (const a of f.arqs || []) { const b = await Img.leve(a); L.push({ nome: `${sem(a.name) || sem(f.nome)}.${ext[b.type.split(';')[0]] || 'jpg'}`, b }); } return L; }
+    if (f.pdf) {
+      if (f.pdf.byteLength <= MAX_ENVIO) return [{ nome: sem(f.nome) + '.pdf', b: new Blob([f.pdf], { type: 'application/pdf' }) }];
+      const b = f.menor ||= await Ler.encolher(f.pdf, MAX_ENVIO - MEGA, () => !J.para); if (J.para) return []; if (!b) throw this.erroDe('Este PDF não coube no limite de 16 MB.'); f.leve = Math.ceil(f.pdf.byteLength / MEGA); return [{ nome: sem(f.nome) + ' (versão leve).pdf', b }];
+    }
+    const a = f.arqs?.[0], o = a && /\.(pptx|docx)$/i.exec(a.name || f.nome); if (o) return [{ nome: a.name || f.nome, b: a, tipo: a.type || OFF + (/pptx/i.test(o[1]) ? 'presentationml.presentation' : 'wordprocessingml.document'), so: true }];
+    return [{ nome: f.nome.replace(/\.(txt|vtt|srt|md|html?)$/i, ''), t: f.texto }];
+  },
+  async mandar(f, pasta, J) {
+    const U = f.la ||= []; if (U.length && f.laEm !== pasta) for (const g of U) await this.chama('update_file', { fileId: g.id, parentId: pasta }); f.laEm = pasta;
+    if (U.length && U.length === f.partes) return; const P = await this.partes(f, J); f.partes = P.length || 1;
+    for (const [i, p] of P.entries()) {
+      if (U.some(g => g.i === i)) continue; if (J.para) return; const marca = `j-${f.id}-${i}`, q = await (p.b ? this.pacote(p.b, p.nome, pasta) : this.texto(p.nome, p.t, pasta)); if (q.fora) throw this.erroDe(q.fora);
+      // Se uma tentativa anterior ficou sem resposta, procura antes de criar de novo
+      const r = ((f.tentei ||= []).includes(i) && await this.achar(marca)) || (f.tentei.push(i), await this.criar(marca, q)), ok = await this.confere(r.id, p.b ? new Uint8Array(await p.b.arrayBuffer()) : new TextEncoder().encode(p.t));
+      U.push({ id: r.id, url: this.link(r), mime: p.b ? p.tipo || p.b.type.split(';')[0] : 'text/plain', nome: q.title, i, ok, ...(!p.b && { txt: true }), ...(p.so && !ok && { so: true }) });
+    }
+    f.menor = null;
+  },
+  // O texto de uma fonte que ainda está no banco e vai para a pasta
+  textoFalta(f) { const k = 'f-' + f.id; if (f.fora || !f.tam || f.tipo === 'gravacao' || this.falhou.has(k) || Loja.get('copias', k)?.fica) return false; return f.tipo === 'manuscrito' || !!f.visto || !f.arqs?.length; },
   // Como está a pasta de uma aula, para a tela da aula e a nota
-  daNota(n) { const c = Loja.get('copias', 'n-' + n.id), F = n.fontes || [], falta = F.filter(f => f.arqs?.some(id => { const r = Loja.get('copias', 'a-' + id); return !r?.fica && !r?.fora; }) || this.mem.has('o-' + f.id) || this.prep.has(f.id)).length; return { c, falta, mem: F.some(f => this.mem.has('o-' + f.id) || this.prep.has(f.id)), fora: F.filter(f => f.naoFoi).map(f => [f.nome, f.naoFoi]).concat(F.flatMap(f => (f.arqs || []).map(id => [f.nome, Loja.get('copias', 'a-' + id)?.fora]).filter(x => x[1]))), falhou: F.map(f => this.falhou.get('o-' + f.id)).find(Boolean)?.msg || '' }; },
+  daNota(n) { const c = Loja.get('copias', 'n-' + n.id), F = n.fontes || [], falta = F.filter(f => f.arqs?.some(id => { const r = Loja.get('copias', 'a-' + id); return !r?.fica && !r?.fora; }) || this.mem.has('o-' + f.id) || this.prep.has(f.id) || this.textoFalta(f)).length; return { c, falta, mem: F.some(f => this.mem.has('o-' + f.id) || this.prep.has(f.id)), fora: F.filter(f => f.naoFoi).map(f => [f.nome, f.naoFoi]).concat(F.flatMap(f => (f.arqs || []).map(id => [f.nome, Loja.get('copias', 'a-' + id)?.fora]).filter(x => x[1]))), falhou: F.map(f => this.falhou.get('o-' + f.id)).find(Boolean)?.msg || '' }; },
 
   // ---- como cada coisa vai ----
   texto(nome, t, parentId) { const b = tamanho(t); return b > MAX_TEXTO ? this.pacote(new Blob([t], { type: 'text/plain' }), nome + '.txt', parentId) : { title: nome.replace(/\.txt$/i, '') + '.txt', contentMimeType: 'text/plain', disableConversionToGoogleType: true, textContent: t, parentId }; },
   async pacote(b, title, parentId) {
+    if (b.size > MAX_ENVIO && /\.pptx$/i.test(title)) return { fora: `Tem ${Math.ceil(b.size / MEGA)} MB, e o limite por arquivo é 16 MB. Exporte como PDF e anexe: o PDF o caderno encolhe sozinho.` };
     if (this.rota === null) try { this.rota = !!(await Drive.m.listTools())?.fileArgs; } catch (e) {}
     const tipo = (b.type || 'application/octet-stream').split(';')[0], som = /^(audio|video)\//.test(tipo), base = { title, contentMimeType: tipo, disableConversionToGoogleType: true, parentId };
     if (b.size > 7e5) { if (b.size > MAX_ENVIO) return { fora: `Tem ${Math.ceil(b.size / MEGA)} MB, e o limite por arquivo é 16 MB.` }; if (!this.rota) throw this.erroDe('Este aparelho só envia arquivos pequenos. Abra o caderno em outro para enviar este.'); return { ...base, base64Content: { $file: { data: b, name: som ? 'arquivo.bin' : 'arquivo.' + (/\.(\w{2,5})$/.exec(title)?.[1] || 'bin'), type: som ? 'application/octet-stream' : tipo } } }; }
     return { ...base, base64Content: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = no; r.readAsDataURL(b); }) };
   },
-  async original(id, nome, pai) {
-    const r = await fetch('/_blob/' + id); if (r.status === 404) return { fora: 'O arquivo não está mais no caderno.' }; if (!r.ok) throw this.erroDe('Não consegui abrir este arquivo no caderno.'); const b = await r.blob(); if (b.size > MAX_ENVIO) return this.pacote(b, nome); const ext = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' }[b.type.split(';')[0]];
+  async original(id, nome, pai, leve) {
+    const r = await fetch('/_blob/' + id); if (r.status === 404) return { fora: 'O arquivo não está mais no caderno.' }; if (!r.ok) throw this.erroDe('Não consegui abrir este arquivo no caderno.'); const b = await r.blob(); if (b.size > MAX_ENVIO) { const m = leve && /pdf/.test(b.type) && await Ler.encolher(await b.arrayBuffer(), MAX_ENVIO - MEGA).catch(() => null); return m ? this.pacote(m, nome.replace(/\.pdf$/i, '') + ' (versão leve).pdf', await pai()) : this.pacote(b, nome); } const ext = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' }[b.type.split(';')[0]];
     return this.pacote(b, nome.replace(/\.(pdf|png|jpe?g|webp|gif)$/i, '') + (ext ? '.' + ext : ''), await pai());
   },
   // A nota vira HTML simples, que o Google transforma em documento
@@ -3352,7 +3462,8 @@ const Copia = {
   // ---- a rodada ----
   // anda(true) envia tudo agora; anda('ja') começa agora, mas ainda espera a nota que está sendo escrita
   async anda(tudo) {
-    if (this.roda || !this.ligada || (!tudo && (document.hidden || (this.fase === 'pausa' && Date.now() < this.volta)))) return;
+    if (this.roda) { if (tudo && this.outra !== true) this.outra = tudo; return; }
+    if (!this.ligada || (!tudo && (document.hidden || (this.fase === 'pausa' && Date.now() < this.volta)))) return;
     if (tudo) { this.falhou.clear(); this.tent = 0; }
     // Registro de nota que já não existe: a cópia fica no Drive e o caderno só deixa de acompanhar
     if (!this.limpou) { this.limpou = true; Loja.lista('copias').filter(c => c.id.startsWith('n-') && !Loja.get('notas', c.id.slice(2))).forEach(c => Loja.tirar('copias', c.id)); }
@@ -3364,7 +3475,7 @@ const Copia = {
       // Uma coisa puxa a outra: com o PDF guardado, o texto dele pode sair
       for (let volta = 0; L.length && volta < 4 && this.ligada; volta++, L = this.lista(false), this.total += L.length) for (const x of L) {
         if (!this.ligada) break; this.agora = x.nome; this.pinta(); if (this.feito && this.feito % 8 === 0) await Loja.vez('drive', this.quem, 12e4);
-        try { await (x.so ? x.so() : this.um(x)); this.falhou.delete(x.k); seguidas = 0; } catch (e) { if (!this.soDele(e)) throw e; this.falhou.set(x.k, { h: x.h, nome: x.nome, msg: this.msg(e) }); if (++seguidas > 2) throw this.erroDe(this.msg(e) === this.msg({ code: 'tool_error' }) ? 'O Google Drive recusou vários envios seguidos.' : this.msg(e), { para: true }); }
+        try { await (x.so ? x.so() : this.um(x)); this.falhou.delete(x.k); seguidas = 0; if (x.k.startsWith('n-')) this.prontas.delete(x.k.slice(2)); } catch (e) { if (!this.soDele(e)) throw e; this.falhou.set(x.k, { h: x.h, nome: x.nome, msg: this.msg(e) }); if (++seguidas > 2) throw this.erroDe(this.msg(e) === this.msg({ code: 'tool_error' }) ? 'O Google Drive recusou vários envios seguidos.' : this.msg(e), { para: true }); }
         this.feito++; if (rota.nome === 'nota' && !ocupado()) Nota.lado(); else if (rota.nome === 'aula') situacaoAula(); await new Promise(r => setTimeout(r, 200));
       }
       if (bk && this.ligada) { this.agora = 'backup de hoje'; this.pinta(); await this.backup(bk); this.feito++; }
@@ -3372,7 +3483,7 @@ const Copia = {
     } catch (e) {
       this.fase = e?.sumiu ? 'sumiu' : 'pausa'; this.erro = this.msg(e); this.volta = this.semCerteza(e) && ++this.tent < 4 ? Date.now() + 6e5 : Infinity;
       if (e?.sumiu) this.vivas.clear(); if (!this.avisou && !$('#aj-drive') && (this.volta === Infinity || tudo)) { this.avisou = true; aviso('O envio para o Google Drive parou.', 'Ver', () => A.ajustes()); }
-    } finally { this.roda = false; Loja.vez('drive', this.quem, 1000); this.pinta(); if (rota.nome === 'aula') situacaoAula(); }
+    } finally { this.solta(); Loja.vez('drive', this.quem, 1000); this.pinta(); if (rota.nome === 'aula') situacaoAula(); }
     if (this.editados.length) { const L = this.editados.splice(0); aviso(L.length > 1 ? `Você mudou ${L.length} documentos no Drive. Eles ficaram lá, com a versão do caderno ao lado.` : `Você mudou “${L[0].slice(0, 40)}” no Drive. O documento ficou lá, com a versão do caderno ao lado.`); }
   },
 
@@ -3404,7 +3515,7 @@ const Copia = {
     return `${diz}<p class="acoes">${cf.url && this.fase !== 'sumiu' ? `<a class="bt" href="${esc(cf.url)}" target="_blank" rel="noopener noreferrer">Abrir a pasta</a>` : ''}${this.fase === 'sumiu' ? bt('drive-nova', 'Escolher outra pasta', '') : ''}${this.roda ? '' : bt('drive-agora', 'Enviar agora')}${bt('drive-desligar', 'Desligar', 'risco')}</p>
     ${F.length ? `<details><summary>Ficaram de fora <span>${F.length}</span></summary><ul class="mini">${F.slice(0, 30).map(([n, m]) => `<li><b>${esc(n)}</b><br><small>${esc(m)}</small></li>`).join('')}</ul></details>` : ''}
     <label class="lado-a som">Gravações das aulas<select id="aj-som">${[[7, 'Apagar 7 dias depois da nota'], [30, 'Apagar 30 dias depois da nota'], [-1, 'Guardar sempre']].map(([v, t]) => `<option value="${v}"${v === S ? ' selected' : ''}>${t}</option>`).join('')}</select></label><p class="ajuda">O que o caderno apaga vai para a lixeira do Drive, onde fica 30 dias.</p>
-    <details><summary>Como funciona</summary><p class="ajuda">O envio anda enquanto o caderno está aberto, um ou dois minutos depois que você para de escrever. Slides, fotos e transcrições saem do caderno depois que ele confere que abre de lá. Quando uma nota muda, sai um documento novo e o anterior vai para a lixeira. Se você mexer em um documento no Drive, ele fica, e a versão do caderno entra ao lado. Apagar uma nota aqui não apaga nada lá. Os três últimos backups ficam guardados; para usar um, baixe e importe aqui em Ajustes.</p></details>`;
+    <details><summary>Como funciona</summary><p class="ajuda">Na aba Aula, a pasta e os materiais vão assim que você toca em “Criar nota e cartões”, e a nota final entra quando fica pronta. PDF com mais de 16 MB vai em uma versão leve. O resto anda enquanto o caderno está aberto, um ou dois minutos depois que você para de escrever. Slides, fotos e transcrições saem do caderno depois que ele confere que abre de lá. Quando uma nota muda, sai um documento novo e o anterior vai para a lixeira. Se você mexer em um documento no Drive, ele fica, e a versão do caderno entra ao lado. Apagar uma nota aqui não apaga nada lá. Os três últimos backups ficam guardados; para usar um, baixe e importe aqui em Ajustes.</p></details>`;
   },
   pinta() { const e = $('#aj-drive'); if (!e) return; const ab = $$('details', e).map(d => d.open), a = document.activeElement?.dataset?.a; e.innerHTML = this.painel(); const D = $$('details', e); if (ab.length === D.length) D.forEach((d, i) => d.open = ab[i]); if (a?.startsWith('drive-')) ($(`[data-a="${a}"]`, e) || $('button,a', e))?.focus(); }
 };
@@ -3606,7 +3717,7 @@ const Guia = {
   },
   ROTINA: [
     ['Na aula', 'Faça como você já faz: grave o áudio e anote no Samsung Notes. Use um arquivo de anotações para cada aula, porque cada aula vira uma nota.', ''],
-    ['Depois da aula, no mesmo dia', `<ol><li>Transcreva a gravação no Gemini ou no NotebookLM e salve o texto.</li><li>No Samsung Notes, toque em Compartilhar e escolha PDF.</li><li>Na aba Aula, ponha a transcrição, os slides e as anotações, cada um no seu espaço. Se quiser guardar o áudio, ponha em “Outros”.</li><li>Escolha a matéria e a aula da agenda, e toque em “Criar nota e cartões”. Pode levar alguns minutos, e a página precisa ficar aberta.</li></ol>`, '<a class="bt leve" href="#aula">Abrir Aula</a>'],
+    ['Depois da aula, no mesmo dia', () => `<ol><li>Transcreva a gravação no Gemini ou no NotebookLM e salve o texto.</li><li>No Samsung Notes, toque em Compartilhar e escolha PDF.</li><li>Na aba Aula, ponha a transcrição, os slides e as anotações, cada um no seu espaço. Se quiser guardar o áudio, ponha em “Outros”.</li><li>Escolha a matéria e a aula da agenda, e toque em “Criar nota e cartões”. Pode levar alguns minutos, e a página precisa ficar aberta.</li></ol><p>${Copia.ligada ? 'Não precisa mandar nada para o Drive: nessa hora o caderno já cria a pasta da aula e guarda os arquivos nela, e a nota final entra quando fica pronta.' : ''}</p>`, '<a class="bt leve" href="#aula">Abrir Aula</a>'],
     ['Quando a nota ficar pronta', 'Leia inteira uma vez, já corrigindo. Se houver uma parte “Conferir” no fim, resolva cada dúvida. Depois exclua os cartões que não ajudam: menos cartões e melhores rendem mais.', ''],
     ['Todo dia', 'Abra Hoje e toque em “Começar revisão” antes de estudar coisa nova. Seja sincero ao responder: se errou, marque Errei, e o cartão volta logo. Pular um dia não estraga nada, só junta mais para o seguinte.', '<a class="bt leve" href="#hoje">Abrir Hoje</a>'],
     ['Uma vez por semana', 'Em Agenda, veja o que sobrou em “A fazer” e monte as notas que faltam. Aproveite para ligar assuntos parecidos: dentro de uma nota, digite [[ e escolha a outra.', '<a class="bt leve" href="#agenda">Abrir Agenda</a>'],
@@ -3622,7 +3733,7 @@ Telas['como-usar'] = () => {
     <ul class="preparo">${P.map(p => `<li${p.ok ? ' class="ok"' : ''}><i role="img" aria-label="${p.ok ? 'Feito' : 'Falta fazer'}">${p.ok ? '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>' : ''}</i><div><b>${p.t}</b><p>${p.d}</p></div>${p.b || ''}</li>`).join('')}</ul></section>
   <section class="bloco"><header><h2>A rotina, na ordem</h2></header><ol class="rotina">${Guia.ROTINA.map(([t, d, b]) => [t, typeof d === 'function' ? d() : d, b]).map(([t, d, b]) => `<li><h3>${t}</h3><div>${d.startsWith('<') ? d : `<p>${d}</p>`}${b ? `<p class="acoes">${b}</p>` : ''}</div></li>`).join('')}</ol></section>
   <section class="bloco"><header><h2>Onde fica cada coisa</h2></header><div class="colunas iguais"><div><h3>No Google Drive</h3><p>Os arquivos. O caderno cria as pastas e põe tudo no lugar.</p>
-      <ul class="arv"><li>${ico('pasta')}<span>${per}</span><ul><li>${ico('pasta')}<span>${mat}</span><ul><li>${ico('pasta')}<span>Aula 01 - Título da nota</span><ul><li>${ico('notas')}<span>Nota</span></li><li>${ico('notas')}<span>Transcrição, slides e anotações</span></li><li>${ico('notas')}<span>Gravação${Copia.cf?.som === -1 ? '' : ', apagada uns dias depois da nota'}</span></li></ul></li><li>${ico('pasta')}<span>Aula 02 - Título da nota</span></li></ul></li></ul></li></ul></div>
+      <ul class="arv"><li>${ico('pasta')}<span>${per}</span><ul><li>${ico('pasta')}<span>${mat}</span><ul><li>${ico('pasta')}<span>Aula 01 - Título da nota</span><ul><li>${ico('notas')}<span>Nota final, com os cartões</span></li><li>${ico('notas')}<span>Transcrição, slides e anotações</span></li><li>${ico('notas')}<span>Gravação${Copia.cf?.som === -1 ? '' : ', apagada uns dias depois da nota'}</span></li></ul></li><li>${ico('pasta')}<span>Aula 02 - Título da nota</span></li></ul></li></ul></li></ul></div>
     <div><h3>No caderno</h3><p>O que você usa para estudar.</p><dl class="onde"><dt>Matéria</dt><dd>As notas, os cartões e as provas de uma disciplina.</dd><dt>Conhecimento</dt><dd>Livros, questões e resumos que o Claude consulta ao escrever.</dd><dt>Agenda</dt><dd>As aulas da semana e as que ainda não viraram nota.</dd><dt>Mapa</dt><dd>As notas ligadas umas às outras.</dd><dt>Progresso</dt><dd>Quanto você lembra e quanto vem por aí.</dd></dl></div></div></section>
   <section class="bloco"><header><h2>Para não virar bagunça</h2></header><ul class="regras"><li><b>Uma aula, uma nota.</b> Se o assunto continuar na outra semana, faça outra nota e ligue as duas.</li><li><b>Edite sempre aqui.</b> O que você muda na cópia do Drive não volta para o caderno.</li><li><b>Ponha o número no título</b>, como “Aula 3: Sinapses”. A pasta no Drive usa o mesmo número.</li><li><b>Espere “Tudo em…” aparecer</b> antes de fechar a página. É o sinal de que os arquivos chegaram ao Drive.</li></ul></section></div>`;
 };
@@ -4228,7 +4339,7 @@ A['convite-nao'] = () => { try { localStorage.setItem('caderno-convite', Date.no
 A['local-instalar'] = async () => { const i = Local.instala; Dlg.fechar(); try { await i.prompt(); } catch (e) { aviso('Use “Adicionar à tela inicial”, no menu do navegador.'); } };
 // O que depende do Claude ou do Google não existe aqui
 for (const t of ['aula', 'agenda', 'conhecimento']) {
-  const tela = { agenda: Telas.agenda, aula: () => Local.la('Anexar aula', 'Junte a transcrição, os slides e as anotações no caderno online. O Claude escreve a nota e os cartões, e eles aparecem aqui sozinhos.', 'aula', blocoPendentes()), conhecimento: a => Local.la('Conhecimento', 'Os livros, as questões de provas e os resumos ficam no caderno online, onde o Claude consulta.', 'conhecimento' + (a ? '-' + a : '')) }[t];
+  const tela = { agenda: Telas.agenda, aula: () => Local.la('Anexar aula', 'Junte a transcrição, os slides e as anotações no caderno online. O Claude escreve a nota e os cartões, e eles aparecem aqui sozinhos. A pasta da aula no Google Drive também se cria sozinha, com os slides e a nota.', 'aula', blocoPendentes()), conhecimento: a => Local.la('Conhecimento', 'Os livros, as questões de provas e os resumos ficam no caderno online, onde o Claude consulta.', 'conhecimento' + (a ? '-' + a : '')) }[t];
   Telas[t] = a => { if (Ponte.cabe) return tela(a); history.replaceState(null, '', '#hoje'); navegar(); };
 }
 // Atalho do ícone: já abre escrevendo
