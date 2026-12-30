@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="versao" content="30/12/2026 às 15:52">
+<meta name="versao" content="30/12/2026 às 17:30">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#ffc9b5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2730" media="(prefers-color-scheme: dark)">
@@ -1536,6 +1536,47 @@ const Pedidos = {
   botao: n => window.Local && Ponte.ligada && !n.pede && !n.ex && !fechada(n.mat) ? `<button class="bt leve" data-a="pedir">${ico('claude')}Pedir cartões ao Claude</button>` : '',
   espera: n => window.Local && n.pede ? `<p class="ajuda">Cartões pedidos ao Claude. Ele cria quando o caderno online for aberto, e eles aparecem aqui sozinhos.</p><p class="acoes">${Local.online('hoje', 'Abrir online')}<button class="bt leve" data-a="pedir-nao">Cancelar pedido</button></p>` : Pedidos.agora === n.id ? '<p class="ajuda" role="status">O Claude está criando os cartões que você pediu.</p>' : ''
 };
+// Pedidos feitos na Mesa, o app de organização: chegam pelo mesmo servidor, cifrados com a chave dela (tirada da do Caderno; ver js/elo.js). O texto do pedido já vem pronto; aqui só se chama o Claude e se devolve a resposta
+const PedMesa = {
+  roda: false, agora: false, erro: '', prox: 0, rev: 0, quem: Loja.novoId(), L: new Map(),
+  // Uma Ponte com outra chave: as mesmas contas de cifra, sem encostar na do Caderno
+  async pt() { const seg = Ponte.cf.seg; if (this.de !== seg) { const P = Object.create(Ponte); await P.chaves(Ponte.b64(new Uint8Array(await Ponte.resumo('mesa:' + seg))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')); this.P = P; this.de = seg; this.rev = 0; this.L.clear(); } return this.P; },
+  async pede(f, a) { const P = await this.pt(), m = /CAD1\|([\w+\/=.:,;|@-]*)\|FIM/.exec(await Ponte.sql(`select public.mesa('${P.K.entra}', '${f}', '${a}') as r`)); if (!m) throw { code: 'mudo' }; if (m[1].startsWith('erro|')) throw { code: m[1].slice(5) }; return m[1]; },
+  async le() {
+    const P = await this.pt(), [rev, I] = Ponte.corta(await this.pede('peds', `${this.rev}|${Math.min(Ponte.lim || 1e5, 4e5)}`), 1);
+    for (const [k, v] of Ponte.itens(I)) { let x; try { x = await P.abreObj(k, v); } catch (e) { continue; } if (x?.t === 'pedidos' && x.o?.estado === 'espera' && !x.o.lixo && x.o.pede) this.L.set(k, x); else this.L.delete(k); } this.rev = +rev;
+  },
+  async devolve(k, id, campos) {
+    const P = await this.pt();
+    for (let i = 0; i < 8; i++) {
+      // Pode ter sido cancelado enquanto o Claude escrevia
+      await this.le(); const x = this.L.get(k); if (!x || x.id !== id) return false; const o = x.o, t = Math.max(Date.now(), ...Object.values(o.r || {}).map(m => (parseInt(m, 36) || 0) + 1)), m = t.toString(36).padStart(9, '0') + '-0000-online', n = { ...o, ...campos, mod: Date.now(), r: { ...o.r, ...Object.fromEntries(Object.keys(campos).map(c => [c, m])) } };
+      const r = await this.pede('poe', `${this.rev}|${k},${await P.fechaObj(k, { t: 'pedidos', id, o: n })}`); if (r.startsWith('ok|')) { this.L.delete(k); return true; } await Ponte.espera(200 + Math.random() * 600);
+    }
+    throw { code: 'mudo' };
+  },
+  async anda(pediu) {
+    if (window.Local || this.roda || !IA.f || !Ponte.ligada || (!pediu && (this.erro || Date.now() < this.prox))) return; this.roda = true; this.erro = ''; let n = 0;
+    try {
+      this.prox = Date.now() + 50000; await this.le();
+      for (const [k, x] of [...this.L].sort((a, b) => a[1].o.criado - b[1].o.criado)) {
+        if (!await Loja.vez('mesa', this.quem, 3e5)) break; this.agora = true; Pedidos.pinta(); let campos;
+        try { const r = (await IA.escrever(x.o.pede, IA.opc())).trim(); campos = r ? { estado: 'pronto', resposta: r.slice(0, 190000) } : { estado: 'erro', resposta: 'O Claude não respondeu desta vez.' }; }
+        catch (e) { if (e?.code !== 'refused') throw { ia: true, code: e?.code }; campos = { estado: 'erro', resposta: ERROS_IA.refused }; }
+        if (await this.devolve(k, x.id, campos)) n++;
+      }
+    } catch (e) {
+      // Sem Mesa ligada, pergunta de novo só daqui a um tempo
+      if (e?.ia) this.erro = ERROS_IA[e.code] || 'O Claude não respondeu agora.'; else { this.prox = Date.now() + (['chave', 'mudo'].includes(e?.code) ? 6e5 : 6e4); if (!e?.code) console.warn('mesa', e); }
+    } finally { this.roda = false; if (this.agora) { this.agora = false; Loja.vez('mesa', this.quem, 1000); Pedidos.pinta(); } }
+    if (n) aviso(n === 1 ? 'Pedido da Mesa respondido. A resposta está lá.' : `${n} pedidos da Mesa respondidos. As respostas estão lá.`);
+  },
+  bloco() {
+    const q = this.L.size; if (window.Local || !q || !(this.agora || this.erro)) return '';
+    return `<section class="bloco"><header><h2>Pedidos da Mesa</h2>${this.agora ? '' : '<button class="bt leve" data-a="mesa-ja">Tentar agora</button>'}</header><p class="ajuda" role="status">${this.agora ? 'O Claude está respondendo. Deixe esta página aberta.' : `${esc(this.erro)} ${plural(q, 'pedido espera', 'pedidos esperam')}.`}</p></section>`;
+  }
+};
+A['mesa-ja'] = () => PedMesa.anda(true);
 A['pedidos-ja'] = async () => { if (!IA.f) IA.f = await IA.pronta; if (!IA.f) return aviso('O Claude não está disponível nesta página agora. Recarregue e tente de novo.'); Pedidos.anda(true); };
 A['pedir'] = () => { const n = Nota.salvar(); if (MD.limpo(n.corpo).length < 60) return aviso('Escreva um pouco mais antes de pedir cartões.'); Loja.por('notas', { ...Loja.get('notas', n.id), pede: Date.now() }, true); Nota.lado(); Ponte.sinc(); aviso('Pedido guardado.'); };
 A['pedir-nao'] = () => { Nota.salvar(); Pedidos.larga(Nota.id); Nota.lado(); Ponte.sinc(); };
@@ -2397,7 +2438,7 @@ Telas.hoje = () => {
       <span class="ficha frente" style="--c:${cor(x?.c.mat)}"><span class="aba">${esc(x ? nomeMat(x.c.mat) : 'Caderno')}</span><span class="linhas">${x ? esc((x.c.tipo === 'lac' ? MD.limpo(x.c.txt.replace(/\{\{(c\d+)::([\s\S]+?)(::[^}]*)?\}\}/g, (m, k, t) => k === x.k ? '\uE000' : t)).replace(/\uE000/g, '_____') : x.k === 'r' ? MD.limpo(x.c.a) : rosto(x.c)).slice(0, 130)) : 'Nada pendente. Os próximos cartões voltam no dia certo.'}</span></span></a></div></section>
   <nav class="divisorias" aria-label="Matérias">${materias().map(m => `<a href="#materia-${esc(m.id)}">${ponto(m.id)}${esc(m.nome)}${f.mat[m.id] ? `<em>${f.mat[m.id]}</em>` : ''}</a>`).join('')}<button data-a="materia-nova">${ico('mais')}Matéria</button></nav>
   <div class="pag colunas"><div><section class="bloco"><header><h2>Notas recentes</h2><a href="#notas">Ver todas</a></header>${recentes.length ? linhasNotas(recentes) : '<p class="nada">Nenhuma nota ainda. <a href="#como-usar">Veja como usar o caderno</a></p>'}</section></div>
-    <div>${window.Local ? Local.bloco() : ''}${Pedidos.bloco()}${blocoAulas()}${blocoAgenda()}<section class="bloco"><header><h2>Anotar rápido</h2></header><form id="f-rapido"><textarea id="rapido" rows="3" aria-label="Anotação rápida" placeholder="Uma ideia, uma dúvida para a próxima aula…">${esc(rascunhoRapido)}</textarea><button class="bt leve">Guardar</button></form></section></div></div>`;
+    <div>${window.Local ? Local.bloco() : ''}${Pedidos.bloco()}${PedMesa.bloco()}${blocoAulas()}${blocoAgenda()}<section class="bloco"><header><h2>Anotar rápido</h2></header><form id="f-rapido"><textarea id="rapido" rows="3" aria-label="Anotação rápida" placeholder="Uma ideia, uma dúvida para a próxima aula…">${esc(rascunhoRapido)}</textarea><button class="bt leve">Guardar</button></form></section></div></div>`;
 };
 document.addEventListener('input', e => { if (e.target.id === 'rapido') rascunhoRapido = e.target.value; });
 document.addEventListener('submit', e => {
@@ -4083,7 +4124,7 @@ const Ponte = {
         const voltas = async () => { for (let i = 0; i < 8; i++) { this.mexido = false; this.desde = 0; if (await this.volta()) { await this.trazImagens(); return; } await this.espera(150 + Math.random() * 500); } throw { code: 'mudo' }; };
         if (window.Local) { if (navigator.locks) await navigator.locks.request('caderno-ponte', { ifAvailable: true }, async l => { if (l) await voltas(); else feito = false; }); else await voltas(); }
         else if (await Loja.vez('ponte', this.quem, 9e4)) try { await voltas(); } finally { Loja.vez('ponte', this.quem, 1000); } else feito = false;
-        if (feito) { setTimeout(() => Pedidos.anda()); this.ult = Date.now(); this.erro = this.cod = ''; this.falhas = 0; if (this.c.copias) aviso(this.c.copias === 1 ? 'Uma nota tinha mudado em dois lugares. Guardei as duas versões.' : `${this.c.copias} notas tinham mudado em dois lugares. Guardei as duas versões de cada uma.`); }
+        if (feito) { setTimeout(async () => { await Pedidos.anda(); PedMesa.anda(); }); this.ult = Date.now(); this.erro = this.cod = ''; this.falhas = 0; if (this.c.copias) aviso(this.c.copias === 1 ? 'Uma nota tinha mudado em dois lugares. Guardei as duas versões.' : `${this.c.copias} notas tinham mudado em dois lugares. Guardei as duas versões de cada uma.`); }
       } catch (e) {
         if (e?.code === 'depois') this.calma = this.mexido = true; else { this.mexido = true; this.falhas++; this.cod = e?.code || 'mudo'; if (!window.Local && ['tool_error', 'mudo', 'upstream_error', 'server_unavailable'].includes(this.cod)) await this.religar().catch(() => {}); this.erro = this.msg(this.cod); if (['chave', 'cheio', 'pedido', 'grande', 'server_not_connected', 'needs_reauth', 'not_in_manifest', 'approval_required', 'consent_required', 'selection_required', 'blocked_by_policy'].includes(this.cod)) this.travada = true; if (!e?.code) console.warn('sincronização', e); }
       } finally { this.roda = null; this.fase = ''; this.pinta(); this.marca(this.calma ? 15000 : undefined); this.calma = false; }
@@ -4168,6 +4209,7 @@ A['ponte-copiar'] = async el => { const t = $(el.dataset.de || '#pt-meu'), nome 
    Dentro dela o Caderno abre em uma moldura: some o convite de instalar e aparece o botão "Mesa", que volta.
    Para ela mostrar revisões, provas e aulas e achar notas, o Caderno deixa um resumo no IndexedDB "elo" (versão 1, lojas caderno, notas e mesa):
    caderno/resumo = {v: 1, em, dia, total, min, mat: {id: n}, feitos, novos, semVer: {id: n}, venc: {dia: {id: n}}, mats: [{id, nome, cor}], datas: [{id, titulo, tipo, mat, data}], aulas: [{id, titulo, k, mat, ini, fim, dia, onde}], pend, notas, ligado, estudo: {dia: [respostas, minutos]}}
+   caderno/ponte = {ref, chave, entra, seg, url}, só com a sincronização ligada: a Mesa usa o mesmo servidor, com uma chave dela (seg), tirada da chave do Caderno por um resumo que não volta atrás; entra só serve para provar ao servidor que este aparelho já está ligado.
    notas/<id> = {id, t, mat, mod, txt}. A Mesa só lê isso e escreve apenas na loja "mesa"; nunca no banco do Caderno. Sem mesa/viva, ela não está neste navegador e nada é deixado.
    Recados entre as janelas: daqui saem {elo: 'pronto'}, {elo: 'voltar'} e {elo: 'copia', n, zip, faltou}; de lá chega {elo: 'copia', n}. No canal "elo" passam 'mudou' (daqui) e 'viva' (de lá). */
 const Elo = {
@@ -4205,12 +4247,16 @@ const Elo = {
       datas: agenda().map(({ id, titulo, tipo, mat, data }) => ({ id, titulo, tipo, mat: mat || '', data })), aulas: T.filter(e => e.fim > t - 864e5 && e.ini < t + 35 * 864e5).map(({ id, titulo, k, mat, ini, fim, dia, onde }) => ({ id, titulo, k, mat, ini, fim, dia, onde })),
       pend: T.length ? Aulas.pend('', T).length : 0, notas: Loja.D.notas.size, ligado: !!Ponte.ligada, estudo };
   },
+  async ponte() {
+    const c = Ponte.ligada && Ponte.cf; if (!c) return null; const K = await Ponte.chaves(), seg = Ponte.b64(new Uint8Array(await Ponte.resumo('mesa:' + c.seg))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return { ref: c.ref, chave: c.chave, entra: K.entra, seg, url: linkSeguro(Loja.get('conf', 'online')?.url) || '' };
+  },
   // Um de cada vez; se algo mudar no meio, roda de novo no fim
   publica() { clearTimeout(this.t); this.t = 0; if (!this.bd || !this.viva) return; if (this.roda) { this.outra = true; return this.roda; } return this.roda = this.grava().catch(() => {}).finally(() => { this.roda = null; if (this.outra) { this.outra = false; this.mudou(); } }); },
   async grava() {
-    const r = this.resumo(), ve = n => [n.mod, n.mat || '', n.titulo].join('|'), t = this.bd.transaction(['caderno', 'notas'], 'readwrite'), c = t.objectStore('caderno'), o = t.objectStore('notas'), fim = new Promise((ok, no) => { t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error); });
+    const p = await this.ponte(), r = this.resumo(), ve = n => [n.mod, n.mat || '', n.titulo].join('|'), t = this.bd.transaction(['caderno', 'notas'], 'readwrite'), c = t.objectStore('caderno'), o = t.objectStore('notas'), fim = new Promise((ok, no) => { t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error); });
     const ja = await this.pede(c.get('indice')) || {}, novo = {}; for (const n of Loja.D.notas.values()) { novo[n.id] = ve(n); if (ja[n.id] !== novo[n.id]) o.put({ id: n.id, t: n.titulo, mat: n.mat || '', mod: n.mod, txt: MD.limpo(n.corpo).replace(/\s+/g, ' ').slice(0, 30000) }, n.id); }
-    for (const id in ja) if (!(id in novo)) o.delete(id); c.put(novo, 'indice'); c.put(JSON.parse(JSON.stringify(r)), 'resumo'); await fim; this.dia = r.dia; this.canal?.postMessage('mudou');
+    for (const id in ja) if (!(id in novo)) o.delete(id); c.put(novo, 'indice'); if (p) c.put(p, 'ponte'); else c.delete('ponte'); c.put(JSON.parse(JSON.stringify(r)), 'resumo'); await fim; this.dia = r.dia; this.canal?.postMessage('mudou');
   },
   async copia(n) { try { if (Nota.sujo) Nota.salvar(); const { zip, faltou } = await Arquivo.montar(); this.diz({ elo: 'copia', n, zip, faltou }); } catch (e) { this.diz({ elo: 'copia', n, zip: null, faltou: 0 }); } }
 };
@@ -4267,7 +4313,7 @@ window.Local = (() => {
     vestir: h => h.replace(/src="\/_blob\/([\w-]+)"/g, (m, id) => `src="${L.url(id)}"`),
 
     // ---- sincronização (js/ponte.js) ----
-    async ligar(p) { meta.ponte = p; const X = []; if (!p) for (const k of [...base.keys()]) if (k.startsWith('per/')) { base.delete(k); X.push(['base', k, null]); } await poe([...X, ...metas()]); },
+    async ligar(p) { meta.ponte = p; const X = []; if (!p) for (const k of [...base.keys()]) if (k.startsWith('per/')) { base.delete(k); X.push(['base', k, null]); } await poe([...X, ...metas()]); Elo.mudou(); },
     async soBase(D) { const X = [...base.keys()].filter(k => !D.has(k)); X.forEach(k => base.delete(k)); await poe(X.map(k => ['base', k, null])); },
     // O que veio, o que passa a ser o texto de antes e a versão entram juntos: ou tudo, ou nada
     aplicar(G, nb, { rev, fora = meta.ponte?.fora || {} }) {
