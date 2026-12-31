@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="versao" content="31/12/2026 às 12:39">
+<meta name="versao" content="31/12/2026 às 13:43">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#eaf3ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d2a29" media="(prefers-color-scheme: dark)">
@@ -241,6 +241,7 @@ body{display:block;padding-bottom:calc(96px + env(safe-area-inset-bottom))}#late
 @media(max-width:640px){.local:not(.ponte) #abas{grid-template-columns:repeat(5,minmax(0,1fr))}.local:not(.ponte) #abas a[href="#mapa"]{display:flex}.local:not(.ponte) .so-cel[href="#mapa"]{display:none}}
 /* Quem pede menos transparência ou mais contraste recebe cartões cheios, sem a cena */
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){:root{--vidro:var(--papel);--vidro2:var(--papel);--solta:var(--papel);--borda:var(--ink2)}html::before,body::before,body::after{display:none}}
+.dtopo [data-a=planilha-hoje]{margin-left:auto}
 </style>
 </head>
 <body class="abrindo local">
@@ -3180,6 +3181,8 @@ const Planilha = {
     for (const [i, l] of a.L.entries()) { if (T[i]) { t = semAcento(T[i]); continue; } if (i < a.h || !t) continue; if (l.some(c => c[1]?.s)) return R; l.forEach((c, k) => { const x = semAcento(this.txt(c)); if (!x) return; V[k][0]++; if (c[1]?.d ? c[1].d === D[i] : /^(seg|ter|qua|qui|sex|sab|dom)/.test(x) && t.startsWith(x.slice(0, 3)) && x.length < 14) V[k][1]++; }); }
     V.forEach(([q, r], k) => { if (q > 2 && r >= q * .95) R.add(k); }); return R;
   },
+  // Onde a pessoa parou de rolar, por aba. Fica neste aparelho e vale até ela trocar de planilha. Guarda a linha do alto e o que está escrito nela: se entrarem linhas acima, continua na mesma
+  marcas() { const n = this.p?.id || this.p?.nome || '', m = this.rola ||= lembra.ler('pl-rola', null); return m?.n === n && m.a ? m : this.rola = { n, a: {} }; },
   tabela(a, nome, cheia) {
     const D = this.dias(a), h = hojeISO(), todas = Math.max(1, ...a.L.map(l => l.reduce((s, c) => s + (c[1]?.s || 1), 0))), T = a.L.map((l, i) => this.titulo(a, l, i, todas)), fora = cheia ? new Set() : this.repetem(a, D, T), C = Array.from({ length: todas }, (_, i) => i).filter(i => !fora.has(i)), n = C.length, fixo = a.h && a.h < 3 ? a.h : 0, cx = document.createElement('div');
     // Os textos mais compridos e as palavras mais compridas de cada coluna, para medir
@@ -3199,11 +3202,17 @@ const Planilha = {
       const W = M.map(px), min = P.map((L, i) => Math.min(W[i], Math.max(px(L), Math.min(W[i], 142)))), maior = W.indexOf(Math.max(...W)); let s = W.reduce((x, y) => x + y, 0); const folga = W.reduce((x, y, i) => x + y - min[i], 0);
       if (s > w && folga > 0) { const f = Math.min(1, (s - w) / folga); W.forEach((x, i) => W[i] = x - (x - min[i]) * f); } else if (s < w) W[maior] += w - s; s = 0; W.forEach((x, i) => { const v = s > w ? Math.ceil(x) : Math.floor(x); col[i].style.width = v + 'px'; s += v; }); if (s < w) { col[maior].style.width = parseInt(col[maior].style.width) + w - s + 'px'; s = w; } tab.style.width = s + 'px';
     };
-    const corpo = $('tbody', cx).rows, i = D ? this.alvo(D) - fixo : -1; let topo = i > 0 ? null : 0, foi = 0;
-    cx.poe = () => { mede(); if (!cx.clientHeight) return; if (topo === null) topo = corpo[i].offsetTop - ($('thead', cx)?.offsetHeight || 0); cx.scrollTop = topo; cx.scrollLeft = foi; }; cx.addEventListener('scroll', () => { if (cx.isConnected && cx.clientHeight && topo !== null) { topo = cx.scrollTop; foi = cx.scrollLeft; } }, { passive: true });
+    const corpo = $('tbody', cx).rows, i = D ? this.alvo(D) - fixo : -1, lado = cheia ? 'xc' : 'x', cab = () => $('thead', cx)?.offsetHeight || 0, dela = r => (a.L[r + fixo] || []).map(c => this.txt(c)).join('|').slice(0, 80); let posto = [0, 0], falta = false, relogio = 0;
+    const acha = m => { const k = Math.min(m.l, corpo.length - 1); if (!m.t || dela(k) === m.t) return k; for (let d = 1; d < corpo.length; d++) { const q = [k - d, k + d].find(r => r >= 0 && r < corpo.length && dela(r) === m.t); if (q !== undefined) return q; } return k; };
+    cx.poe = () => { mede(); if (!cx.clientHeight || !corpo.length) return; const m = this.marcas().a[a.n], r = m ? acha(m) : i > 0 ? i : 0; cx.scrollTop = corpo[r].offsetTop - cab() + (m ? Math.min(.95, m.d) * corpo[r].offsetHeight : 0); cx.scrollLeft = m?.[lado] || 0; posto = [cx.scrollTop, cx.scrollLeft]; };
+    // A marca muda na memória a cada gesto, para um redesenho no meio da rolagem não perder nada; no aparelho, um instante depois. O que o próprio app rolou não conta
+    const onde = y => { let m = 0, f = corpo.length - 1; while (m < f) { const k = (m + f) >> 1; if (corpo[k].offsetTop + corpo[k].offsetHeight > y) f = k; else m = k + 1; } return { ...this.marcas().a[a.n], l: m, t: dela(m), d: +(Math.max(0, y - corpo[m].offsetTop) / corpo[m].offsetHeight).toFixed(4), [lado]: Math.round(cx.scrollLeft) }; };
+    cx.guarda = () => { clearTimeout(relogio); if (falta) { falta = false; lembra.por('pl-rola', this.marcas()); } };
+    cx.addEventListener('scroll', () => { if (!cx.isConnected || !cx.clientHeight || !corpo.length || Math.abs(cx.scrollTop - posto[0]) < 2 && Math.abs(cx.scrollLeft - posto[1]) < 2) return; posto = [cx.scrollTop, cx.scrollLeft]; this.marcas().a[a.n] = onde(cx.scrollTop + cab()); falta = true; clearTimeout(relogio); relogio = setTimeout(cx.guarda, 200); }, { passive: true });
+    cx.hoje = i > 0 && (() => { this.marcas().a[a.n] = null; falta = true; cx.guarda(); cx.poe(); });
     // A linha mostra até três linhas de texto por célula; o toque abre tudo
     $('tbody', cx).onclick = e => { const r = e.target.closest('tr[data-l]'); if (r && !String(getSelection())) this.linha(a, +r.dataset.l, D); };
-    new ResizeObserver(() => { const l = larg; mede(); if (l && l !== larg && topo !== null && i > 0) { const r = [...corpo].findIndex(x => x.offsetTop + x.offsetHeight > cx.scrollTop + ($('thead', cx)?.offsetHeight || 0)); if (r >= 0) cx.scrollTop = corpo[r].offsetTop - ($('thead', cx)?.offsetHeight || 0); } }).observe(cx); return cx;
+    new ResizeObserver(() => { const l = larg; mede(); if (l && l !== larg) cx.poe(); }).observe(cx); return cx;
   },
   linha(a, i, D) {
     const cab = a.h ? a.L[a.h - 1] : [], l = a.L[i], q = D?.[i], F = l.map((c, k) => [this.txt(cab[k]), this.txt(c)]).filter(x => x[1]); if (!F.length) return; let d = $('#pl-linha'); if (!d) { d = document.createElement('dialog'); d.id = 'pl-linha'; document.body.append(d); d.onclick = e => { if (e.target === d || e.target.closest('.so')) d.close(); }; d.onclose = () => d.replaceChildren(); }
@@ -3213,15 +3222,16 @@ const Planilha = {
   qual(A) { const n = this.aba || lembra.ler('pl-aba', ''); return A.find(a => a.n === n) || A.find(a => this.dias(a)?.includes(hojeISO())) || A[0]; },
   monta(A, p, classe = '') {
     const e = document.createElement('div'), a = this.qual(A); e.className = 'pl-dentro ' + classe; if (A.length > 1) { const b = document.createElement('div'); b.className = 'pl-abas'; b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Abas da planilha'); b.innerHTML = A.map((x, i) => `<button data-a="planilha-aba" data-i="${i}" aria-pressed="${x === a}">${esc(x.n)}</button>`).join(''); e.append(b); }
-    const t = this.tabela(a, p.nome, !!classe); e.append(t); e.poe = () => t.poe(); return e;
+    const t = this.tabela(a, p.nome, !!classe); e.append(t); e.poe = () => t.poe(); e.hoje = t.hoje; return e;
   },
+  irHoje: some => `<button type="button" class="so" data-a="planilha-hoje" aria-label="Ir para hoje"${some ? ' hidden' : ''}>${ico('agenda')}</button>`,
   escolher: (c = 'leve') => `${window.Local ? Local.online('planilha', 'Escolher do Google Drive', 'bt ' + c) : Drive.m ? `<button class="bt ${c}" data-a="planilha-drive">Escolher do Google Drive</button>` : ''}<label class="bt leve arq">Arquivo do aparelho<input type="file" id="pl-arq" accept=".xlsx,.csv,.tsv,${XLSX},text/csv"></label>`,
   // O quadro em Hoje: em tela estreita vem logo depois das próximas aulas; em tela larga, na coluna maior. O que já estava montado é reaproveitado, com a rolagem onde estava
   poe() {
     if (rota.nome !== 'hoje') return; const larga = matchMedia('(min-width: 861px)').matches, v = $(larga ? '#pl-larga' : '#pl-estreita'); if (!v) return; const p = this.p; $$('#pl-larga, #pl-estreita').forEach(x => { if (x !== v) x.replaceChildren(); });
     if (!p) { this.el = null; v.innerHTML = `<section class="bloco"><header><h2>Planilha</h2></header><p class="nada">Escolha uma planilha e ela fica aberta aqui, no dia de hoje.</p><p class="acoes">${this.escolher()}</p></section>`; return; }
     const k = [p.nome, this.aba, hojeISO()].join('|'); if (this.z === p.z && this.abas && (this.el?.k !== k || this.el.z !== p.z)) this.el = Object.assign(this.monta(this.abas, p), { k, z: p.z });
-    v.innerHTML = `<section class="bloco pl"><header><h2>${esc(p.nome)}</h2><span><button class="so" data-a="planilha-ver" aria-label="Ver a planilha em tela cheia">${ico('tela')}</button><button class="so" data-a="planilha-opcoes" aria-label="Opções da planilha">${ico('ajustes')}</button></span></header><div class="pl-v"></div></section>`;
+    v.innerHTML = `<section class="bloco pl"><header><h2>${esc(p.nome)}</h2><span>${this.el?.hoje ? this.irHoje() : ''}<button class="so" data-a="planilha-ver" aria-label="Ver a planilha em tela cheia">${ico('tela')}</button><button class="so" data-a="planilha-opcoes" aria-label="Opções da planilha">${ico('ajustes')}</button></span></header><div class="pl-v"></div></section>`;
     if (this.z === p.z && this.abas) { $('.pl-v', v).replaceWith(this.el); this.el.poe(); return; }
     // Enquanto a versão nova abre, a anterior continua à vista
     if (this.el) { $('.pl-v', v).replaceWith(this.el); this.el.poe(); } else $('.pl-v', v).innerHTML = '<p class="nada">Abrindo a planilha…</p>'; const z = p.z; if (this.abrindo === z) return; this.abrindo = z;
@@ -3233,10 +3243,12 @@ matchMedia('(min-width: 861px)').addEventListener('change', () => Planilha.poe()
 // Link do aplicativo instalado: abre o caderno online já escolhendo
 Telas.planilha = () => { Planilha.quer = true; history.replaceState(null, '', '#hoje'); navegar(); Planilha.atende(); };
 A['planilha-aba'] = el => {
-  const a = Planilha.abas?.[+el.dataset.i], p = Planilha.p; if (!a || !p) return; Planilha.aba = a.n; lembra.por('pl-aba', a.n); const d = el.closest('#dlg .pl-dentro'); if (d) { const n = Planilha.monta(Planilha.abas, p, 'cheia'); d.replaceWith(n); n.poe(); $(`[data-i="${el.dataset.i}"]`, n).focus(); }
+  const a = Planilha.abas?.[+el.dataset.i], p = Planilha.p; if (!a || !p) return; Planilha.aba = a.n; lembra.por('pl-aba', a.n); const d = el.closest('#dlg .pl-dentro'); if (d) { const n = Planilha.monta(Planilha.abas, p, 'cheia'); $('.pl-cx', d)?.guarda(); d.replaceWith(n); n.poe(); $('#dlg [data-a=planilha-hoje]').hidden = !n.hoje; $(`[data-i="${el.dataset.i}"]`, n).focus(); }
   Planilha.poe(); if (!d) $(`#main [data-a=planilha-aba][data-i="${el.dataset.i}"]`)?.focus();
 };
-A['planilha-ver'] = () => { const p = Planilha.p; if (!p || !Planilha.abas) return; Dlg.abrir(topoDlg(esc(p.nome)), { classe: 'leitura pl-tela' }); const e = Planilha.monta(Planilha.abas, p, 'cheia'); $('#dlg').append(e); e.poe(); $('.pl-cx', e).focus({ preventScroll: true }); };
+A['planilha-hoje'] = el => (el.closest('#dlg') ? $('#dlg .pl-dentro') : Planilha.el)?.hoje?.();
+const guardaRolagem = () => $$('.pl-cx').forEach(x => x.guarda?.()); addEventListener('pagehide', guardaRolagem); document.addEventListener('visibilitychange', guardaRolagem);
+A['planilha-ver'] = () => { const p = Planilha.p; if (!p || !Planilha.abas) return; Dlg.abrir(topoDlg(esc(p.nome)), { classe: 'leitura pl-tela' }); const e = Planilha.monta(Planilha.abas, p, 'cheia'); $('#dlg .dtopo > :last-child').insertAdjacentHTML('beforebegin', Planilha.irHoje(!e.hoje)); $('#dlg').append(e); e.poe(); $('.pl-cx', e).focus({ preventScroll: true }); };
 A['planilha-opcoes'] = () => {
   const p = Planilha.p; if (!p) return; const d = curta(p.em);
   Dlg.abrir(`${topoDlg('Planilha')}<div class="aj"><p><b>${esc(p.nome)}</b></p><p class="ajuda">Lida ${/^\d/.test(d) ? 'em ' : ''}${esc(d)}, às ${hora(p.em)}. ${p.id ? 'Quando ela muda no Google, o caderno online lê de novo sozinho.' : 'Ela veio de um arquivo. Se mudar, escolha o arquivo de novo.'}</p>${Planilha.erro ? `<p class="erro">${esc(Planilha.erro)}</p>` : ''}
