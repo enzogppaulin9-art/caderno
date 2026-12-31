@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://*.supabase.co data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="versao" content="30/12/2026 às 20:26">
+<meta name="versao" content="31/12/2026 às 01:57">
 <meta name="description" content="Notas, cartões e revisão espaçada, guardados no aparelho e sem precisar de internet.">
 <meta name="theme-color" content="#ffc9b5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2730" media="(prefers-color-scheme: dark)">
@@ -900,7 +900,7 @@ const Telas = {}; let rota = { nome: '', arg: '' }, aoSair = null;
 // De onde a pessoa veio ao abrir uma nota: {h: tela, y: rolagem, direto: sem outra nota no meio}
 let origem = null; try { history.scrollRestoration = 'manual'; } catch (e) {}
 function lerRota() {
-  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { h = ''; } h ||= 'hoje'; const m = /^(nota|materia|estudo|treino|conhecimento|periodo|anexar)-(.+)$/.exec(h);
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { h = ''; } h ||= 'hoje'; const m = /^(nota|materia|estudo|treino|conhecimento|periodo|anexar|mesa-planilha)-(.+)$/.exec(h);
   return m ? { nome: m[1], arg: m[2] } : { nome: Telas[h] ? h : 'hoje', arg: '' };
 }
 function ir(h) { if (location.hash === '#' + h) navegar(); else location.hash = h; }
@@ -1666,7 +1666,7 @@ const Ler = (() => {
       const e = D.get(nome); if (!e) return null; const ini = e.pos + 30 + v.getUint16(e.pos + 26, true) + v.getUint16(e.pos + 28, true), b = u.subarray(ini, ini + e.tam);
       return e.met ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : dec.decode(b);
     };
-    return { texto, xml: async nome => { const t = await texto(nome); return t && new DOMParser().parseFromString(t, 'application/xml'); } };
+    return { nomes: [...D.keys()], texto, xml: async nome => { const t = await texto(nome); return t && new DOMParser().parseFromString(t, 'application/xml'); } };
   }
   const tags = (el, n) => [...el.getElementsByTagNameNS('*', n)];
   const attr = (el, n) => el && [...el.attributes].find(a => a.localName === n)?.value;
@@ -3212,8 +3212,39 @@ document.addEventListener('change', async e => {
   if (e.target.id !== 'pl-arq') return; const f = e.target.files[0], l = e.target.closest('label'), t = l?.firstChild; if (!f) return; if (t?.nodeType === 3) t.data = 'Lendo…';
   try { await Planilha.doArquivo(f); Planilha.aba = ''; lembra.por('pl-aba', ''); Dlg.fechar(); aviso('Planilha guardada em Hoje.'); } catch (x) { aviso(x?.nosso ? x.message : 'Não consegui ler esta planilha. Baixe o arquivo de novo e tente outra vez.'); } if (t?.nodeType === 3) t.data = 'Arquivo do aparelho'; e.target.value = '';
 });
-A['planilha-drive'] = () => {
-  let F = [], t; Dlg.abrir(`${topoDlg('Planilha do Google Drive')}<div class="drv"><input type="search" id="pl-q" placeholder="Procurar pelo nome" aria-label="Procurar planilha no Google Drive"><p class="ajuda">Ela fica aberta em Hoje e se atualiza quando você muda a original.</p><div id="pl-l"><p class="nada">Procurando…</p></div></div>`, { classe: 'largo' });
+// Uma planilha do Google Drive vai para a Mesa, o app de organização: lá não há como ler o Drive. O link leva a planilha inteira dentro dele:
+// #/importar/XLS1. e, comprimido, o JSON {n: nome, d: módulo de lá, f: {caminho no .xlsx: XML} ou csv: texto}. O leitor está em dados/recado.ts, na Mesa
+const ParaMesa = {
+  TETO: 200000, quer: null, NOMES: { dinheiro: 'Dinheiro', musicas: 'Músicas' }, link: '',
+  get mesa() { const u = $('meta[name=mesa]')?.content || ''; return /^https:\/\/[\w.-]+\/[\w\/-]*$/.test(u) ? u : ''; },
+  // Só o que a Mesa lê: saem cores, bordas, formatação condicional e células vazias
+  enxuta(k, t) {
+    if (/styles\.xml$/i.test(k)) return t.replace(/<(fonts|fills|borders|dxfs|cellStyleXfs|cellStyles|tableStyles|extLst)\b[^>]*>[\s\S]*?<\/\1>/g, ''); if (/sharedStrings\.xml$/i.test(k)) return t.replace(/<rPr>[\s\S]*?<\/rPr>/g, '');
+    if (!/worksheets\//i.test(k)) return t; return t.replace(/<conditionalFormatting\b[\s\S]*?<\/conditionalFormatting>/g, '').replace(/<c (?=[^>]*\br=")[^>]*\/>/g, '').replace(/<row [^>]*>/g, r => { const n = /\br="(\d+)"/.exec(r); return n ? `<row r="${n[1]}"${r.endsWith('/>') ? '/>' : '>'}` : r; });
+  },
+  async fazer(f, d) {
+    const g = f.mimeType === GSHEET, b = await Drive.baixar(f.id, g && XLSX), n = String(f.title || 'Planilha').replace(/\.(xlsx|csv|tsv|txt)$/i, '').slice(0, 200), x = { n, d };
+    if (b[0] === 0xd0 && b[1] === 0xcf) throw Planilha.falha('Este é um arquivo .xls antigo ou com senha. Salve como .xlsx e tente de novo.');
+    if (b[0] === 0x50 && b[1] === 0x4b) {
+      const z = await Ler.zip(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); x.f = {};
+      for (const k of z.nomes) if (/^xl\/(workbook\.xml|sharedStrings\.xml|styles\.xml|worksheets\/[^\/]+\.xml|_rels\/workbook\.xml\.rels)$/i.test(k)) x.f[k] = this.enxuta(k, await z.texto(k));
+    } else { try { x.csv = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { x.csv = new TextDecoder('windows-1252').decode(b); } }
+    const s = 'XLS1.' + (await Planilha.fecha(x)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    if (s.length > this.TETO) throw Planilha.falha('Esta planilha é grande demais para ir por aqui. No app Google Planilhas, abra a planilha, toque nos três pontos, Compartilhar e exportar, Enviar uma cópia, Excel, e escolha a Mesa.');
+    return this.mesa + '#/importar/' + s;
+  },
+  pronta(f, d, url) {
+    this.link = url; Dlg.abrir(`${topoDlg('Pronta para a Mesa')}<div class="aj"><p><b>${esc(f.title || 'Planilha')}</b></p><p>Toque no botão e a Mesa mostra a planilha antes de guardar${this.NOMES[d] ? ` em ${this.NOMES[d]}` : ''}. Lá ela é uma cópia: o que você mudar na Mesa não muda no Google.</p>
+      <p class="acoes"><a class="bt grande" id="pm-abre" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Abrir na Mesa</a></p><p class="ajuda">Não abriu? Toque em Copiar e, na Mesa, em Importar, toque em Colar.</p><p class="acoes"><button class="bt leve" data-a="mesa-copiar">Copiar</button><button class="bt leve" data-a="mesa-outra" data-d="${esc(d)}">Escolher outra</button></p></div>`);
+  },
+  atende() { if (this.quer === null || !Drive.m) return; const d = this.quer; this.quer = null; escolheDrive({ titulo: this.NOMES[d] ? `Planilha para ${this.NOMES[d]}, na Mesa` : 'Planilha para a Mesa', diz: 'Escolha a planilha e ela vai para a Mesa.', async usa(f) { const u = await ParaMesa.fazer(f, d); if ($('#pl-l')) ParaMesa.pronta(f, d, u); } }); }
+};
+Telas['mesa-planilha'] = d => { ParaMesa.quer = ParaMesa.NOMES[d] ? d : ''; history.replaceState(null, '', '#hoje'); navegar(); ParaMesa.atende(); };
+A['mesa-outra'] = el => { ParaMesa.quer = el.dataset.d; ParaMesa.atende(); };
+A['mesa-copiar'] = async el => { try { await navigator.clipboard.writeText(ParaMesa.link); el.textContent = 'Copiado'; } catch (e) { const t = document.createElement('textarea'); t.value = ParaMesa.link; $('#dlg').append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); el.textContent = ok ? 'Copiado' : 'Não consegui copiar'; } };
+A['planilha-drive'] = () => escolheDrive({ titulo: 'Planilha do Google Drive', diz: 'Ela fica aberta em Hoje e se atualiza quando você muda a original.', async usa(f) { await Planilha.doDrive(f); if (!$('#pl-l')) return; Planilha.aba = ''; lembra.por('pl-aba', ''); Planilha.visto = Date.now(); Dlg.fechar(); aviso('Planilha guardada em Hoje.'); if (rota.nome !== 'hoje') ir('hoje'); } });
+function escolheDrive({ titulo, diz, usa }) {
+  let F = [], t; Dlg.abrir(`${topoDlg(esc(titulo))}<div class="drv"><input type="search" id="pl-q" placeholder="Procurar pelo nome" aria-label="Procurar planilha no Google Drive"><p class="ajuda">${esc(diz)}</p><div id="pl-l"><p class="nada">Procurando…</p></div></div>`, { classe: 'largo' });
   const busca = async () => {
     const v = ++Drive.vez, L = $('#pl-l'); if (!L) return; try { F = await Drive.procurar($('#pl-q').value, 'planilha'); if (v !== Drive.vez || !L.isConnected) return; L.innerHTML = F.length ? `<ul class="mini">${F.map((f, i) => `<li><button data-i="${i}"><b>${esc(f.title || 'Sem título')}</b><small>${f.mimeType === GSHEET ? 'Google Planilhas' : f.mimeType === XLSX ? 'Excel' : 'CSV'}${Date.parse(f.modifiedTime) ? ', ' + curta(Date.parse(f.modifiedTime)) : ''}</small></button></li>`).join('')}</ul>` : '<p class="nada">Nenhuma planilha com esse nome.</p>'; }
     catch (e) { if (v === Drive.vez && L.isConnected) { L.innerHTML = '<p class="erro"></p>'; $('p', L).textContent = Drive.msg(e); } }
@@ -3221,9 +3252,9 @@ A['planilha-drive'] = () => {
   $('#pl-q').oninput = () => { clearTimeout(t); t = setTimeout(busca, 450); }; busca();
   $('#pl-l').onclick = async e => {
     const b = e.target.closest('button[data-i]'), f = b && F[b.dataset.i]; if (!f) return; $('small', b).textContent = 'Abrindo…'; $$('#pl-l button').forEach(x => x.disabled = true); $('#pl-q').disabled = true;
-    try { await Planilha.doDrive(f); if (!$('#pl-l')) return; Planilha.aba = ''; lembra.por('pl-aba', ''); Planilha.visto = Date.now(); Dlg.fechar(); aviso('Planilha guardada em Hoje.'); if (rota.nome !== 'hoje') ir('hoje'); } catch (x) { const L = $('#pl-l'); if (L) { $('#pl-q').disabled = false; L.innerHTML = '<p class="erro"></p>'; $('p', L).textContent = Drive.msg(x); } }
+    try { await usa(f); } catch (x) { const L = $('#pl-l'); if (L) { $('#pl-q').disabled = false; L.innerHTML = '<p class="erro"></p>'; $('p', L).textContent = Drive.msg(x); } }
   };
-};
+}
 
 </script>
 <script>
@@ -4702,7 +4733,7 @@ Telas['como-usar'] = () => {
     if (window.Local) { Local.depois(); Elo.comecar(); return Ponte.comecar(); } if (!window.claude?.use) return;
     claude.use('assets').then(a => { Img.a = a; if (a && rota.nome === 'nota' && !$('.ferr [data-k=imagem]') && !Nota.sujo) { const id = Nota.id; Nota.id = null; Telas.nota(id); } else if (a && rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); }).catch(() => {});
     IA.pronta = claude.use('sample').then(async f => { IA.f = f; if (f) IA.lim = await f.limits().catch(() => null); if (f && rota.nome === 'nota') Nota.lado(); if (f) setTimeout(() => Pedidos.anda(), 1500); return f; }).catch(() => null);
-    claude.use('mcp').then(m => { Drive.m = m; if (m) { Aulas.carregar(); Planilha.atende(); setTimeout(() => Planilha.anda(), 2500); setTimeout(() => Copia.anda(), 6000); if (Loja.modo === 'nuvem') Ponte.comecar(); } if (!m || ocupado()) return; if (['hoje', 'agenda'].includes(rota.nome)) Telas[rota.nome](); else if (rota.nome === 'notas') Telas.notas(); else if (rota.nome === 'aula' && Aula.fase === 'form') Telas.aula(); else if (rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); else if (rota.nome === 'nota') Nota.lado(); else if (rota.nome === 'materia') Telas.materia(rota.arg); }).catch(() => {});
+    claude.use('mcp').then(m => { Drive.m = m; if (m) { Aulas.carregar(); Planilha.atende(); ParaMesa.atende(); setTimeout(() => Planilha.anda(), 2500); setTimeout(() => Copia.anda(), 6000); if (Loja.modo === 'nuvem') Ponte.comecar(); } if (!m || ocupado()) return; if (['hoje', 'agenda'].includes(rota.nome)) Telas[rota.nome](); else if (rota.nome === 'notas') Telas.notas(); else if (rota.nome === 'aula' && Aula.fase === 'form') Telas.aula(); else if (rota.nome === 'conhecimento') Telas.conhecimento(rota.arg); else if (rota.nome === 'nota') Nota.lado(); else if (rota.nome === 'materia') Telas.materia(rota.arg); }).catch(() => {});
     Aparelho.vestir(); if (Loja.modo === 'nuvem') setTimeout(() => Periodos.retomar(), 3000);
     claude.use('downloads').then(x => Arquivo.d = x).catch(() => {});
   };
